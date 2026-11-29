@@ -518,7 +518,7 @@ details[open] > summary {
 <li>Zaprosić <strong>gościa B2B</strong> i zarządzać cyklem życia konta (reset hasła, blokada)</li>
 </ol>
 <blockquote>
-<p><strong>SkyCraft Choice: statyczne grupy zabezpieczeń, jedna persona na grupę.</strong> Model uprawnień ma być przejrzysty na pierwszym spotkaniu i kosztować zero (Entra ID Free). Gość to prawdziwy kolega z koła zaproszony na jego e-mail, nie fikcyjny adres z labu: dzięki temu zaproszenie da się przyjąć, a gość realnie istnieje na spotkaniu 2. Alternatywa w produkcji: grupy dynamiczne na atrybutach (dział, stanowisko) i MFA przez Conditional Access (oba wymagają Entra ID P1), grupy zagnieżdżone, provisioning z systemu HR.</p>
+<p><strong>SkyCraft Choice: statyczne grupy zabezpieczeń, jedna persona na grupę.</strong> Model uprawnień ma być przejrzysty na pierwszym spotkaniu i kosztować zero (Entra ID Free). Gość to prawdziwy kolega z koła zaproszony na jego e-mail, nie fikcyjny adres z labu: dzięki temu zaproszenie da się przyjąć, a gość realnie istnieje na spotkaniu 2. Alternatywa w produkcji: grupy dynamiczne na atrybutach (dział, stanowisko) i MFA przez Conditional Access (oba wymagają Entra ID P1  ), grupy zagnieżdżone, provisioning z systemu HR.</p>
 </blockquote>
 <!-- quest-log:start -->
 <p>Laby: <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-1-identities-governance/1.1-entra-users-groups/lab-guide-1.1.md">Lab 1.1: użytkownicy i grupy Entra ID</a></p>
@@ -657,7 +657,7 @@ details[open] > summary {
 </tr>
 </tbody></table>
 <h2 id="sprzątanie-dziś-nic">Sprzątanie: dziś nic</h2>
-<p>Użytkownicy, grupy i gość nic nie kosztują i zostają w tenancie: to fundament pod RBAC na spotkaniu 2. Nie uruchamiaj <code>Remove-LabResource.ps1</code>, chyba że robisz side quest 1: tam zaraz po nim <code>New-LabUser.ps1</code> zakłada wszystko od nowa.</p>
+<p>Użytkownicy, grupy i gość nic nie kosztują  i zostają w tenancie: to fundament pod RBAC na spotkaniu 2. Nie uruchamiaj <code>Remove-LabResource.ps1</code>, chyba że robisz side quest 1: tam zaraz po nim <code>New-LabUser.ps1</code> zakłada wszystko od nowa.</p>
 <ul>
 <li><input type="checkbox"> Na stronie <a href="https://www.microsoftazuresponsorships.com/">Microsoft Azure Sponsorships</a> sprawdzasz, ile kredytu Ci zostało.  Kredytu nie szukaj w Cost Management: ten widok pokazuje koszty bez odliczenia kredytu. </li>
 <li><input type="checkbox"> Alert budżetowy 50 USD jest na subskrypcji i wysyła na Twój adres albo masz zapisany komunikat, którym portal odrzucił budżet</li>
@@ -741,7 +741,7 @@ details[open] > summary {
 <h3 id="sq3-grupa-dynamiczna">SQ3: Grupa dynamiczna</h3>
 <p><strong>Cel:</strong> członkostwo z reguły, nie z ręki.
 <strong>Kroki:</strong> utwórz grupę <code>SkyCraft-Dynamic-IT</code> z Membership type = Dynamic User, reguła <code>user.department -eq &quot;IT Operations&quot;</code>; ustaw department Malfuriona na <code>IT Operations</code>.
-<strong>Jak sprawdzić:</strong> po kilku minutach Malfurion jest członkiem grupy bez ręcznego dodania. Uwaga: grupy dynamiczne wymagają Entra ID P1. Na tenancie Free portal pozwala wybrać <em>Dynamic User</em>, ale <em>Add dynamic query</em> otwiera stronę <em>You don&#39;t have access</em>.  Wtedy zanotuj komunikat i wróć do tego na spotkaniu 2 przy omawianiu licencji.</p>
+<strong>Jak sprawdzić:</strong> po kilku minutach Malfurion jest członkiem grupy bez ręcznego dodania. Uwaga: grupy dynamiczne wymagają Entra ID P1.  Na tenancie Free portal pozwala wybrać <em>Dynamic User</em>, ale <em>Add dynamic query</em> otwiera stronę <em>You don&#39;t have access</em>.  Wtedy zanotuj komunikat i wróć do tego na spotkaniu 2 przy omawianiu licencji.</p>
 <h3 id="sq4-import-użytkowników-z-csv">SQ4: Import użytkowników z CSV</h3>
 <p><strong>Cel:</strong> 10 testerów w minutę.
 <strong>Kroki:</strong> Entra ID → Users → Bulk operations → Bulk create → pobierz szablon CSV przyciskiem <em>Download</em>. Usuń z niego przykładowy wiersz i dopisz 3 wiersze (<code>tester01</code>…<code>tester03</code>): nazwa, adres w Twojej domenie, hasło początkowe i <code>true</code> w kolumnie <em>Account enabled</em>. Każdy wiersz musi mieć tyle kolumn, ile nagłówek, więc puste pola zostaw jako same przecinki. Inaczej <em>Submit</em> kończy się błędem <em>Unexpected error while submitting bulk creation users</em>.  Wgraj plik i kliknij <em>Submit</em>.
@@ -756,7 +756,7 @@ details[open] > summary {
 <ol>
 <li>Uruchom <code>Connect-MgGraph -Identity -NoWelcome</code>. Cloud Shell loguje Cię wtedy swoją tożsamością, bez kodu i bez strony logowania.  Polecenia z kroku 1 checklisty (<code>Connect-MgGraph -Scopes ...</code>) tu nie używasz: czeka na jednorazowy kod wpisany na osobnej stronie, a przy koncie prywatnym kończy się błędem po upływie 120 sekund nawet po poprawnym zalogowaniu. </li>
 <li>Uruchom kroki 2 i 3 checklisty.</li>
-<li>Sklonuj skycraft na wersji <code>0b77d5d</code> i uruchom <code>pwsh -File ./module-1-identities-governance/1.1-entra-users-groups/scripts/Test-Lab.ps1</code>. Za pierwszym razem skrypt zatrzyma się i wypisze polecenie <code>Install-Module Microsoft.Graph.Users -RequiredVersion ...</code>: skopiuj je dokładnie, z wersją, uruchom i puść <code>Test-Lab.ps1</code> jeszcze raz. Skrypt loguje się wtedy sam, przez Cloud Shell.  Moduł znika razem z sesją Cloud Shell, więc w nowej sesji instalujesz go ponownie. <code>Remove-LabResource.ps1</code> i <code>New-LabUser.ps1</code> zostają na Twoim komputerze (side quest 1): w Cloud Shell brakuje im uprawnień do zmiany kont.</li>
+<li>Sklonuj skycraft na wersji <code>0b77d5d</code> i uruchom <code>pwsh -File ./module-1-identities-governance/1.1-entra-users-groups/scripts/Test-Lab.ps1</code>. Za pierwszym razem skrypt zatrzyma się i wypisze polecenie <code>Install-Module Microsoft.Graph.Users -RequiredVersion ...</code>: skopiuj je dokładnie, z wersją, uruchom i puść <code>Test-Lab.ps1</code> jeszcze raz. Skrypt loguje się wtedy sam, przez Cloud Shell.  Moduł znika razem z sesją Cloud Shell, więc w nowej sesji instalujesz go ponownie.  <code>Remove-LabResource.ps1</code> i <code>New-LabUser.ps1</code> zostają na Twoim komputerze (side quest 1): w Cloud Shell brakuje im uprawnień do zmiany kont.  </li>
 <li>Jeśli któreś polecenie skończy się błędem, przepisz dokładny komunikat i pokaż prowadzącemu.</li>
 </ol>
 <p><strong>Jak sprawdzić:</strong> krok 2 wypisuje trzy grupy SkyCraft, krok 3 pokazuje Malfuriona w <code>SkyCraft-Admins</code>, a <code>Test-Lab.ps1</code> kończy się komunikatem <code>Lab 1.1 validation passed</code> (przy gościu z adresem kolegi zobaczysz <code>[FAIL] User missing</code>, i tak ma być).</p>

@@ -525,7 +525,7 @@ details[open] > summary {
 <p>Azure ma ponad 500 ról wbudowanych. Rola własna (custom role) ma sens dopiero wtedy, gdy żadna wbudowana nie pasuje, a jej utworzenie wymaga uprawnienia <code>Microsoft.Authorization/roleDefinitions/write</code>, czyli praktycznie roli Owner albo User Access Administrator.</p>
 <p><strong>Typowe błędy.</strong></p>
 <ul>
-<li>Przypisania per osoba zamiast per grupa. Po semestrze nikt nie pamięta, kto dostał co i dlaczego. Limit wynosi 4000 przypisań ról na subskrypcję i w dużych organizacjach realnie się go dobija.</li>
+<li>Przypisania per osoba zamiast per grupa. Po semestrze nikt nie pamięta, kto dostał co i dlaczego. Limit wynosi 5000 przypisań ról na subskrypcję i w dużych organizacjach realnie się go dobija.</li>
 <li>Mylenie ról katalogowych Entra ID z rolami RBAC. Global Administrator zarządza katalogiem, nie zasobami. Odwrotnie Owner subskrypcji nie może utworzyć użytkownika w Entra ID.</li>
 <li>Zapominanie o <code>DataActions</code>. Objaw: „mam Contributor na koncie storage, a nie widzę plików”. Potrzebna rola danych albo klucz dostępu.</li>
 <li>Deny assignment. Nadawany przez Azure (na przykład przez Blueprints albo managed applications), nie przez Ciebie, i wygrywa z każdym przypisaniem roli. Jeśli Owner dostaje odmowę bez blokady i bez policy, to zwykle to.</li>
