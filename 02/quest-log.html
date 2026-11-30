@@ -518,7 +518,7 @@ details[open] > summary {
 <li>Założyć <strong>blokadę</strong> i <strong>budżet</strong> z alertami, i wyjaśnić, czego żadne z nich nie robi</li>
 </ol>
 <blockquote>
-<p><strong>SkyCraft Choice: role dla grup na grupach zasobów, nie dla osób na subskrypcji.</strong> Illidan dostaje <em>Reader</em> na jednej grupie zasobów. Jedna policy, jedna blokada, jeden budżet: minimum, które widać w działaniu, wszystko za zero. Alternatywa w produkcji: management groups nad wieloma subskrypcjami, role własne zamiast wbudowanych, PIM z dostępem na czas i zatwierdzeniem, inicjatywy policy z automatyczną remediacją.</p>
+<p><strong>SkyCraft Choice: role dla grup na grupach zasobów, nie dla osób na subskrypcji.</strong> Illidan dostaje <em>Reader</em> na jednej grupie zasobów. Jedna policy, jedna blokada, jeden budżet: minimum, które widać w działaniu, wszystko za zero.  Alternatywa w produkcji: management groups nad wieloma subskrypcjami, role własne zamiast wbudowanych, PIM z dostępem na czas i zatwierdzeniem, inicjatywy policy z automatyczną remediacją.</p>
 </blockquote>
 <!-- quest-log:start -->
 <p>Laby: <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-1-identities-governance/1.2-rbac/lab-guide-1.2.md">Lab 1.2: RBAC</a> · <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-1-identities-governance/1.3-governance/lab-guide-1.3.md">Lab 1.3: governance</a></p>
@@ -605,14 +605,14 @@ details[open] > summary {
 </tr>
 <tr>
 <td>Rola nadana, użytkownik nie widzi zasobu</td>
-<td>inny zakres albo stary token</td>
+<td>inny zakres albo stary token; zmiana ról może dochodzić do 10 minut</td>
 <td><em>Check access</em>, potem wyloguj i zaloguj użytkownika</td>
 <td><a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-1-identities-governance/1.2-rbac/lab-guide-1.2.md#-troubleshooting">1.2, Issue 3</a></td>
 </tr>
 <tr>
 <td>Policy „nie działa”</td>
 <td>efekt <em>Audit</em> zamiast <em>Deny</em> albo zły zakres</td>
-<td>sprawdź parametr efektu i zakres przypisania; ocena zgodności potrafi trwać do 30 min</td>
+<td>sprawdź parametr efektu i zakres przypisania; nowe przypisanie zaczyna działać po kilku minutach, a raport zgodności może pojawić się później</td>
 <td><a href="prolog.html#3-governance-tagi-policy-blokady">koncept 3</a></td>
 </tr>
 <tr>
@@ -653,7 +653,7 @@ details[open] > summary {
 </tr>
 </tbody></table>
 <h2 id="sprzątanie-dziś-nic">Sprzątanie: dziś nic</h2>
-<p>Grupy zasobów są puste, a tagi, przypisania ról, policy, blokada i budżet nic nie kosztują. Wszystko zostaje do spotkania 3: sieci wchodzą do <code>platform-skycraft-swc-rg</code> i <code>prod-skycraft-swc-rg</code>. Blokadę <code>CanNotDelete</code> z <code>platform</code> zdejmujesz w kroku 1.3.14: laby, które sprzątają w tej grupie, dostałyby inaczej <code>ScopeLocked</code>. Na spotkaniu 3 założymy blokady na zasoby huba, bo grupa przestanie być pusta.</p>
+<p>Grupy zasobów są puste, a tagi, przypisania ról, policy, blokada i budżet nic nie kosztują.  Wszystko zostaje do spotkania 3: sieci wchodzą do <code>platform-skycraft-swc-rg</code> i <code>prod-skycraft-swc-rg</code>. Blokadę <code>CanNotDelete</code> z <code>platform</code> zdejmujesz w kroku 1.3.14: laby, które sprzątają w tej grupie, dostałyby inaczej <code>ScopeLocked</code>.  Na spotkaniu 3 założymy blokady na zasoby huba, bo grupa przestanie być pusta.</p>
 <ul>
 <li><input type="checkbox"> Trzy grupy zasobów z czterema tagami każda widoczne w usłudze Tags</li>
 <li><input type="checkbox"> Na stronie <a href="https://www.microsoftazuresponsorships.com/">Microsoft Azure Sponsorships</a> sprawdzasz, ile kredytu Ci zostało: prawie tyle, ile na starcie.  W Cost Management sprawdzasz koszty, nie kredyt: ten widok pokazuje koszty bez odliczenia kredytu.</li>
@@ -731,7 +731,7 @@ details[open] > summary {
 <strong>Jak sprawdzić:</strong> wdrożenie zostaje odrzucone, ale dopiero po <em>Create</em>, bo <em>Review + create</em> przechodzi. Okno ze szczegółami błędu bywa puste. Wtedy kliknij powiadomienie <em>Deployment validation failed</em>: otworzy się dziennik aktywności grupy. W zdarzeniu <em>Validate Deployment</em> z błędem otwórz zakładkę JSON i znajdź pole <code>statusMessage</code>.  Zapisz komunikat odmowy i sprawdź, czy mówi o Twoim przypisaniu: powodem ma być Twój komunikat o niezgodności. Jeśli komunikat mówi, że region nie przyjmuje nowych klientów (<em>not accepting new customers</em>), to odmówił Microsoft, nie Twoja policy: wybierz inny region i spróbuj jeszcze raz.  Jeśli sieć jednak powstała, usuń ją i powiedz o tym prowadzącemu. Zanotuj, czym ta odmowa różni się od odmowy z braku uprawnień RBAC.</p>
 <h3 id="sq3-azure-advisor-i-pierwsze-rekomendacje">SQ3: Azure Advisor i pierwsze rekomendacje</h3>
 <p><strong>Cel:</strong> zobaczyć, co Azure sam podpowiada, zanim jeszcze cokolwiek kosztuje.
-<strong>Kroki:</strong> otwórz Advisor, przejrzyj pięć kategorii, wejdź w dowolną rekomendację i przeczytaj uzasadnienie; utwórz regułę alertu dla kategorii Cost. Grupę akcji, o którą zapyta formularz, utwórz w swoim regionie: formularz podpowiada East US.
+<strong>Kroki:</strong> otwórz Advisor, przejrzyj pięć kategorii , wejdź w dowolną rekomendację i przeczytaj uzasadnienie; utwórz regułę alertu dla kategorii Cost. Grupę akcji, o którą zapyta formularz, utwórz w swoim regionie: formularz podpowiada East US.
 <strong>Jak sprawdzić:</strong> reguła alertu widoczna na liście. Zanotuj, ile rekomendacji masz dziś i wróć do tego na spotkaniu 9, gdy platforma będzie już działać.</p>
 <h3 id="sq4-hierarchia-grup-zarządzania">SQ4: Hierarchia grup zarządzania</h3>
 <p><strong>Cel:</strong> zobaczyć poziom wyżej niż subskrypcja, czyli miejsce, z którego zasady obejmują całą organizację.
@@ -740,11 +740,11 @@ details[open] > summary {
 <h3 id="sq5-rola-własna-dla-operatora-serwera-gry">SQ5: Rola własna dla operatora serwera gry</h3>
 <p><strong>Cel:</strong> żadna wbudowana rola nie pasuje, więc budujesz swoją. Najtrudniejszy side quest tego spotkania.
 <strong>Kroki:</strong> utwórz rolę własną pozwalającą wyłącznie uruchamiać, zatrzymywać i restartować maszyny wirtualne (<code>Microsoft.Compute/virtualMachines/start/action</code>, <code>.../restart/action</code>, <code>.../deallocate/action</code> plus odczyt), z zakresem <code>platform-skycraft-swc-rg</code>; przypisz ją grupie <code>SkyCraft-Testers</code>.
-<strong>Jak sprawdzić:</strong> rola widoczna na liście z typem <em>CustomRole</em>. Maszyn jeszcze nie masz, więc realny test wraca na spotkaniu 6: zapisz nazwę roli, żeby wtedy do niej wrócić.</p>
+<strong>Jak sprawdzić:</strong> rola widoczna na liście z typem <em>CustomRole</em>.  Maszyn jeszcze nie masz, więc realny test wraca na spotkaniu 6: zapisz nazwę roli, żeby wtedy do niej wrócić.</p>
 <h3 id="sq6-tag-dziedziczony-przez-policy-z-efektem-modify">SQ6: Tag dziedziczony przez policy z efektem Modify</h3>
 <p><strong>Cel:</strong> rozwiązać problem, który zobaczyłeś w rdzeniu: tagi nie schodzą z grupy na zasoby.
 <strong>Kroki:</strong> znajdź wbudowaną policy <em>Inherit a tag from the resource group if missing</em>, przypisz ją na subskrypcji dla tagu <code>Project</code> z efektem <em>Modify</em>, utwórz zadanie naprawcze (remediation task).
-<strong>Jak sprawdzić:</strong> przypisanie wymaga tożsamości zarządzanej, a portal tworzy ją sam w zakładce <em>Managed identity</em> i daje jej rolę <em>Contributor</em>. Realny efekt zobaczysz dopiero na zasobach, czyli od spotkania 3. Zanotuj, jak długo trwała ocena zgodności.</p>
+<strong>Jak sprawdzić:</strong> przypisanie wymaga tożsamości zarządzanej, a portal tworzy ją sam w zakładce <em>Managed identity</em>  i daje jej rolę <em>Contributor</em>. Realny efekt zobaczysz dopiero na zasobach, czyli od spotkania 3. Zanotuj, jak długo trwała ocena zgodności.</p>
 <!-- ankieta:start -->
 <h2 id="na-koniec-mikroankieta">Na koniec: mikroankieta</h2>
 <p>Minuta: pięć pytań do kliknięcia i jedno zdanie. Ankieta jest anonimowa, a na początku następnego spotkania usłyszysz, co zmieniam po Waszych odpowiedziach.</p>
@@ -763,9 +763,9 @@ details[open] > summary {
 <p>Błąd w tym quest logu albo w prologu zgłoś prowadzącemu na zajęciach.</p>
 <!-- zgloszenie:end --><h2 id="przed-spotkaniem-3">Przed spotkaniem 3</h2>
 <ul>
-<li><input type="checkbox"> Zostaw grupy zasobów, tagi, policy i budżet: nadal nic nie kosztują, a są fundamentem sieci</li>
+<li><input type="checkbox"> Zostaw grupy zasobów, tagi, policy i budżet: nadal nic nie kosztują , a są fundamentem sieci</li>
 <li><input type="checkbox"> Sprawdź na stronie <a href="https://www.microsoftazuresponsorships.com/">Microsoft Azure Sponsorships</a>, ile kredytu zostało po dwóch spotkaniach (powinien zostać prawie cały). </li>
-<li><input type="checkbox"> Jeśli w side queście rozszerzyłeś policy „wymagany tag” na wszystkie zasoby, zawęź ją z powrotem do grup zasobów, inaczej sieci ze spotkania 3 dostaną odmowę</li>
+<li><input type="checkbox"> Jeśli w side queście rozszerzyłeś policy „wymagany tag” na wszystkie zasoby, zawęź ją z powrotem do grup zasobów, inaczej sieci ze spotkania 3 dostaną odmowę </li>
 <li><input type="checkbox"> Do przeczytania: prolog spotkania 3 „Fundamenty i mury świata” (sieci, NSG, DNS, load balancer) i „Sprawdź się” na końcu</li>
 <li><input type="checkbox"> Jeśli coś się wysypało: <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-1-identities-governance/1.2-rbac/lab-guide-1.2.md#-troubleshooting">Troubleshooting labu 1.2</a></li>
 </ul>
