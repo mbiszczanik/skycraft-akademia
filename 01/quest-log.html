@@ -639,7 +639,7 @@ details[open] > summary {
 </tr>
 <tr>
 <td><code>New-LabUser.ps1</code> kończy czerwoną linią „finished with N failure(s)”</td>
-<td>któryś krok (użytkownik, gość, grupa, członkostwo, rola) się nie udał; skrypt liczy porażki i kończy się kodem 1</td>
+<td>któryś krok (użytkownik, gość, grupa, członkostwo) się nie udał; skrypt liczy porażki i kończy się kodem 1</td>
 <td>przeczytaj linie <code>[ERROR]</code> powyżej, usuń przyczynę i uruchom skrypt jeszcze raz: istniejące konta pomija</td>
 <td><a href="https://github.com/mbiszczanik/skycraft/issues/340">skycraft#340</a></td>
 </tr>
@@ -730,7 +730,7 @@ details[open] > summary {
 <p>Najpierw zaloguj się do swojego tenanta: <code>Connect-MgGraph -TenantId &#39;&lt;Tenant ID z notatek&gt;&#39; -Scopes &#39;User.ReadWrite.All&#39;, &#39;Group.ReadWrite.All&#39;, &#39;Directory.ReadWrite.All&#39;, &#39;Domain.Read.All&#39;, &#39;User.Invite.All&#39;</code>. Bez <code>-TenantId</code> konto prywatne loguje się do własnego katalogu, nie do tenanta z labem.  Trzy skrypty korzystają potem z tego logowania.</p>
 <ol>
 <li>Uruchom <code>Test-Lab.ps1</code>. Przy gościu pokaże <code>[FAIL] User missing</code>: skrypt szuka adresu z labu, a Ty zaprosiłeś kolegę, więc tak ma być.</li>
-<li>Uruchom <code>Remove-LabResource.ps1</code>. Usuwa trzech użytkowników i trzy grupy z labu, a z gości tylko adres z labu, więc Twojego kolegi nie rusza. Skrypt pyta o potwierdzenie każdego obiektu: odpowiedz <code>A</code> (Yes to All). Na tym etapie nie usuwaj niczego ręcznie: gość, którego zaprosiłeś, jest potrzebny na spotkaniu 2.</li>
+<li>Zrób to tylko przed spotkaniem 2: później grupy mają role RBAC, a usunięcie i ponowne założenie grup ich nie przywróci. Uruchom <code>Remove-LabResource.ps1</code>. Usuwa trzech użytkowników i trzy grupy z labu, a z gości tylko adres z labu, więc Twojego kolegi nie rusza. Skrypt pyta o potwierdzenie każdego obiektu: odpowiedz <code>A</code> (Yes to All). Na tym etapie nie usuwaj niczego ręcznie: gość, którego zaprosiłeś, jest potrzebny na spotkaniu 2.</li>
 <li>Uruchom <code>New-LabUser.ps1</code>. Na końcu skrypt raz wypisuje hasło nowych użytkowników: zapisz je, bo hasła z portalu, także to, które dziś ustawiłeś Chromie, znikają razem z usuniętymi kontami, a w side queście 2 logujesz się jako Khadgar. Potem uruchom jeszcze raz <code>Test-Lab.ps1</code>. Skrypt zakłada też gościa z adresem z labu, bez wysyłania zaproszenia, więc drugi <code>Test-Lab.ps1</code> sprawdza już komplet z labu. Po tym sprawdzeniu usuń w portalu gościa z adresem <code>istormrage@illidari.com</code>: na spotkaniu 2 rolę dostaje Twój kolega.</li>
 </ol>
 <p><strong>Jak sprawdzić:</strong> <code>Test-Lab.ps1</code> zielony; w portalu 3 użytkowników i 3 grupy z poprawnymi członkostwami.</p>
@@ -759,7 +759,7 @@ details[open] > summary {
 <li>Sklonuj skycraft tymi samymi poleceniami co w side queście 1: <code>git clone https://github.com/mbiszczanik/skycraft.git; cd skycraft; git checkout 0b77d5d</code>. Potem uruchom <code>pwsh -File ./module-1-identities-governance/1.1-entra-users-groups/scripts/Test-Lab.ps1</code>. Za pierwszym razem skrypt zatrzyma się i wypisze polecenie <code>Install-Module Microsoft.Graph.Users -RequiredVersion ...</code>: skopiuj je dokładnie, z wersją, uruchom i puść <code>Test-Lab.ps1</code> jeszcze raz. Skrypt loguje się wtedy sam, przez Cloud Shell.  Moduł znika razem z sesją Cloud Shell, więc w nowej sesji instalujesz go ponownie.  Side quest 1 robisz na swoim komputerze: zaczyna się od <code>Remove-LabResource.ps1</code>, któremu w Cloud Shell brakuje uprawnień do usuwania kont.  Sam <code>New-LabUser.ps1</code> w Cloud Shell działa. </li>
 <li>Jeśli któreś polecenie skończy się błędem, przepisz dokładny komunikat i pokaż prowadzącemu.</li>
 </ol>
-<p><strong>Jak sprawdzić:</strong> krok 2 wypisuje trzy grupy SkyCraft, krok 3 pokazuje Malfuriona w <code>SkyCraft-Admins</code>, a <code>Test-Lab.ps1</code> kończy się komunikatem <code>Lab 1.1 validation passed</code> (przy gościu z adresem kolegi zobaczysz <code>[FAIL] User missing</code>, i tak ma być).</p>
+<p><strong>Jak sprawdzić:</strong> krok 2 wypisuje trzy grupy SkyCraft, krok 3 pokazuje Malfuriona w <code>SkyCraft-Admins</code>, a <code>Test-Lab.ps1</code> kończy się podsumowaniem <code>Passed: 9</code>, <code>Failed: 1</code>. Jedyna linia <code>[FAIL]</code> to <code>User missing: istormrage@illidari.com</code>: zaprosiłeś kolegę, więc tak ma być.</p>
 <!-- ankieta:start -->
 <h2 id="na-koniec-mikroankieta">Na koniec: mikroankieta</h2>
 <p>Minuta: pięć pytań do kliknięcia i jedno zdanie. Ankieta jest anonimowa, a na początku następnego spotkania usłyszysz, co zmieniam po Waszych odpowiedziach.</p>
