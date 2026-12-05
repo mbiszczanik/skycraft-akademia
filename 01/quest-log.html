@@ -535,7 +535,7 @@ details[open] > summary {
 </ul>
 <h2 id="blok-2-użytkownicy-i-grupy-35-min">Blok 2: użytkownicy i grupy (35 min)</h2>
 <ul>
-<li><input type="checkbox"> <strong>3.</strong> Trzej użytkownicy wewnętrzni: Malfurion Stormrage, Khadgar Archmage, Chromie Timewalker → <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-1-identities-governance/1.1-entra-users-groups/lab-guide-1.1.md#step-112-create-first-user-malfurion-stormrage">1.1.2</a> · <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-1-identities-governance/1.1-entra-users-groups/lab-guide-1.1.md#step-113-create-second-user-khadgar-archmage">1.1.3</a> · <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-1-identities-governance/1.1-entra-users-groups/lab-guide-1.1.md#step-114-create-third-user-chromie-timewalker">1.1.4</a><ul>
+<li><input type="checkbox"> <strong>3.</strong> Trzej użytkownicy wewnętrzni: Malfurion Stormrage, Khadgar Archmage, Chromie Timewalker. Nie przepisuj hasła z labu, bo jest publiczne: każdemu ustaw własne i zapisz je w menedżerze haseł → <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-1-identities-governance/1.1-entra-users-groups/lab-guide-1.1.md#step-112-create-first-user-malfurion-stormrage">1.1.2</a> · <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-1-identities-governance/1.1-entra-users-groups/lab-guide-1.1.md#step-113-create-second-user-khadgar-archmage">1.1.3</a> · <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-1-identities-governance/1.1-entra-users-groups/lab-guide-1.1.md#step-114-create-third-user-chromie-timewalker">1.1.4</a><ul>
 <li>ma wyjść: trzech użytkowników na liście All Users</li>
 </ul>
 </li>
@@ -554,7 +554,7 @@ details[open] > summary {
 <li>ma wyjść: gość widoczny na liście All Users z typem Guest</li>
 </ul>
 </li>
-<li><input type="checkbox"> <strong>7.</strong> Cykl życia konta: reset hasła Chromie, blokada logowania Khadgara i odblokowanie (Users → użytkownik → Reset password / Edit properties); walidacja w portalu według checklisty labu. Polecenia PowerShell z checklisty dziś pomijasz: część z nich uruchomisz w Cloud Shell w side queście 6. → <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-1-identities-governance/1.1-entra-users-groups/lab-checklist-1.1.md">lab-checklist-1.1</a><ul>
+<li><input type="checkbox"> <strong>7.</strong> Cykl życia konta: reset hasła Chromie, blokada logowania Khadgara i odblokowanie (Users → użytkownik → Reset password / Edit properties); walidacja w portalu według checklisty labu. Pomiń w niej adres gościa z labu, SSPR i przegląd licencji. Polecenia PowerShell z checklisty dziś pomijasz: część z nich uruchomisz w Cloud Shell w side queście 6. → <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-1-identities-governance/1.1-entra-users-groups/lab-checklist-1.1.md">lab-checklist-1.1</a><ul>
 <li>ma wyjść: hasło Chromie zresetowane, konto Khadgara odblokowane; na liście All users widać trzech użytkowników z labu i gościa, a w Groups trzy grupy SkyCraft z jednym członkiem każda</li>
 </ul>
 </li>
@@ -579,7 +579,7 @@ details[open] > summary {
 <p>Dostawcy zasobów <code>Microsoft.CloudShell</code> nie musisz rejestrować ręcznie: przy pierwszym starcie portal robi to sam, a terminal działa, zanim rejestracja się skończy. </p>
 <p>W takiej sesji nie zakładasz konta magazynu, ale pliki, które w niej zapiszesz, znikają wkrótce po zamknięciu okna.  Side questowi 6 to nie przeszkadza, bo niczego nie musisz w nim zachować.</p>
 <h2 id="gdy-coś-nie-działa">Gdy coś nie działa</h2>
-<p>Skrót. Pełne opisy w sekcji <em>Troubleshooting</em> lab guide&#39;a, mechanizmy w prologu.</p>
+<p>Skrót. Pełne opisy w sekcji <em>Troubleshooting</em> lab guide&#39;a, mechanizmy w prologu. Nie wyłączaj security defaults, nawet jeśli radzi to Troubleshooting labu: w tym kursie zostają włączone.</p>
 <table>
 <thead>
 <tr>
@@ -620,8 +620,8 @@ details[open] > summary {
 <td><a href="prolog.html#4-model-b2b-go%C5%9B%C4%87-kt%C3%B3ry-nie-ma-u-ciebie-has%C5%82a">koncept 4</a></td>
 </tr>
 <tr>
-<td>Malfurion jest Global Admin, a nie widzi zasobów</td>
-<td>dwa systemy uprawnień: rola katalogowa nie daje dostępu do subskrypcji</td>
+<td>Po zalogowaniu jako Malfurion nie widzisz zasobów</td>
+<td>Malfurion nie ma jeszcze żadnej roli. Nawet rola Global Administrator nie dałaby mu dostępu do subskrypcji</td>
 <td>tak ma być; rolę RBAC dostanie na spotkaniu 2</td>
 <td><a href="prolog.html#2-dwa-systemy-uprawnie%C5%84-entra-id-i-azure-rbac">koncept 2</a></td>
 </tr>
@@ -726,12 +726,12 @@ details[open] > summary {
 </tbody></table>
 <h3 id="sq1-użytkownicy-i-grupy-z-powershella">SQ1: Użytkownicy i grupy z PowerShella</h3>
 <p><strong>Cel:</strong> to samo, co zrobiłeś w portalu, jednym skryptem. Pierwszy kontakt z automatyzacją, która wraca na spotkaniu 4.
-<strong>Kroki:</strong> skrypty labu 1.1 uruchamiasz na własnym komputerze, bo w Cloud Shell brakuje im modułu <code>Microsoft.Graph.Users</code> (zobacz „Gdy coś nie działa”).  Potrzebujesz do tego PowerShell 7 (<a href="https://learn.microsoft.com/en-us/powershell/scripting/install/installing-powershell">instalacja na Windows, macOS i Linuksie</a>) i gita. W PowerShell 7 zainstaluj tylko te moduły Microsoft Graph, których wymagają skrypty: <code>Install-Module Microsoft.Graph.Users, Microsoft.Graph.Groups, Microsoft.Graph.Identity.DirectoryManagement, Microsoft.Graph.Identity.SignIns -Scope CurrentUser -Repository PSGallery -Force</code>. Cały pakiet <code>Microsoft.Graph</code> to ponad 47 modułów, a skryptom wystarczą te cztery i moduł do logowania, który instaluje się razem z nimi.  Sklonuj skycraft na wersji <code>0b77d5d</code> i przejdź do folderu <code>module-1-identities-governance/1.1-entra-users-groups</code>. Skrypty uruchamiasz w tym samym oknie PowerShell, w którym się zalogujesz, na przykład <code>.\scripts\Test-Lab.ps1</code>. Nie przez <code>pwsh -File</code>: to otwiera nowy proces bez Twojego logowania. </p>
+<strong>Kroki:</strong> skrypty labu 1.1 uruchamiasz na własnym komputerze, bo w Cloud Shell brakuje im modułu <code>Microsoft.Graph.Users</code> (zobacz „Gdy coś nie działa”).  Potrzebujesz do tego PowerShell 7 (<a href="https://learn.microsoft.com/en-us/powershell/scripting/install/installing-powershell">instalacja na Windows, macOS i Linuksie</a>) i gita. W PowerShell 7 zainstaluj tylko te moduły Microsoft Graph, których wymagają skrypty: <code>Install-Module Microsoft.Graph.Users, Microsoft.Graph.Groups, Microsoft.Graph.Identity.DirectoryManagement, Microsoft.Graph.Identity.SignIns -Scope CurrentUser -Repository PSGallery -Force</code>. Cały pakiet <code>Microsoft.Graph</code> to ponad 47 modułów, a skryptom wystarczą te cztery i moduł do logowania, który instaluje się razem z nimi.  Sklonuj skycraft na wersji <code>0b77d5d</code> poleceniem <code>git clone https://github.com/mbiszczanik/skycraft.git; cd skycraft; git checkout 0b77d5d</code> i przejdź do folderu <code>module-1-identities-governance/1.1-entra-users-groups</code>. Skrypty uruchamiasz w tym samym oknie PowerShell, w którym się zalogujesz, na przykład <code>.\scripts\Test-Lab.ps1</code>. Nie przez <code>pwsh -File</code>: to otwiera nowy proces bez Twojego logowania. </p>
 <p>Najpierw zaloguj się do swojego tenanta: <code>Connect-MgGraph -TenantId &#39;&lt;Tenant ID z notatek&gt;&#39; -Scopes &#39;User.ReadWrite.All&#39;, &#39;Group.ReadWrite.All&#39;, &#39;Directory.ReadWrite.All&#39;, &#39;Domain.Read.All&#39;, &#39;User.Invite.All&#39;</code>. Bez <code>-TenantId</code> konto prywatne loguje się do własnego katalogu, nie do tenanta z labem.  Trzy skrypty korzystają potem z tego logowania.</p>
 <ol>
 <li>Uruchom <code>Test-Lab.ps1</code>. Przy gościu pokaże <code>[FAIL] User missing</code>: skrypt szuka adresu z labu, a Ty zaprosiłeś kolegę, więc tak ma być.</li>
-<li>Uruchom <code>Remove-LabResource.ps1</code>. Usuwa trzech użytkowników i trzy grupy z labu, a z gości tylko adres z labu, więc Twojego kolegi nie rusza. Skrypt pyta o potwierdzenie każdego obiektu: odpowiedz <code>A</code> (Yes to All). Nie usuwaj niczego ręcznie: gość, którego zaprosiłeś, jest potrzebny na spotkaniu 2.</li>
-<li>Uruchom <code>New-LabUser.ps1</code>. Na końcu skrypt raz wypisuje hasło nowych użytkowników: zapisz je, bo hasła z portalu, także to, które dziś ustawiłeś Chromie, znikają razem z usuniętymi kontami, a w side queście 2 logujesz się jako Khadgar. Potem uruchom jeszcze raz <code>Test-Lab.ps1</code>. Skrypt zakłada też gościa z adresem z labu, bez wysyłania zaproszenia, więc drugi <code>Test-Lab.ps1</code> sprawdza już komplet z labu.</li>
+<li>Uruchom <code>Remove-LabResource.ps1</code>. Usuwa trzech użytkowników i trzy grupy z labu, a z gości tylko adres z labu, więc Twojego kolegi nie rusza. Skrypt pyta o potwierdzenie każdego obiektu: odpowiedz <code>A</code> (Yes to All). Na tym etapie nie usuwaj niczego ręcznie: gość, którego zaprosiłeś, jest potrzebny na spotkaniu 2.</li>
+<li>Uruchom <code>New-LabUser.ps1</code>. Na końcu skrypt raz wypisuje hasło nowych użytkowników: zapisz je, bo hasła z portalu, także to, które dziś ustawiłeś Chromie, znikają razem z usuniętymi kontami, a w side queście 2 logujesz się jako Khadgar. Potem uruchom jeszcze raz <code>Test-Lab.ps1</code>. Skrypt zakłada też gościa z adresem z labu, bez wysyłania zaproszenia, więc drugi <code>Test-Lab.ps1</code> sprawdza już komplet z labu. Po tym sprawdzeniu usuń w portalu gościa z adresem <code>istormrage@illidari.com</code>: na spotkaniu 2 rolę dostaje Twój kolega.</li>
 </ol>
 <p><strong>Jak sprawdzić:</strong> <code>Test-Lab.ps1</code> zielony; w portalu 3 użytkowników i 3 grupy z poprawnymi członkostwami.</p>
 <h3 id="sq2-self-service-password-reset">SQ2: Self-Service Password Reset</h3>
@@ -743,20 +743,20 @@ details[open] > summary {
 <strong>Kroki:</strong> utwórz grupę <code>SkyCraft-Dynamic-IT</code> z Membership type = Dynamic User, reguła <code>user.department -eq &quot;IT Operations&quot;</code>; ustaw department Malfuriona na <code>IT Operations</code>.
 <strong>Jak sprawdzić:</strong> po kilku minutach Malfurion jest członkiem grupy bez ręcznego dodania. Uwaga: grupy dynamiczne wymagają Entra ID P1.  Na tenancie Free portal pozwala wybrać <em>Dynamic User</em>, ale <em>Add dynamic query</em> otwiera stronę <em>You don&#39;t have access</em>.  Wtedy zanotuj komunikat i wróć do tego na spotkaniu 2 przy omawianiu licencji.</p>
 <h3 id="sq4-import-użytkowników-z-csv">SQ4: Import użytkowników z CSV</h3>
-<p><strong>Cel:</strong> 10 testerów w minutę.
+<p><strong>Cel:</strong> kilku testerów z jednego pliku.
 <strong>Kroki:</strong> Entra ID → Users → Bulk operations → Bulk create → pobierz szablon CSV przyciskiem <em>Download</em>. Usuń z niego przykładowy wiersz i dopisz 3 wiersze (<code>tester01</code>…<code>tester03</code>): nazwa, adres w Twojej domenie, hasło początkowe i <code>true</code> w kolumnie <em>Account enabled</em>. Każdy wiersz musi mieć tyle kolumn, ile nagłówek, więc puste pola zostaw jako same przecinki. Inaczej <em>Submit</em> kończy się błędem <em>Unexpected error while submitting bulk creation users</em>.  Wgraj plik i kliknij <em>Submit</em>.
 <strong>Jak sprawdzić:</strong> trzej nowi użytkownicy na liście; usuń ich po sprawdzeniu.</p>
 <h3 id="sq5-przegląd-licencji-i-copilot-in-azure">SQ5: Przegląd licencji i Copilot in Azure</h3>
 <p><strong>Cel:</strong> zobaczyć, co tenant ma za darmo, i zadać pierwsze pytanie asystentowi AI w portalu.
 <strong>Kroki:</strong> Entra ID → Licenses → All products (zanotuj, co jest dostępne); w portalu kliknij ikonę Copilot i zapytaj: „Which users in my tenant are guests?”. Porównaj odpowiedź z listą użytkowników.
-<strong>Jak sprawdzić:</strong> odpowiedź Copilota zgadza się z tym, co widzisz w Users. Jeśli nie, zanotuj rozbieżność: to pierwsze „zweryfikuj, co wygenerował Copilot” w semestrze.</p>
+<strong>Jak sprawdzić:</strong> porównałeś odpowiedź Copilota z listą Users i zapisałeś, czy się zgadza. Rozbieżność też zanotuj: to pierwsze „zweryfikuj, co wygenerował Copilot” w semestrze.</p>
 <h3 id="sq6-pierwsze-polecenia-w-cloud-shell">SQ6: Pierwsze polecenia w Cloud Shell</h3>
 <p><strong>Cel:</strong> zobaczyć grupy z labu z wiersza poleceń zamiast z portalu i poznać terminal, który wraca na kolejnych spotkaniach.
 <strong>Kroki:</strong> otwórz Cloud Shell tak, jak opisuje sekcja <a href="#cloud-shell-pierwsze-uruchomienie">„Cloud Shell: pierwsze uruchomienie”</a>. Z checklisty labu uruchamiasz kroki 2 i 3, a logujesz się inaczej niż w kroku 1. <code>Get-MgUser</code> wymaga modułu <code>Microsoft.Graph.Users</code>, którego Cloud Shell nie ma : doinstalujesz go w kroku 3.</p>
 <ol>
 <li>Uruchom <code>Connect-MgGraph -Identity -NoWelcome</code>. Cloud Shell loguje Cię wtedy swoją tożsamością, bez kodu i bez strony logowania.  Polecenia z kroku 1 checklisty (<code>Connect-MgGraph -Scopes ...</code>) tu nie używasz: czeka na jednorazowy kod wpisany na osobnej stronie, a przy koncie prywatnym kończy się błędem po upływie 120 sekund nawet po poprawnym zalogowaniu. </li>
 <li>Uruchom kroki 2 i 3 checklisty.</li>
-<li>Sklonuj skycraft na wersji <code>0b77d5d</code> i uruchom <code>pwsh -File ./module-1-identities-governance/1.1-entra-users-groups/scripts/Test-Lab.ps1</code>. Za pierwszym razem skrypt zatrzyma się i wypisze polecenie <code>Install-Module Microsoft.Graph.Users -RequiredVersion ...</code>: skopiuj je dokładnie, z wersją, uruchom i puść <code>Test-Lab.ps1</code> jeszcze raz. Skrypt loguje się wtedy sam, przez Cloud Shell.  Moduł znika razem z sesją Cloud Shell, więc w nowej sesji instalujesz go ponownie.  Side quest 1 robisz na swoim komputerze: zaczyna się od <code>Remove-LabResource.ps1</code>, któremu w Cloud Shell brakuje uprawnień do usuwania kont.  Sam <code>New-LabUser.ps1</code> w Cloud Shell działa. </li>
+<li>Sklonuj skycraft tymi samymi poleceniami co w side queście 1: <code>git clone https://github.com/mbiszczanik/skycraft.git; cd skycraft; git checkout 0b77d5d</code>. Potem uruchom <code>pwsh -File ./module-1-identities-governance/1.1-entra-users-groups/scripts/Test-Lab.ps1</code>. Za pierwszym razem skrypt zatrzyma się i wypisze polecenie <code>Install-Module Microsoft.Graph.Users -RequiredVersion ...</code>: skopiuj je dokładnie, z wersją, uruchom i puść <code>Test-Lab.ps1</code> jeszcze raz. Skrypt loguje się wtedy sam, przez Cloud Shell.  Moduł znika razem z sesją Cloud Shell, więc w nowej sesji instalujesz go ponownie.  Side quest 1 robisz na swoim komputerze: zaczyna się od <code>Remove-LabResource.ps1</code>, któremu w Cloud Shell brakuje uprawnień do usuwania kont.  Sam <code>New-LabUser.ps1</code> w Cloud Shell działa. </li>
 <li>Jeśli któreś polecenie skończy się błędem, przepisz dokładny komunikat i pokaż prowadzącemu.</li>
 </ol>
 <p><strong>Jak sprawdzić:</strong> krok 2 wypisuje trzy grupy SkyCraft, krok 3 pokazuje Malfuriona w <code>SkyCraft-Admins</code>, a <code>Test-Lab.ps1</code> kończy się komunikatem <code>Lab 1.1 validation passed</code> (przy gościu z adresem kolegi zobaczysz <code>[FAIL] User missing</code>, i tak ma być).</p>
