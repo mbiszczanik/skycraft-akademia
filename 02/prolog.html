@@ -503,6 +503,29 @@ details[open] > summary {
     text-decoration: underline;
   }
 }
+
+/* Telefon: długie polecenia i szerokie tabele przewijają się same, nie cała strona. */
+pre {
+  overflow-x: auto;
+}
+
+@media screen and (max-width: 600px) {
+  code {
+    overflow-wrap: anywhere;
+  }
+  pre code {
+    overflow-wrap: normal;
+  }
+  table {
+    display: block;
+    overflow-x: auto;
+  }
+  th,
+  .index td:first-child,
+  .index td:last-child {
+    white-space: normal;
+  }
+}
 </style></head>
 <body><main><div class="eyebrow"><a href="../index.html">SkyCraft: Akademia Chmury</a><button type="button" class="theme-toggle" hidden>Ciemny</button></div>
 <h1 id="prolog-spotkania-2-zasady-studia">Prolog spotkania 2: Zasady studia</h1>
