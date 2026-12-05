@@ -526,7 +526,7 @@ details[open] > summary {
 <p>Laby: <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-3-compute/3.3-containers/lab-guide-3.3.md">Lab 3.3: kontenery</a> · <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-3-compute/3.4-app-service/lab-guide-3.4.md">Lab 3.4: App Service</a></p>
 <h2 id="blok-1-load-game-i-dockerfile-20-min">Blok 1: load game i Dockerfile (20 min)</h2>
 <ul>
-<li><input type="checkbox"> <strong>1.</strong> <code>git pull</code> własnego <code>skycraft-platform</code> (albo <code>git clone</code> na nowym komputerze), folder w VS Code, <code>git config user.name</code> i <code>user.email</code> (tylko w repozytorium, bez <code>--global</code>), <code>az login</code> i <code>az account show</code> (sprawdź, że to Twoja subskrypcja), potem <code>.\load-game.ps1</code>; w czasie wdrożenia (ok. 3 min) przechodzisz do kroku 2 → <a href="https://learn.microsoft.com/en-us/cli/azure/deployment/sub">MS Learn: az deployment sub</a><ul>
+<li><input type="checkbox"> <strong>1.</strong> <code>git pull</code> własnego <code>skycraft-platform</code> (albo <code>git clone</code> na nowym komputerze), folder w VS Code, <code>git config user.name &quot;Imię Nazwisko&quot;</code> i <code>git config user.email &quot;twój@adres&quot;</code> (tylko w repozytorium, bez <code>--global</code>), <code>az login</code> i <code>az account show</code> (sprawdź, że to Twoja subskrypcja), potem <code>.\load-game.ps1</code>; w czasie wdrożenia (ok. 3 min) przechodzisz do kroku 2 → <a href="https://learn.microsoft.com/en-us/cli/azure/deployment/sub">MS Learn: az deployment sub</a><ul>
 <li>ma wyjść: prod wrócił z maszyną; w wyjściach <code>serverUrl</code> i <code>worldVmPrivateIp</code></li>
 </ul>
 </li>
@@ -1042,7 +1042,7 @@ if (-not $planId) {
 }
 </code></pre>
 <p>Trzecia: linię <code>az group delete --name $prodRg --yes</code> zamień na poniższą. Dzięki temu skrypt uruchomiony drugi raz, gdy grupy już nie ma, dojdzie do kroku z planem, zamiast się zatrzymać.</p>
-<pre><code class="language-powershell">if ((az group exists --name $prodRg) -eq &#39;true&#39;) { az group delete --name $prodRg --yes }
+<pre><code class="language-powershell">if ((az group exists --name $prodRg -o tsv) -eq &#39;true&#39;) { az group delete --name $prodRg --yes }
 </code></pre>
 <p>Poza tym w skrypcie nic nie ruszasz: kasowanie grupy radzi sobie z aplikacją wpuszczoną do sieci prywatnej samo, bez odłączania jej wcześniej. Komunikatu w <code>load-game.ps1</code> też nie zmieniasz; wyjście <code>panelUrl</code> pojawi się w kroku 3 skryptu samo.</p>
 <h2 id="gdy-coś-nie-działa">Gdy coś nie działa</h2>
