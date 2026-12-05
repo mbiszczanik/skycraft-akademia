@@ -521,13 +521,13 @@ details[open] > summary {
 <li>Opisać skarbiec <strong>w kodzie</strong> tak, żeby load game przywracał go razem z panelem</li>
 </ol>
 <blockquote>
-<p><strong>SkyCraft Choice: jedno konto w platform, skarbiec w kodzie od dziś.</strong> Laby 4.1-4.4 zakładają trzy konta (platform, dev i prod) i pracują na koncie prod. U nas jest jedno konto w grupie platform, bo save game kasuje prod, a kontenery i udziały mają przeżyć każdy save game. Redundancję wybierasz LRS, a decyzję o kosztach i ryzyku omawia prolog (koncept 1). Dostępu do pliku z zewnątrz nie dajesz kluczem, tylko SAS z polityką, którą możesz cofnąć. Alternatywa w produkcji: dostęp tożsamością zamiast kluczy, prywatny punkt końcowy zamiast service endpointu, redundancja w kilku strefach.</p>
+<p><strong>SkyCraft Choice: jedno konto w platform, skarbiec w kodzie od dziś.</strong> Laby 4.1-4.4 zakładają trzy konta (platform, dev i prod) i pracują na koncie prod. U nas jest jedno konto w grupie platform, bo save game kasuje prod, a kontenery i udziały mają przeżyć każdy save game. Redundancję wybierasz LRS, a decyzję o kosztach i ryzyku omawia prolog (koncept 1). Dostępu do pliku z zewnątrz nie dajesz kluczem, tylko SAS z polityką, którą możesz cofnąć. Alternatywa w produkcji: dostęp tożsamością zamiast kluczy, prywatny punkt końcowy zamiast service endpointu, redundancja w kilku strefach. Laby 4.2-4.4 używają miejscami innych nazw i innej liczby reguł; obowiązują wartości z quest logu.</p>
 </blockquote>
 <!-- quest-log:start -->
 <p>Laby: <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-3-compute/3.4-app-service/lab-guide-3.4.md">Lab 3.4: App Service</a> · <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-4-storage/4.1-storage-accounts/lab-guide-4.1.md">Lab 4.1: konta storage</a> · <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-4-storage/4.2-blob-storage/lab-guide-4.2.md">Lab 4.2: Blob Storage</a> · <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-4-storage/4.3-azure-files/lab-guide-4.3.md">Lab 4.3: Azure Files</a> · <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-4-storage/4.4-storage-security/lab-guide-4.4.md">Lab 4.4: bezpieczeństwo storage</a></p>
 <h2 id="blok-1-load-game-i-sprawdzenie-panelu-15-min">Blok 1: load game i sprawdzenie panelu (15 min)</h2>
 <ul>
-<li><input type="checkbox"> <strong>1.</strong> <code>git pull</code> własnego <code>skycraft-platform</code>, folder w VS Code, <code>az account show</code>, potem <code>.\load-game.ps1</code>; w czasie wdrożenia przechodzisz do kroku 2 → <a href="https://learn.microsoft.com/en-us/cli/azure/deployment/sub">MS Learn: az deployment sub</a><ul>
+<li><input type="checkbox"> <strong>1.</strong> <code>git pull</code> własnego <code>skycraft-platform</code> (na nowym komputerze <code>git clone</code>, a potem <code>git config user.name</code> i <code>user.email</code> w repozytorium), folder w VS Code, <code>az login</code> i <code>az account show</code>, potem <code>.\load-game.ps1</code>; w czasie wdrożenia przechodzisz do kroku 2 → <a href="https://learn.microsoft.com/en-us/cli/azure/deployment/sub">MS Learn: az deployment sub</a><ul>
 <li>ma wyjść: prod wrócił z panelem i maszyną; w wyjściach <code>panelUrl</code></li>
 </ul>
 </li>
@@ -550,7 +550,7 @@ details[open] > summary {
 <li>ma wyjść: <code>Standard_LRS</code> i <code>StorageV2</code></li>
 </ul>
 </li>
-<li><input type="checkbox"> <strong>6.</strong> Konto → <em>Security + networking → Access keys</em>: widzisz dwa klucze (<em>Show</em>); klucz daje pełny dostęp do całego konta, więc nie wklejasz go do czatu ani do repozytorium. Do dostępu z zewnątrz wolisz SAS, który dostanie ograniczony zakres i czas → <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-4-storage/4.1-storage-accounts/lab-guide-4.1.md#step-4112-understanding-access-keys">4.1.12</a><ul>
+<li><input type="checkbox"> <strong>6.</strong> Konto → <em>Security + networking → Access keys</em>: widzisz dwa klucze (<em>Show</em>); klucz daje pełny dostęp do całego konta, więc nie wklejasz go do czatu ani do repozytorium. Do dostępu z zewnątrz użyj SAS-a z ograniczonym zakresem i czasem → <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-4-storage/4.1-storage-accounts/lab-guide-4.1.md#step-4112-understanding-access-keys">4.1.12</a><ul>
 <li>ma wyjść: dwa klucze, <code>key1</code> i <code>key2</code>; nic nie kopiujesz</li>
 </ul>
 </li>
@@ -607,7 +607,7 @@ details[open] > summary {
 <li>ma wyjść: po kilku sekundach adres przestaje działać (błąd 403); SAS podpisany kluczem konta, bez polityki, można unieważnić tylko rotacją klucza</li>
 </ul>
 </li>
-<li><input type="checkbox"> <strong>18.</strong> Konto → <em>Security + networking → Shared access signature</em>: SAS konta: <em>Allowed services</em> tylko <em>Blob</em>, <em>Allowed resource types</em> tylko <em>Object</em>, uprawnienie tylko <em>Read</em>, ważny dwie godziny, podpis kluczem <code>key1</code> (<em>Signing key</em>); <em>Generate SAS and connection string</em>. Z pola <em>Blob service SAS URL</em> bierzesz adres, dopisujesz przed znakiem <code>?</code> ścieżkę <code>/game-assets/hello.txt</code> i otwierasz go w przeglądarce; potem <em>Access keys</em> → <em>Rotate key</em> przy <code>key1</code> i odświeżasz kartę z adresem → <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-4-storage/4.1-storage-accounts/lab-guide-4.1.md#step-4113-rotate-access-keys">4.1.13</a> · <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-4-storage/4.4-storage-security/lab-guide-4.4.md#step-445-rotate-access-key-1">4.4.5</a><ul>
+<li><input type="checkbox"> <strong>18.</strong> Konto → <em>Security + networking → Shared access signature</em>: SAS konta: <em>Allowed services</em> tylko <em>Blob</em>, <em>Allowed resource types</em> tylko <em>Object</em>, uprawnienie tylko <em>Read</em>, ważny dwie godziny, podpis kluczem <code>key1</code> (<em>Signing key</em>); <em>Generate SAS and connection string</em>. Z pola <em>Blob service SAS URL</em> bierzesz adres, dopisujesz tuż przed znakiem <code>?</code> ścieżkę <code>game-assets/hello.txt</code> (po nazwie hosta ma być dokładnie jeden ukośnik) i otwierasz go w przeglądarce; potem <em>Access keys</em> → <em>Rotate key</em> przy <code>key1</code> i odświeżasz kartę z adresem → <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-4-storage/4.1-storage-accounts/lab-guide-4.1.md#step-4113-rotate-access-keys">4.1.13</a> · <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-4-storage/4.4-storage-security/lab-guide-4.4.md#step-445-rotate-access-key-1">4.4.5</a><ul>
 <li>ma wyjść: po rotacji adres przestaje działać po około dwudziestu sekundach; stary klucz nie przejdzie uwierzytelnienia</li>
 </ul>
 </li>
@@ -656,7 +656,7 @@ details[open] > summary {
 </ul>
 <h2 id="blok-8-skarbiec-w-kodzie-20-min">Blok 8: skarbiec w kodzie (20 min)</h2>
 <ul>
-<li><input type="checkbox"> <strong>28.</strong> Pusty plik <code>modules/storage.bicep</code> w repozytorium platformy; moduł (konto, kontener <code>game-assets</code>, udział <code>skycraft-config</code>, reguły sieciowe) generujesz promptem dla Copilota z sekcji „Moduły skarbca”, potem porównujesz z rozwiązaniem wzorcowym. Moduł opisuje to samo konto, które klikałeś w blokach 2-6; w klasie go tylko budujesz<ul>
+<li><input type="checkbox"> <strong>28.</strong> Pusty plik <code>modules/storage.bicep</code> w repozytorium platformy; moduł (konto, kontener <code>game-assets</code>, udział <code>skycraft-config</code>, reguły sieciowe) generujesz promptem dla Copilota z sekcji „Moduły skarbca”, potem porównujesz z rozwiązaniem wzorcowym. Moduł opisuje konto, które klikałeś: samo konto, kontener, udział i reguły sieciowe. Ochrony danych z bloków 4 i 6 nie opisuje. W klasie go tylko budujesz<ul>
 <li>ma wyjść: plik <code>modules/storage.bicep</code>; <code>az bicep build</code> bez błędów</li>
 </ul>
 </li>
@@ -664,7 +664,7 @@ details[open] > summary {
 <li>ma wyjść: po ponownym uruchomieniu polecenia z kroku 26 what-if nie pokazuje już <code>- properties.serviceEndpoints</code></li>
 </ul>
 </li>
-<li><input type="checkbox"> <strong>30.</strong> <code>main.bicep</code>: parametr <code>storageName</code>, moduł <code>storage</code> w <code>platformRg</code>, wyjście <code>storageAccountName</code>; w <code>prod.bicepparam</code> linia <code>param storageName = &#39;platformskycraftswcsaNN&#39;</code><ul>
+<li><input type="checkbox"> <strong>30.</strong> <code>main.bicep</code>: parametr <code>storageName</code>, moduł <code>storage</code> w <code>platformRg</code>, wyjście <code>storageAccountName</code>; w <code>prod.bicepparam</code> linia <code>param storageName = &#39;platformskycraftswcsaNN&#39;</code>. Przed pierwszym wdrożeniem tego kodu (w domu) uruchom what-if z tymi samymi parametrami i przeczytaj zmiany na koncie. Na koniec <code>git add modules/storage.bicep modules/network.bicep main.bicep prod.bicepparam</code>, commit i <code>git push</code><ul>
 <li>ma wyjść: <code>az bicep build</code> bez błędów; moduł <code>storage</code> stoi w grupie platform, więc save game go nie kasuje</li>
 </ul>
 </li>
@@ -686,7 +686,7 @@ details[open] > summary {
 </ul>
 <p>Laby 4.1-4.4 numerują kroki w obrębie labu (4.1.1-4.1.15, 4.2.1-4.2.13, 4.3.1-4.3.8, 4.4.1-4.4.8) i nie mają luk; do tego krok 3.4.13 z labu App Service. Rdzeń to jedno konto w grupie platform, a nie trzy konta z labu (platform, dev, prod). Dziś lab 4.4 używa podsieci <code>WorldSubnet</code>, my używamy <code>AppServiceSubnet</code> z VNet integration ze spotkania 7. Kroki, których laby nie mają (kod w Bicepie, AzCopy, montowanie udziału w aplikacji, własna kopia zapasowa), pisze ten quest log albo side quest.</p>
 <!-- quest-log:end --><h2 id="moduły-skarbca">Moduły skarbca</h2>
-<p>Wzorzec dla kroków 28-30. Zmianę w module sieci sprawdzasz, a zmiany w <code>main.bicep</code> piszesz sam, bo są krótkie i trzeba je rozumieć linijka po linijce. Moduł konta generuje Copilot z komentarza poniżej, a Ty go sprawdzasz.</p>
+<p>Wzorzec dla kroków 28-30. Zmianę w module sieci porównujesz z kodem poniżej, a zmiany w <code>main.bicep</code> piszesz sam, bo są krótkie i trzeba je rozumieć linijka po linijce. Moduł konta generuje Copilot z komentarza poniżej, a Ty go sprawdzasz.</p>
 <h3 id="service-endpoint-w-module-sieci">Service endpoint w module sieci</h3>
 <p>Moduł <code>modules/network.bicep</code> ma już w pętli podsieci właściwość <code>delegations</code> ze spotkania 7. Obok niej dopisujesz opcjonalną listę endpointów, po tej samej zasadzie:</p>
 <pre><code class="language-bicep">        // Opcjonalne service endpointy podsieci (np. Microsoft.Storage). Bez nich what-if pokazuje
@@ -879,7 +879,7 @@ output storageAccountName string = storage.outputs.storageAccountName
 <li><input type="checkbox"> <code>az appservice plan show -g platform-skycraft-swc-rg -n platform-skycraft-swc-asp --query sku.name -o tsv</code> pokazuje <code>F1</code>; jeśli nie, plan → <em>Settings → Scale up (App Service plan)</em> → <em>Free F1</em></li>
 <li><input type="checkbox"> W platform nie zostają zasoby, których nie założyłeś w tych krokach; sprawdzasz <code>az resource list -g platform-skycraft-swc-rg -o table</code></li>
 <li><input type="checkbox"> Repozytorium wypchnięte: <code>modules/storage.bicep</code>, zmienione <code>network.bicep</code>, <code>main.bicep</code>, <code>prod.bicepparam</code></li>
-<li><input type="checkbox"> Wylogowanie z portalu Azure, ze Storage Explorera i z GitHuba w VS Code; okna prywatne zamknięte</li>
+<li><input type="checkbox"> <code>az logout</code>, wylogowanie z portalu Azure, ze Storage Explorera i z GitHuba w VS Code; okna prywatne zamknięte</li>
 </ul>
 <h2 id="side-questy">Side questy</h2>
 <p>Zadania dla tych, którzy skończyli blok przed czasem, i do samodzielnej pracy po zajęciach. Każdy side quest zaczyna od stanu, który masz po wskazanym bloku (kolumna „Po bloku”). Zrobione side questy pokaż prowadzącemu na następnym spotkaniu. Czas każdego zmierzymy na próbie generalnej.</p>
@@ -943,7 +943,7 @@ output storageAccountName string = storage.outputs.storageAccountName
 <h3 id="sq2-własna-kopia-zapasowa-aplikacji">SQ2: Własna kopia zapasowa aplikacji</h3>
 <p><strong>Cel:</strong> zrobić kopię aplikacji na swoim koncie storage i powiedzieć, co ona zawiera.
 <strong>Kroki:</strong> Plan z load game zostaje na B1, niczego nie skalujesz. Konto → kontener <code>backups</code> (<em>Private</em>). Aplikacja → <em>Settings → Backups → Custom backup → Configure</em>: konto <code>platformskycraftswcsaNN</code>, kontener <code>backups</code>; <em>Backup now</em>. Pobierasz <code>.zip</code> i otwierasz go; po obejrzeniu kasujesz plik, bo zawiera klucze aplikacji.
-<strong>Jak sprawdzić:</strong> sprawdź status kopii i jej dziennik oraz archiwum w kontenerze. Podczas prób kopia trwała od kilkunastu sekund do około dwóch minut; dziennik potrafił wymienić pominięte pliki w użyciu, a w kontenerze powstały <code>.zip</code>, <code>.xml</code> i <code>.log</code>. Taki status nie jest wymagany: jeśli kopia jest częściowa, sprawdź, które pliki pominięto, zamiast uznawać samo archiwum za dowód kompletności. W archiwum są pliki aplikacji z <code>/home</code>, a nie zawartość zamontowanego udziału. Konto z włączonym firewallem może być celem własnej kopii przez integrację aplikacji z siecią wirtualną, jeśli konto dopuszcza tę sieć i w konfiguracji kopii włączono <em>Backup/restore over virtual network integration</em>.</p>
+<strong>Jak sprawdzić:</strong> sprawdź status kopii i jej dziennik oraz archiwum w kontenerze. Podczas prób kopia trwała od kilkunastu sekund do około dwóch minut; dziennik potrafił wymienić pominięte pliki w użyciu, a w kontenerze powstały <code>.zip</code>, <code>.xml</code> i <code>.log</code>. Twoja kopia nie musi mieć takiego statusu: jeśli jest częściowa, sprawdź, które pliki pominięto, zamiast uznawać samo archiwum za dowód kompletności. W archiwum są pliki aplikacji z <code>/home</code>, a nie zawartość zamontowanego udziału. Konto z włączonym firewallem może być celem własnej kopii przez integrację aplikacji z siecią wirtualną, jeśli konto dopuszcza tę sieć i w konfiguracji kopii włączono <em>Backup/restore over virtual network integration</em>.</p>
 <h3 id="sq3-udział-plików-zamontowany-w-aplikacji">SQ3: Udział plików zamontowany w aplikacji</h3>
 <p><strong>Cel:</strong> zamontować udział <code>skycraft-config</code> w aplikacji i zobaczyć, co się dzieje, gdy zmieni się klucz albo sieć.
 <strong>Kroki:</strong> aplikacja <code>prod-skycraft-swc-app01</code> → <em>Settings → Configuration → Path mappings → Add storage mount</em>: nazwa, <em>Account name</em>, <em>Storage type: Azure Files</em>, <em>Protocol: SMB</em>, <em>Storage container</em> (udział), <em>Mount path</em> <code>/mnt/config</code>; <em>Add</em>. Portal nie sprawdza mapowania przy zapisie. Potem w koncie obróć klucz, którego używa mapowanie, i zrestartuj aplikację: panel przestaje odpowiadać (503), a log platformy mówi <code>VolumeMountFailure</code>; napraw to, wpisując nowy klucz w mapowaniu. Przy firewallu konta na <em>Selected networks</em> aplikacja startuje, gdy podsieć integracji ma <code>Microsoft.Storage</code> i jest na liście reguł konta; bez tej reguły aplikacja nie startuje. W kodzie mapowanie opisuje moduł panelu (po zasobie <code>auth</code>, przed wyjściami):</p>
@@ -975,8 +975,9 @@ resource mounts &#39;Microsoft.Web/sites/config@2024-04-01&#39; = {
   }
 }
 </code></pre>
+<p>W <code>main.bicep</code>, w <code>params</code> modułu <code>panel</code>, dopisz <code>storageAccountName: storage.outputs.storageAccountName</code> i <code>storageResourceGroup: platformRg.name</code>. Jeśli na czas questa ustawiłeś zaporę na <em>Selected networks</em>, na koniec otwórz konto z powrotem, jak w kroku 27.</p>
 <p><strong>Jak sprawdzić:</strong> po save game i load game mapowanie wraca z kodu, o ile moduł sieci opisuje <code>serviceEndpoints</code>.</p>
-<p>Side questy 4-6: replikacja obiektów (konto docelowe, bez kroku w labie), szyfrowanie kluczem klienta (<a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-4-storage/4.1-storage-accounts/lab-guide-4.1.md">Lab 4.1, krok 4.1.9</a> tylko pokazuje opcję) i prywatny punkt końcowy dla konta. Ich opisy dopiszemy po próbie.</p>
+<p>Side questy 4-6: replikacja obiektów (konto docelowe, bez kroku w labie), szyfrowanie kluczem klienta (<a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-4-storage/4.1-storage-accounts/lab-guide-4.1.md">Lab 4.1, krok 4.1.9</a> tylko pokazuje opcję) i prywatny punkt końcowy dla konta. Te trzy nie mają jeszcze instrukcji; ich opisy dopiszemy po próbie.</p>
 <!-- ankieta:start -->
 <h2 id="na-koniec-mikroankieta">Na koniec: mikroankieta</h2>
 <p>Minuta: pięć pytań do kliknięcia i jedno zdanie. Ankieta jest anonimowa, a na początku następnego spotkania usłyszysz, co zmieniam po Waszych odpowiedziach.</p>

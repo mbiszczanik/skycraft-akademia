@@ -518,7 +518,7 @@ details[open] > summary {
 <li>Zaprosić <strong>gościa B2B</strong> i zarządzać cyklem życia konta (reset hasła, blokada)</li>
 </ol>
 <blockquote>
-<p><strong>SkyCraft Choice: statyczne grupy zabezpieczeń, jedna persona na grupę.</strong> Model uprawnień ma być przejrzysty na pierwszym spotkaniu i kosztować zero (Entra ID Free). Gość to prawdziwy kolega z koła zaproszony na jego e-mail, nie fikcyjny adres z labu: dzięki temu zaproszenie da się przyjąć, a gość realnie istnieje na spotkaniu 2. Alternatywa w produkcji: grupy dynamiczne na atrybutach (dział, stanowisko) i MFA przez Conditional Access (oba wymagają Entra ID P1  ), grupy zagnieżdżone, provisioning z systemu HR.</p>
+<p><strong>SkyCraft Choice: statyczne grupy zabezpieczeń, jedna persona na grupę.</strong> Model uprawnień ma być przejrzysty na pierwszym spotkaniu i kosztować zero (Entra ID Free). Gość to prawdziwy kolega z koła zaproszony na jego e-mail, nie fikcyjny adres z labu: dzięki temu zaproszenie da się przyjąć, a gość realnie istnieje na spotkaniu 2. Alternatywa w produkcji: grupy dynamiczne na atrybutach (dział, stanowisko) i MFA przez Conditional Access (oba wymagają Entra ID P1), grupy zagnieżdżone, provisioning z systemu HR.</p>
 </blockquote>
 <!-- quest-log:start -->
 <p>Laby: <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-1-identities-governance/1.1-entra-users-groups/lab-guide-1.1.md">Lab 1.1: użytkownicy i grupy Entra ID</a></p>
@@ -752,7 +752,7 @@ details[open] > summary {
 <strong>Jak sprawdzić:</strong> porównałeś odpowiedź Copilota z listą Users i zapisałeś, czy się zgadza. Rozbieżność też zanotuj: to pierwsze „zweryfikuj, co wygenerował Copilot” w semestrze.</p>
 <h3 id="sq6-pierwsze-polecenia-w-cloud-shell">SQ6: Pierwsze polecenia w Cloud Shell</h3>
 <p><strong>Cel:</strong> zobaczyć grupy z labu z wiersza poleceń zamiast z portalu i poznać terminal, który wraca na kolejnych spotkaniach.
-<strong>Kroki:</strong> otwórz Cloud Shell tak, jak opisuje sekcja <a href="#cloud-shell-pierwsze-uruchomienie">„Cloud Shell: pierwsze uruchomienie”</a>. Z checklisty labu uruchamiasz kroki 2 i 3, a logujesz się inaczej niż w kroku 1. <code>Get-MgUser</code> wymaga modułu <code>Microsoft.Graph.Users</code>, którego Cloud Shell nie ma : doinstalujesz go w kroku 3.</p>
+<strong>Kroki:</strong> otwórz Cloud Shell tak, jak opisuje sekcja <a href="#cloud-shell-pierwsze-uruchomienie">„Cloud Shell: pierwsze uruchomienie”</a>. Z checklisty labu uruchamiasz kroki 2 i 3, a logujesz się inaczej niż w kroku 1. <code>Get-MgUser</code> wymaga modułu <code>Microsoft.Graph.Users</code>, którego Cloud Shell nie ma: doinstalujesz go w kroku 3.</p>
 <ol>
 <li>Uruchom <code>Connect-MgGraph -Identity -NoWelcome</code>. Cloud Shell loguje Cię wtedy swoją tożsamością, bez kodu i bez strony logowania.  Polecenia z kroku 1 checklisty (<code>Connect-MgGraph -Scopes ...</code>) tu nie używasz: czeka na jednorazowy kod wpisany na osobnej stronie, a przy koncie prywatnym kończy się błędem po upływie 120 sekund nawet po poprawnym zalogowaniu. </li>
 <li>Uruchom kroki 2 i 3 checklisty.</li>

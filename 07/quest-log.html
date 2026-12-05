@@ -520,13 +520,13 @@ details[open] > summary {
 <li>Opisać rejestr i panel <strong>w kodzie</strong> tak, żeby load game przyniósł panel razem z logowaniem</li>
 </ol>
 <blockquote>
-<p><strong>SkyCraft Choice: jeden obraz w dwóch miejscach, rejestr, tożsamość i plan w platform, panel w kodzie od dziś.</strong> Laby 3.3 i 3.4 budują w dev: kontener z cudzym przykładem <code>aci-helloworld</code>, statyczną stronę na stosie Node i plan Premium V4 P0V4 za ok. 69 USD miesięcznie, czyli tyle co S1. U nas jest własny panel gracza, jeden obraz uruchomiony najpierw w ACI, a potem w App Service, na planie B1 za ok. 13 USD miesięcznie; S1 bierzemy tylko na czas slotów, a między spotkaniami plan stoi w platform na darmowym F1. Plan tworzysz raz na cały kurs, bo Azure ogranicza, ile razy subskrypcja może tworzyć plany, a zmiana rozmiaru planu to nie tworzenie. Rejestr stoi w grupie platform, więc save game go nie kasuje i obraz czeka na spotkania 8 i 9 (ok. 5 USD miesięcznie do końca kursu). App Service pobiera obraz tożsamością zarządzaną, nie hasłem admina. Obraz panelu bierzesz gotowy: budowanie w Azure (ACR Tasks) jest wstrzymane na subskrypcjach opłacanych darmowymi kredytami, także na Azure for Students, więc kurs zbudował go z tego samego Dockerfile, który piszesz, a Ty kopiujesz go do swojego rejestru (<code>az acr import</code>). Własne budowanie w GitHubie to side quest 4. Container Apps to side quest 2, a do kopii zapasowej aplikacji wracamy na spotkaniu 8, gdy powstanie konto storage, na którym zapisuje się kopia konfigurowana samodzielnie. Alternatywa w produkcji: obraz budowany przez GitHub Actions przy każdym commicie, prywatny punkt końcowy dla aplikacji i rejestru zamiast publicznego adresu, plan Premium w kilku strefach.</p>
+<p><strong>SkyCraft Choice: jeden obraz w dwóch miejscach, rejestr, tożsamość i plan w platform, panel w kodzie od dziś.</strong> Laby 3.3 i 3.4 budują w dev: kontener z cudzym przykładem <code>aci-helloworld</code>, statyczną stronę na stosie Node i plan Premium V4 P0V4 za ok. 69 USD miesięcznie, czyli tyle co S1. U nas jest własny panel gracza, jeden obraz uruchomiony najpierw w ACI, a potem w App Service, na planie B1 za ok. 13 USD miesięcznie; S1 bierzemy tylko na czas slotów, a między spotkaniami plan stoi w platform na darmowym F1. Plan tworzysz raz na cały kurs, bo Azure ogranicza, ile razy subskrypcja może tworzyć plany, a zmiana rozmiaru planu to nie tworzenie. Rejestr stoi w grupie platform, więc save game go nie kasuje i obraz czeka na spotkania 8 i 9 (ok. 5 USD miesięcznie do końca kursu). App Service pobiera obraz tożsamością zarządzaną, nie hasłem admina. Obraz panelu bierzesz gotowy: budowanie w Azure (ACR Tasks) jest wstrzymane na subskrypcjach opłacanych darmowymi kredytami, także na Azure for Students, więc kurs zbudował go z tego samego Dockerfile, który piszesz, a Ty kopiujesz go do swojego rejestru (<code>az acr import</code>). Własne budowanie w GitHubie to side quest 3. Container Apps to side quest 2, a do kopii zapasowej aplikacji wracamy na spotkaniu 8, gdy powstanie konto storage, na którym zapisuje się kopia konfigurowana samodzielnie. Alternatywa w produkcji: obraz budowany przez GitHub Actions przy każdym commicie, prywatny punkt końcowy dla aplikacji i rejestru zamiast publicznego adresu, plan Premium w kilku strefach.</p>
 </blockquote>
 <!-- quest-log:start -->
 <p>Laby: <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-3-compute/3.3-containers/lab-guide-3.3.md">Lab 3.3: kontenery</a> · <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-3-compute/3.4-app-service/lab-guide-3.4.md">Lab 3.4: App Service</a></p>
 <h2 id="blok-1-load-game-i-dockerfile-20-min">Blok 1: load game i Dockerfile (20 min)</h2>
 <ul>
-<li><input type="checkbox"> <strong>1.</strong> <code>git pull</code> własnego <code>skycraft-platform</code> (albo <code>git clone</code> na nowym komputerze), folder w VS Code, <code>az account show</code>, potem <code>.\load-game.ps1</code>; w czasie wdrożenia (ok. 3 min) przechodzisz do kroku 2 → <a href="https://learn.microsoft.com/en-us/cli/azure/deployment/sub">MS Learn: az deployment sub</a><ul>
+<li><input type="checkbox"> <strong>1.</strong> <code>git pull</code> własnego <code>skycraft-platform</code> (albo <code>git clone</code> na nowym komputerze), folder w VS Code, <code>git config user.name</code> i <code>user.email</code> (tylko w repozytorium, bez <code>--global</code>), <code>az login</code> i <code>az account show</code> (sprawdź, że to Twoja subskrypcja), potem <code>.\load-game.ps1</code>; w czasie wdrożenia (ok. 3 min) przechodzisz do kroku 2 → <a href="https://learn.microsoft.com/en-us/cli/azure/deployment/sub">MS Learn: az deployment sub</a><ul>
 <li>ma wyjść: prod wrócił z maszyną; w wyjściach <code>serverUrl</code> i <code>worldVmPrivateIp</code></li>
 </ul>
 </li>
@@ -678,7 +678,7 @@ details[open] > summary {
 <li><code>CMD</code> w postaci listy (<code>[&quot;gunicorn&quot;, ...]</code>), bez <code>flask run</code></li>
 <li>w <code>CMD</code> jeden proces roboczy i cztery wątki (<code>--workers 1 --threads 4</code>). Proces bez wątków odbiera w ACI nowe połączenie dopiero po swoim limicie czasu, czyli po ok. 15 sekundach, i tyle czekasz na każde odświeżenie panelu</li>
 <li>żadnego <code>ENV</code> z hasłem, adresem serwera świata ani kluczem: <code>WORLD_SERVER_URL</code> ustawiasz w Azure, nie w obrazie</li>
-<li><code>.dockerignore</code> leży w <code>app/</code>, obok <code>Dockerfile</code>, bo folder <code>app/</code> jest kontekstem budowania: narzędzie, które buduje obraz (u kursu i w side queście 4 GitHub Actions), wysyła go w całości</li>
+<li><code>.dockerignore</code> leży w <code>app/</code>, obok <code>Dockerfile</code>, bo folder <code>app/</code> jest kontekstem budowania: narzędzie, które buduje obraz (u kursu i w side queście 3, w GitHub Actions), wysyła go w całości</li>
 </ul>
 <details>
 <summary>Wzorcowy Dockerfile i .dockerignore (rozwiń, gdy prowadzący powie albo gdy kończysz w domu)</summary><pre><code class="language-dockerfile"># Panel gracza SkyCraft. Z tego pliku kurs zbudował obraz ghcr.io/mbiszczanik/skycraft-panel:v1.
@@ -699,7 +699,7 @@ Dockerfile
 .dockerignore
 </code></pre>
 </details><h2 id="moduły-panelu">Moduły panelu</h2>
-<p>Wzorzec dla kroków 22-24. Delegację w module sieci sprawdzasz, a zmiany w <code>main.bicep</code> piszesz sam, bo to krótkie i trzeba je rozumieć linijka po linijce. Trzy nowe moduły generuje Copilot z komentarzy poniżej, a Ty je sprawdzasz.</p>
+<p>Wzorzec dla kroków 22-24. Delegację w module sieci sprawdzasz, a zmiany w <code>main.bicep</code> piszesz sam, bo są krótkie i trzeba je rozumieć linijka po linijce. Trzy nowe moduły generuje Copilot z komentarzy poniżej, a Ty je sprawdzasz.</p>
 <h3 id="delegacja-w-module-sieci">Delegacja w module sieci</h3>
 <p>Moduł <code>modules/network.bicep</code> z labu 3.1.11 ma już właściwość <code>delegations</code> w pętli podsieci, po <code>networkSecurityGroup</code> i <code>defaultOutboundAccess</code>. Sprawdź, że Twój ją ma; jeśli nie, dopisz:</p>
 <pre><code class="language-bicep">        // Opcjonalna delegacja podsieci (AppServiceSubnet dla App Service). Bez niej Azure odrzuca
@@ -1020,7 +1020,7 @@ module panel &#39;modules/webapp.bicep&#39; = {
 output panelUrl string = &#39;https://${panel.outputs.defaultHostName}&#39;
 </code></pre>
 <p>Do <code>prod.bicepparam</code> dochodzą dwie linie: <code>param acrName = &#39;platformskycraftswcacrNN&#39;</code> z Twoim numerem i <code>param authClientId = &#39;&lt;Application (client) ID z kroku 20&gt;&#39;</code>. Identyfikator rejestracji aplikacji nie jest sekretem: każdy, kto otworzy stronę logowania panelu, widzi go w adresie.</p>
-<p>W <code>save-game.ps1</code> zmieniasz dwie rzeczy. Pierwsza to linia z komunikatem o czasie. Mówiła „ok. 2 minuty”, a to nie zgadzało się już na spotkaniu 6: grupa prod z samą maszyną znikała w ok. 5 minut i z panelem trwa to tyle samo. Teraz to poprawiasz:</p>
+<p>W <code>save-game.ps1</code> zmieniasz trzy rzeczy. Pierwsza to linia z komunikatem o czasie. Mówiła „ok. 2 minuty”, a to nie zgadzało się już na spotkaniu 6: grupa prod z samą maszyną znikała w ok. 5 minut i z panelem trwa to tyle samo. Teraz to poprawiasz:</p>
 <pre><code class="language-powershell">Write-Host &quot;2/4 Grupa $prodRg (skrypt czeka, aż zniknie: ok. 5 minut)&quot;
 </code></pre>
 <p>Druga to nowy krok zaraz po kasowaniu grupy. Plan zostaje w platform, a save game obniża go do darmowego F1; wcześniej kasuje ustawienie autoskalowania z bloku 4, którego kod nie opisuje. Pod <code>$privateZone</code> dopisujesz <code>$plan        = &#39;platform-skycraft-swc-asp&#39;</code>, numery kroków zmieniasz na 1/4, 2/4 i 4/4, a przed końcowym <code>Write-Host &#39;4/4 Co zostało:&#39;</code> wstawiasz:</p>
@@ -1040,6 +1040,9 @@ if (-not $planId) {
   }
   az appservice plan update --resource-group $platformRg --name $plan --sku F1 --output none
 }
+</code></pre>
+<p>Trzecia: linię <code>az group delete --name $prodRg --yes</code> zamień na poniższą. Dzięki temu skrypt uruchomiony drugi raz, gdy grupy już nie ma, dojdzie do kroku z planem, zamiast się zatrzymać.</p>
+<pre><code class="language-powershell">if ((az group exists --name $prodRg) -eq &#39;true&#39;) { az group delete --name $prodRg --yes }
 </code></pre>
 <p>Poza tym w skrypcie nic nie ruszasz: kasowanie grupy radzi sobie z aplikacją wpuszczoną do sieci prywatnej samo, bez odłączania jej wcześniej. Komunikatu w <code>load-game.ps1</code> też nie zmieniasz; wyjście <code>panelUrl</code> pojawi się w kroku 3 skryptu samo.</p>
 <h2 id="gdy-coś-nie-działa">Gdy coś nie działa</h2>
@@ -1068,7 +1071,7 @@ if (-not $planId) {
 <tr>
 <td><code>az acr build</code> kończy się błędem <code>TasksOperationsNotAllowed</code>: <code>ACR Tasks requests for the registry … are not permitted.</code></td>
 <td>budowanie w Azure (ACR Tasks) jest wstrzymane na subskrypcjach opłacanych darmowymi kredytami, także na Azure for Students</td>
-<td>nie budujesz w Azure: krok 7 importuje gotowy obraz kursu (<code>az acr import</code>), a własny obraz zbudujesz w GitHubie (side quest 4)</td>
+<td>nie budujesz w Azure: krok 7 importuje gotowy obraz kursu (<code>az acr import</code>), a własny obraz zbudujesz w GitHubie (side quest 3)</td>
 <td><a href="prolog.html#1-obraz-rejestr-i-budowanie-w-chmurze">koncept 1</a></td>
 </tr>
 <tr>
@@ -1098,7 +1101,7 @@ if (-not $planId) {
 <tr>
 <td>Panel w ACI odpowiada dopiero po ok. 15 sekundach, i tak przy każdym odświeżeniu</td>
 <td><code>CMD</code> w Dockerfile bez wątków: taki proces gunicorna odbiera w ACI nowe połączenie dopiero po swoim limicie czasu</td>
-<td>w <code>CMD</code> <code>--workers 1 --threads 4</code>, <code>az acr build</code> jeszcze raz, kontener utwórz ponownie</td>
+<td>obraz kursu <code>v1</code> ma wątki, więc sprawdź, czy zaimportowałeś właśnie jego. Przy własnym obrazie ustaw w <code>CMD</code> <code>--workers 1 --threads 4</code>, zbuduj go w GitHubie (side quest 3), zaimportuj pod nowym tagiem i utwórz kontener z tym tagiem</td>
 <td><a href="prolog.html#1-obraz-rejestr-i-budowanie-w-chmurze">koncept 1</a></td>
 </tr>
 <tr>
@@ -1139,15 +1142,9 @@ if (-not $planId) {
 </tr>
 <tr>
 <td>Slot <code>staging</code> odpowiada błędem HTTP 503, a w <em>Log stream</em> jest <code>ImagePullUnauthorizedFailure</code></td>
-<td><em>Clone settings from</em> kopiuje ustawienia, ale nie kopiuje tożsamości, więc slot nie ma czym pobrać obrazu z rejestru</td>
-<td>slot → <em>Settings → Identity → User assigned</em> → dodaj <code>platform-skycraft-swc-id-panel</code>; po ok. minucie slot pokazuje „Wersja: 2”</td>
+<td>slot z portalu nie dostaje ani tożsamości, ani kontenera aplikacji</td>
+<td>slot → <em>Settings → Identity → User assigned</em> → dodaj <code>platform-skycraft-swc-id-panel</code>, potem <em>Deployment Center</em> → <em>Containers</em> → <em>+ Add</em> → <em>Custom container</em>, z wartościami z kroku 17</td>
 <td><a href="prolog.html#3-to%C5%BCsamo%C5%9B%C4%87-zarz%C4%85dzana-zamiast-has%C5%82a-do-rejestru">koncept 3</a></td>
-</tr>
-<tr>
-<td>Na slocie <code>staging</code> serwer świata jest offline, choć na produkcji online</td>
-<td>VNet integration ma tylko produkcja; slot swojej nie dostaje ani z klonowania, ani z zamiany</td>
-<td>nic; po zamianie produkcja dalej widzi sieć prywatną, bo integracja zostaje przy produkcji</td>
-<td><a href="prolog.html#4-vnet-integration-panel-widzi-sie%C4%87-prywatn%C4%85">koncept 4</a></td>
 </tr>
 <tr>
 <td>Logowanie: <code>AADSTS50011</code> (redirect URI)</td>
@@ -1220,7 +1217,8 @@ if (-not $planId) {
 <li><input type="checkbox"> <code>az group list</code> nie pokazuje też <code>DefaultResourceGroup-…</code> z obszarem roboczym Log Analytics po kreatorze ACI; jeśli pokazuje, sprzątasz ją według sekcji „Gdy coś nie działa”</li>
 <li><input type="checkbox"> Kto zrobił side quest 2: <code>az group list</code> nie pokazuje żadnej dodatkowej grupy po Container Apps</li>
 <li><input type="checkbox"> Repozytorium wypchnięte: <code>app/</code>, <code>modules/plan.bicep</code>, <code>modules/registry.bicep</code>, <code>modules/webapp.bicep</code>, zmienione <code>network.bicep</code>, <code>main.bicep</code>, <code>prod.bicepparam</code>, <code>save-game.ps1</code></li>
-<li><input type="checkbox"> Wylogowanie z portalu Azure i z GitHuba w VS Code; okna prywatne zamknięte</li>
+<li><input type="checkbox"> Jeśli panel z kodu działa i logowanie przechodzi, możesz w rejestracji aplikacji panelu (<em>Certificates &amp; secrets</em>) skasować sekret utworzony przez kreator</li>
+<li><input type="checkbox"> <code>az logout</code>, wylogowanie z portalu Azure i z GitHuba w VS Code; okna prywatne zamknięte</li>
 </ul>
 <h2 id="side-questy">Side questy</h2>
 <p>Zadania dla tych, którzy skończyli blok przed czasem, i do samodzielnej pracy po zajęciach. Każdy side quest jest niezależny od rdzenia. Kolumna „Po bloku” mówi, od kiedy da się go zacząć. Zrobione side questy pokaż prowadzącemu na następnym spotkaniu.</p>
@@ -1264,11 +1262,11 @@ if (-not $planId) {
 <h3 id="sq1-lista-wpuszczonych-graczy">SQ1: Lista wpuszczonych graczy</h3>
 <p><strong>Cel:</strong> zobaczyć, że o tym, kto wchodzi do panelu, decyduje Entra, a nie kod aplikacji.
 <strong>Kroki:</strong> <em>Microsoft Entra ID → Enterprise applications</em> → aplikacja o nazwie panelu → <em>Properties</em> → <em>Assignment required?: Yes</em> → <em>Save</em>; <em>Users and groups</em>: jesteś tu już, bo przypisanie powstało przy zgodzie administratora w kroku 20; nikogo nie dodajesz. Kolega z pary próbuje wejść do Twojego panelu. Potem spróbuj dodać grupę <code>SkyCraft-Developers</code> ze spotkania 1 i przeczytaj, co mówi portal.
-<strong>Jak sprawdzić:</strong> Ty wchodzisz; kolega zatrzymuje się na stronie Microsoftu z błędem <code>AADSTS50105</code>, który mówi, że administrator zablokował aplikację dla osób bez przypisanego dostępu. W komunikacie widać jego nazwę w Twoim katalogu, tę z <code>#EXT#</code> w środku, a nie adres, który panel pokazał mu po zalogowaniu: ta sama osoba, dwa zapisy. Przy grupie: przypisanie grupy do aplikacji wymaga licencji Entra ID P1 albo P2 — <a href="https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/assign-user-or-group-access-portal#prerequisites">tak mówi dokumentacja</a> — więc na darmowym Entra ID dodajesz osoby pojedynczo. W tenancie bez licencji portal przy dodawaniu przypisania pisze: „Groups are not available for assignment due to your Active Directory plan level. You can assign individual users to the application.” Ustawienie żyje w tenancie, więc save game go nie rusza.</p>
+<strong>Jak sprawdzić:</strong> Ty wchodzisz; kolega zatrzymuje się na stronie Microsoftu z błędem <code>AADSTS50105</code>, który mówi, że administrator zablokował aplikację dla osób bez przypisanego dostępu. W komunikacie widać jego nazwę w Twoim katalogu, tę z <code>#EXT#</code> w środku, a nie adres, który panel pokazał mu po zalogowaniu: ta sama osoba, dwa zapisy. Przy grupie: przypisanie grupy do aplikacji wymaga licencji Entra ID P1 albo P2 (<a href="https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/assign-user-or-group-access-portal#prerequisites">tak mówi dokumentacja</a>), więc na darmowym Entra ID dodajesz osoby pojedynczo. W tenancie bez licencji portal przy dodawaniu przypisania pisze: „Groups are not available for assignment due to your Active Directory plan level. You can assign individual users to the application.” Ustawienie żyje w tenancie, więc save game go nie rusza.</p>
 <h3 id="sq2-container-apps-z-tego-samego-obrazu">SQ2: Container Apps z tego samego obrazu</h3>
 <p><strong>Cel:</strong> trzeci sposób uruchomienia tego samego obrazu i skalowanie liczbą żądań zamiast procesora.
 <strong>Kroki:</strong> wg 3.3.6-3.3.9, w wariancie prod: <em>Container Apps → Create</em>, grupa <code>prod-skycraft-swc-rg</code> i region <em>Sweden Central</em> (kreator podsuwa pierwszą grupę z listy i inny region), nazwa <code>prod-skycraft-swc-ca-panel</code>, nowe środowisko <code>prod-skycraft-swc-cae</code>, w nim <em>Monitoring</em> → <em>Don&#39;t save logs</em>; jeśli pole nazwy środowiska pokazuje <em>Failed to validate Container App Environment name</em>, subskrypcja nie ma jeszcze dostawcy Container Apps: <code>az provider register -n Microsoft.App --wait</code> (ok. minuty), potem zamknij kreator i otwórz go od nowa; kontener: obraz <code>panel:v1</code> z Twojego rejestru, <em>Authentication type: Managed identity</em>; Twojej tożsamości <code>platform-skycraft-swc-id-panel</code> tu nie wybierzesz: kreator bierze tożsamość systemową środowiska i sam nadaje jej rolę <em>AcrPull</em> na rejestrze; 0,5 vCPU i 1 GiB (domyślnie), zmienna <code>WORLD_SERVER_URL</code> jak w bloku 3; <em>Ingress</em>: zaznaczony, <em>Accepting traffic from anywhere</em> (domyślnie jest ruch tylko ze środowiska), port docelowy 8080. Kreator nie ma zakładki skalowania: po utworzeniu aplikacja → <em>Scale</em>: <em>Min replicas</em> 1, <em>Max replicas</em> 3 (domyślnie 0 i 10), reguła <code>http-scaler</code> na 10 równoczesnych żądań już tam jest → <em>Save as a new revision</em>.
-<strong>Jak sprawdzić:</strong> adres aplikacji z <em>Overview</em> pokazuje panel po <code>https://</code>; serwer świata offline, bo środowisko nie jest w sieci prod. Podsumowanie kreatora wymienia nowy obszar roboczy Log Analytics nawet przy <em>Don&#39;t save logs</em>, ale ten obszar nie powstaje; kreator zakłada za to pustą grupę <code>DefaultResourceGroup-SEC</code>, której save game nie kasuje: skasuj ją sam (<code>az group delete --name DefaultResourceGroup-SEC</code>). W IAM rejestru zostaje wtedy przypisanie <em>AcrPull</em> środowiska, którego już nie ma; skasuj je, tak jak ręczne przypisanie w kroku 25. Środowisko wydłuża save game: na próbie grupa prod kasowała się prawie pół godziny zamiast pięciu minut, więc rób ten side quest w domu albo zostaw na save game czas.</p>
+<strong>Jak sprawdzić:</strong> adres aplikacji z <em>Overview</em> pokazuje panel po <code>https://</code>; serwer świata offline, bo środowisko nie jest w sieci prod. Podsumowanie kreatora wymienia nowy obszar roboczy Log Analytics nawet przy <em>Don&#39;t save logs</em>, ale ten obszar nie powstaje; kreator zakłada za to pustą grupę <code>DefaultResourceGroup-SEC</code>, której save game nie kasuje. Grupa o tej nazwie mogła istnieć wcześniej, więc najpierw sprawdź <code>az resource list -g DefaultResourceGroup-SEC -o table</code>. Skasuj ją sam (<code>az group delete --name DefaultResourceGroup-SEC</code>) tylko wtedy, gdy lista jest pusta. W IAM rejestru zostaje wtedy przypisanie <em>AcrPull</em> środowiska, którego już nie ma; skasuj je, tak jak ręczne przypisanie w kroku 25. Środowisko wydłuża save game: na próbie grupa prod kasowała się prawie pół godziny zamiast pięciu minut, więc rób ten side quest w domu albo zostaw sobie czas na save game.</p>
 <h3 id="sq3-własny-obraz-przez-github-actions">SQ3: Własny obraz przez GitHub Actions</h3>
 <p><strong>Cel:</strong> zbudować obraz z własnego <code>Dockerfile</code> tak, jak kurs zbudował swój: w chmurze GitHuba, bez Dockera na komputerze i bez ACR Tasks.
 <strong>Kroki:</strong> w repozytorium <code>skycraft-platform</code> plik <code>.github/workflows/panel-image.yml</code> z treścią niżej (w tagu wpisz swój login GitHub małymi literami); commit, push, a w GitHubie → <em>Actions</em> poczekaj, aż przebieg skończy się na zielono (sam plik workflow uruchamia przebieg tylko dlatego, że jest na liście <code>paths</code>). Pakiet powstaje jako prywatny: profil → <em>Packages</em> → <code>skycraft-panel</code> → <em>Package settings</em> → <em>Change visibility</em> → <em>Public</em>; bez tego import kończy się błędem <code>StatusCode: 401, Reason: Unauthorized</code>. Potem <code>az acr import --name platformskycraftswcacrNN --source ghcr.io/&lt;login&gt;/skycraft-panel:v2 --image panel:v2</code>.</p>
