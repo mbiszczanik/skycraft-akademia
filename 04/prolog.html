@@ -565,7 +565,7 @@ pre {
 <li>Eksport traktowany jako kod źródłowy i wdrażany w innym środowisku. Identyfikatory subskrypcji i nazwy są na sztywno; wdrożenie albo się wysypie, albo postawi zasoby z nazwami produkcji w środowisku deweloperskim.</li>
 <li>Zasób, którego w eksporcie nie ma, bo stoi w innej grupie albo został skasowany. Eksport to zdjęcie grupy w tej sekundzie; load balancer ze spotkania 3 na nim nie będzie.</li>
 <li>Brak <code>dependsOn</code> przy zasobie, który odwołuje się do innego przez identyfikator. ARM spróbuje utworzyć oba naraz i drugi się nie powiedzie. W eksporcie zależności są; we własnoręcznie pisanym ARM łatwo je zgubić.</li>
-<li>Stara <code>apiVersion</code> skopiowana z przykładu sprzed lat: właściwość, której potrzebujesz, w tej wersji nie istnieje, a błąd mówi tylko „nieznana właściwość”.</li>
+<li>Stara <code>apiVersion</code> skopiowana z przykładu sprzed lat: właściwość, której potrzebujesz, w tej wersji nie istnieje. Wdrożenie ją odrzuci, choć sama walidacja przed wdrożeniem przechodzi, a komunikat podaje, od której wersji ta właściwość działa.</li>
 </ul>
 <p><strong>Na egzaminie AZ-104.</strong> „Które sekcje szablonu ARM są wymagane?” (<code>$schema</code>, <code>contentVersion</code>, <code>resources</code>; reszta opcjonalna). „Musisz zwrócić adres IP utworzonego zasobu do skryptu wywołującego. Gdzie go umieścisz?” (<code>outputs</code>). „Zasób B wymaga, aby zasób A istniał wcześniej. Co dodasz?” (<code>dependsOn</code> w zasobie B).</p>
 <hr>
