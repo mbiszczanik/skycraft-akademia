@@ -805,12 +805,6 @@ output workspaceName string = monitoring.outputs.workspaceName
 <td><a href="prolog.html#5-azure-backup-sejf-polityka-i-przywracanie">koncept 5</a></td>
 </tr>
 <tr>
-<td><code>az acr build</code> kończy się <code>TasksOperationsNotAllowed</code> (przepis na odbudowę od zera)</td>
-<td>na koncie bez płatnej subskrypcji ACR Tasks jest zablokowane</td>
-<td>wgraj obraz do rejestru poleceniem <code>az acr import</code> z rejestru, w którym go masz</td>
-<td><a href="#po-zaj%C4%99ciach">Po zajęciach</a></td>
-</tr>
-<tr>
 <td><em>Backup now</em> kończy się po kilku sekundach błędem <code>400211</code> („An invalid policy is configured on the VM which is preventing Snapshot operation”)</td>
 <td>kopia założyła własną grupę migawek <code>AzureBackupRG_swedencentral_1</code> bez tagów, a polityka <em>Require-Environment-Tag-RG</em> ze spotkania 2 ją odrzuciła</td>
 <td>załóż grupę <code>platform-skycraft-swc-rpc1-rg</code> z czterema tagami i wskaż ją w polityce kopii (krok 13: sejf → <em>Backup policies</em> → polityka → <em>Modify</em> → <em>Azure Backup Resource Group</em>), potem <em>Backup now</em> jeszcze raz; przyczynę potwierdza zdarzenie odmowy polityki w <em>Activity Log</em> (jego nazwę podaje lab 5.2, Issue 2; na próbie go nie czytaliśmy)</td>
@@ -1034,7 +1028,7 @@ output workspaceName string = monitoring.outputs.workspaceName
 <li>Klucz SSH ze spotkania 6: grupa <code>platform-skycraft-swc-rg</code> (<code>az group create --name platform-skycraft-swc-rg --location swedencentral --tags Project=SkyCraft Environment=Platform CostCenter=MSDN Owner=&lt;Twój login&gt;</code>), potem zasób klucza <code>az sshkey create --name platform-skycraft-swc-ssh --resource-group platform-skycraft-swc-rg --public-key &quot;@&lt;ścieżka do pliku .pub&gt;&quot;</code>. Klucz publiczny masz w pliku <code>.pub</code> ze spotkania 6.</li>
 <li>W <code>prod.bicepparam</code> i <code>main.bicep</code> nazwy rejestru i konta storage (unikalne na całym świecie, dlatego z Twoim numerem; czy nazwa po skasowaniu jest od razu wolna, nie sprawdzaliśmy).</li>
 <li><code>.\load-game.ps1</code>: sieć, maszyna, panel, monitoring, rejestr, tożsamość, plan, konto storage z kontenerem i udziałem.</li>
-<li>Obraz panelu: <code>az acr build --registry &lt;rejestr&gt; --image panel:v1 app</code>. Na koncie bez płatnej subskrypcji ten krok kończy się <code>TasksOperationsNotAllowed</code>; wtedy wgraj obraz kursu, jak w kroku 7 spotkania 7: <code>az acr import --name &lt;rejestr&gt; --source ghcr.io/mbiszczanik/skycraft-panel:v1 --image panel:v1</code>.</li>
+<li>Obraz panelu: <code>az acr import --name &lt;rejestr&gt; --source ghcr.io/mbiszczanik/skycraft-panel:v1 --image panel:v1</code>, jak w kroku 7 spotkania 7.</li>
 <li>Restart aplikacji <code>prod-skycraft-swc-app01</code> po wgraniu obrazu i wejście na <code>panelUrl</code>.</li>
 <li>Dane, których kod nie opisuje: pliki w kontenerze <code>game-assets</code> i w udziale <code>skycraft-config</code> wgrywasz od nowa.</li>
 <li>Rejestracja aplikacji panelu ze spotkania 7 (Entra) zostaje, bo niczego jej nie kasowaliśmy; jeśli skasowałeś ją sam, utwórz ją od nowa według quest logu spotkania 7.</li>

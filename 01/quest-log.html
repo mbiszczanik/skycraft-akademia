@@ -577,7 +577,7 @@ pre {
 <li>ma wyjść: gość widoczny na liście All Users z typem Guest</li>
 </ul>
 </li>
-<li><input type="checkbox"> <strong>7.</strong> Cykl życia konta: reset hasła Chromie, blokada logowania Khadgara i odblokowanie (Users → użytkownik → Reset password / Edit properties); walidacja w portalu według checklisty labu. Pomiń w niej adres gościa z labu, SSPR i przegląd licencji. Polecenia PowerShell z checklisty dziś pomijasz: część z nich uruchomisz w Cloud Shell w side queście 6. → <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-1-identities-governance/1.1-entra-users-groups/lab-checklist-1.1.md">lab-checklist-1.1</a><ul>
+<li><input type="checkbox"> <strong>7.</strong> Cykl życia konta: reset hasła Chromie, blokada logowania Khadgara i odblokowanie (Users → użytkownik → Reset password / Edit properties); walidacja w portalu według checklisty labu. Pomiń w niej adres gościa z labu, SSPR i przegląd licencji. Polecenia PowerShell z checklisty dziś pomijasz: część z nich uruchomisz w Cloud Shell w side queście 4. → <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-1-identities-governance/1.1-entra-users-groups/lab-checklist-1.1.md">lab-checklist-1.1</a><ul>
 <li>ma wyjść: hasło Chromie zresetowane, konto Khadgara odblokowane; na liście All users widać trzech użytkowników z labu i gościa, a w Groups trzy grupy SkyCraft z jednym członkiem każda</li>
 </ul>
 </li>
@@ -585,7 +585,7 @@ pre {
 <h2 id="czego-z-labów-nie-robisz">Czego z labów nie robisz</h2>
 <p>Kroki poniżej mijasz świadomie. Jeśli lab guide każe Ci coś zrobić, a nie ma tego na liście wyżej, to jest to jeden z nich.</p>
 <ul>
-<li><strong>Lab 1.1:</strong> 1.1.11 · side quest 5; 1.1.12 · side quest 2; 1.1.14 · jeśli starczy czasu (sam odczyt; wracasz tu, gdy gość nie może przyjąć zaproszenia)</li>
+<li><strong>Lab 1.1:</strong> 1.1.11 · side quest 3; 1.1.12 · pomijamy; 1.1.14 · jeśli starczy czasu (sam odczyt; wracasz tu, gdy gość nie może przyjąć zaproszenia)</li>
 </ul>
 <p>Lab 1.1 numeruje kroki 1.1.1-1.1.14 kolejno, bez przeskoków.</p>
 <!-- quest-log:end --><h2 id="na-start-tenant-rola-i-regiony">Na start: tenant, rola i regiony</h2>
@@ -600,7 +600,7 @@ pre {
 <h2 id="cloud-shell-pierwsze-uruchomienie">Cloud Shell: pierwsze uruchomienie</h2>
 <p>Cloud Shell to terminal w przeglądarce, który otwierasz ikoną w górnym pasku portalu.  Przy pierwszym starcie pyta o powłokę: wybierz PowerShell. Na ekranie powitalnym zostaw zaznaczone <strong>No storage account required</strong> i wybierz z listy swoją subskrypcję. Potwierdź przyciskiem <em>Apply</em>. </p>
 <p>Dostawcy zasobów <code>Microsoft.CloudShell</code> nie musisz rejestrować ręcznie: przy pierwszym starcie portal robi to sam, a terminal działa, zanim rejestracja się skończy. </p>
-<p>W takiej sesji nie zakładasz konta magazynu, ale pliki, które w niej zapiszesz, znikają wkrótce po zamknięciu okna.  Side questowi 6 to nie przeszkadza, bo niczego nie musisz w nim zachować.</p>
+<p>W takiej sesji nie zakładasz konta magazynu, ale pliki, które w niej zapiszesz, znikają wkrótce po zamknięciu okna.  Side questowi 4 to nie przeszkadza, bo niczego nie musisz w nim zachować.</p>
 <h2 id="gdy-coś-nie-działa">Gdy coś nie działa</h2>
 <p>Skrót. Pełne opisy w sekcji <em>Troubleshooting</em> lab guide&#39;a, mechanizmy w prologu. Nie wyłączaj security defaults, nawet jeśli radzi to Troubleshooting labu: w tym kursie zostają włączone.</p>
 <table>
@@ -658,7 +658,7 @@ pre {
 <td><code>Connect-MgGraph</code> kończy się w Cloud Shell błędem <code>Authentication timed out after 120 seconds due to inactivity</code></td>
 <td>polecenie z opcją <code>-Scopes</code> nie korzysta z logowania Cloud Shell: czeka na kod wpisany na osobnej stronie, najwyżej 120 sekund, a przy koncie prywatnym potrafi skończyć się błędem nawet po poprawnym zalogowaniu</td>
 <td>zaloguj się bez kodu: <code>Connect-MgGraph -Identity -NoWelcome</code></td>
-<td><a href="#sq6-pierwsze-polecenia-w-cloud-shell">SQ6</a></td>
+<td><a href="#sq4-pierwsze-polecenia-w-cloud-shell">SQ6</a></td>
 </tr>
 <tr>
 <td><code>New-LabUser.ps1</code> kończy czerwoną linią „finished with N failure(s)”</td>
@@ -708,22 +708,6 @@ pre {
 </tr>
 <tr>
 <td>2</td>
-<td>Self-Service Password Reset</td>
-<td>2</td>
-<td>⭐</td>
-<td>10 min</td>
-<td><a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-1-identities-governance/1.1-entra-users-groups/lab-guide-1.1.md#-section-3-update-user-properties-and-review-licenses-30-minutes">Step 1.1.12</a></td>
-</tr>
-<tr>
-<td>3</td>
-<td>Grupa dynamiczna</td>
-<td>2</td>
-<td>⭐⭐</td>
-<td>15 min</td>
-<td><a href="https://learn.microsoft.com/en-us/entra/identity/users/groups-dynamic-membership">MS Learn: dynamic groups</a></td>
-</tr>
-<tr>
-<td>4</td>
 <td>Import użytkowników z CSV</td>
 <td>2</td>
 <td>⭐</td>
@@ -731,7 +715,7 @@ pre {
 <td><a href="https://learn.microsoft.com/en-us/entra/identity/users/users-bulk-add">MS Learn: bulk create</a></td>
 </tr>
 <tr>
-<td>5</td>
+<td>3</td>
 <td>Przegląd licencji i Copilot in Azure</td>
 <td>1</td>
 <td>⭐</td>
@@ -739,7 +723,7 @@ pre {
 <td><a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-1-identities-governance/1.1-entra-users-groups/lab-guide-1.1.md#-section-3-update-user-properties-and-review-licenses-30-minutes">Step 1.1.11</a></td>
 </tr>
 <tr>
-<td>6</td>
+<td>4</td>
 <td>Pierwsze polecenia w Cloud Shell</td>
 <td>2</td>
 <td>⭐</td>
@@ -754,26 +738,18 @@ pre {
 <ol>
 <li>Uruchom <code>Test-Lab.ps1</code>. Przy gościu pokaże <code>[FAIL] User missing</code>: skrypt szuka adresu z labu, a Ty zaprosiłeś kolegę, więc tak ma być.</li>
 <li>Zrób to tylko przed spotkaniem 2: później grupy mają role RBAC, a usunięcie i ponowne założenie grup ich nie przywróci. Uruchom <code>Remove-LabResource.ps1</code>. Usuwa trzech użytkowników i trzy grupy z labu, a z gości tylko adres z labu, więc Twojego kolegi nie rusza. Skrypt pyta o potwierdzenie każdego obiektu: odpowiedz <code>A</code> (Yes to All). Na tym etapie nie usuwaj niczego ręcznie: gość, którego zaprosiłeś, jest potrzebny na spotkaniu 2.</li>
-<li>Uruchom <code>New-LabUser.ps1</code>. Na końcu skrypt raz wypisuje hasło nowych użytkowników: zapisz je, bo hasła z portalu, także to, które dziś ustawiłeś Chromie, znikają razem z usuniętymi kontami, a w side queście 2 logujesz się jako Khadgar. Potem uruchom jeszcze raz <code>Test-Lab.ps1</code>. Skrypt zakłada też gościa z adresem z labu, bez wysyłania zaproszenia, więc drugi <code>Test-Lab.ps1</code> sprawdza już komplet z labu. Po tym sprawdzeniu usuń w portalu gościa z adresem <code>istormrage@illidari.com</code>: na spotkaniu 2 rolę dostaje Twój kolega.</li>
+<li>Uruchom <code>New-LabUser.ps1</code>. Na końcu skrypt raz wypisuje hasło nowych użytkowników: zapisz je, bo hasła z portalu, także to, które dziś ustawiłeś Chromie, znikają razem z usuniętymi kontami. Potem uruchom jeszcze raz <code>Test-Lab.ps1</code>. Skrypt zakłada też gościa z adresem z labu, bez wysyłania zaproszenia, więc drugi <code>Test-Lab.ps1</code> sprawdza już komplet z labu. Po tym sprawdzeniu usuń w portalu gościa z adresem <code>istormrage@illidari.com</code>: na spotkaniu 2 rolę dostaje Twój kolega.</li>
 </ol>
 <p><strong>Jak sprawdzić:</strong> <code>Test-Lab.ps1</code> zielony; w portalu 3 użytkowników i 3 grupy z poprawnymi członkostwami.</p>
-<h3 id="sq2-self-service-password-reset">SQ2: Self-Service Password Reset</h3>
-<p><strong>Cel:</strong> zobaczyć, gdzie włącza się samodzielny reset hasła i czego on wymaga.
-<strong>Kroki:</strong> Entra ID → Password reset → Properties. Przełącznik ma trzy pozycje: <em>None</em>, <em>Selected</em> i <em>All</em>. Na tenancie z Entra ID Free zmiany nie zapiszesz: przycisk <em>Save</em> zostaje nieaktywny, a strona <em>Authentication methods</em> pokazuje błąd dostępu.  Reset hasła przez użytkownika wymaga płatnej licencji, na przykład Entra ID P1.  Kto ma tenant z taką licencją, wybiera <em>Selected</em> z grupą SkyCraft-Developers, w <em>Authentication methods</em> jedną metodę, a potem loguje się jako Khadgar w oknie prywatnym i przechodzi „Forgot my password”.
-<strong>Jak sprawdzić:</strong> potrafisz powiedzieć, dlaczego <em>Save</em> jest nieaktywny i co by to zmieniło; z licencją Khadgar ustawia nowe hasło bez Twojego udziału.</p>
-<h3 id="sq3-grupa-dynamiczna">SQ3: Grupa dynamiczna</h3>
-<p><strong>Cel:</strong> członkostwo z reguły, nie z ręki.
-<strong>Kroki:</strong> utwórz grupę <code>SkyCraft-Dynamic-IT</code> z Membership type = Dynamic User, reguła <code>user.department -eq &quot;IT Operations&quot;</code>; ustaw department Malfuriona na <code>IT Operations</code>.
-<strong>Jak sprawdzić:</strong> po kilku minutach Malfurion jest członkiem grupy bez ręcznego dodania. Uwaga: grupy dynamiczne wymagają Entra ID P1.  Na tenancie Free portal pozwala wybrać <em>Dynamic User</em>, ale <em>Add dynamic query</em> otwiera stronę <em>You don&#39;t have access</em>.  Wtedy zanotuj komunikat i wróć do tego na spotkaniu 2 przy omawianiu licencji.</p>
-<h3 id="sq4-import-użytkowników-z-csv">SQ4: Import użytkowników z CSV</h3>
+<h3 id="sq2-import-użytkowników-z-csv">SQ2: Import użytkowników z CSV</h3>
 <p><strong>Cel:</strong> kilku testerów z jednego pliku.
 <strong>Kroki:</strong> Entra ID → Users → Bulk operations → Bulk create → pobierz szablon CSV przyciskiem <em>Download</em>. Usuń z niego przykładowy wiersz i dopisz 3 wiersze (<code>tester01</code>…<code>tester03</code>): nazwa, adres w Twojej domenie, hasło początkowe i <code>true</code> w kolumnie <em>Account enabled</em>. Każdy wiersz musi mieć tyle kolumn, ile nagłówek, więc puste pola zostaw jako same przecinki. Inaczej <em>Submit</em> kończy się błędem <em>Unexpected error while submitting bulk creation users</em>.  Wgraj plik i kliknij <em>Submit</em>.
 <strong>Jak sprawdzić:</strong> trzej nowi użytkownicy na liście; usuń ich po sprawdzeniu.</p>
-<h3 id="sq5-przegląd-licencji-i-copilot-in-azure">SQ5: Przegląd licencji i Copilot in Azure</h3>
+<h3 id="sq3-przegląd-licencji-i-copilot-in-azure">SQ3: Przegląd licencji i Copilot in Azure</h3>
 <p><strong>Cel:</strong> zobaczyć, co tenant ma za darmo, i zadać pierwsze pytanie asystentowi AI w portalu.
-<strong>Kroki:</strong> Entra ID → Licenses → All products (zanotuj, co jest dostępne); w portalu kliknij ikonę Copilot i zapytaj: „Which users in my tenant are guests?”. Porównaj odpowiedź z listą użytkowników.
-<strong>Jak sprawdzić:</strong> porównałeś odpowiedź Copilota z listą Users i zapisałeś, czy się zgadza. Rozbieżność też zanotuj: to pierwsze „zweryfikuj, co wygenerował Copilot” w semestrze.</p>
-<h3 id="sq6-pierwsze-polecenia-w-cloud-shell">SQ6: Pierwsze polecenia w Cloud Shell</h3>
+<strong>Kroki:</strong> otwórz Entra ID → Licenses i od razu wybierz w menu po lewej <em>Licensed features</em>; pierwsza strona wymaga płatnej licencji.  Przeczytaj, jaki plan ma Twój tenant i co pokazuje kolumna <em>Feature available</em>.  Potem kliknij w portalu ikonę Copilot i zapytaj: „Which users in my tenant are guests?”. Porównaj odpowiedź z listą użytkowników.
+<strong>Jak sprawdzić:</strong> potrafisz nazwać plan tenanta i wymienić trzy funkcje, które masz za darmo. Porównałeś odpowiedź Copilota z listą Users i zapisałeś, czy się zgadza. Rozbieżność też zanotuj: to pierwsze „zweryfikuj, co wygenerował Copilot” w semestrze.</p>
+<h3 id="sq4-pierwsze-polecenia-w-cloud-shell">SQ4: Pierwsze polecenia w Cloud Shell</h3>
 <p><strong>Cel:</strong> zobaczyć grupy z labu z wiersza poleceń zamiast z portalu i poznać terminal, który wraca na kolejnych spotkaniach.
 <strong>Kroki:</strong> otwórz Cloud Shell tak, jak opisuje sekcja <a href="#cloud-shell-pierwsze-uruchomienie">„Cloud Shell: pierwsze uruchomienie”</a>. Z checklisty labu uruchamiasz kroki 2 i 3, a logujesz się inaczej niż w kroku 1. <code>Get-MgUser</code> wymaga modułu <code>Microsoft.Graph.Users</code>, którego Cloud Shell nie ma: doinstalujesz go w kroku 3.</p>
 <ol>
