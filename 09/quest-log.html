@@ -289,6 +289,53 @@ code {
   color: var(--sc-ink);
 }
 
+/* Bloki kodu: ramka, pasek z językiem i przyciskiem, kolory z builda (scripts/lib/code.mjs).
+   14px mieści 80 znaków w kolumnie tekstu. */
+.code {
+  margin: 1.2em 0;
+  border: 1px solid var(--sc-rule);
+  background: light-dark(#fff, #161618);
+}
+
+.code-bar {
+  display: flex;
+  justify-content: space-between;
+  padding: 2px 16px;
+  border-bottom: 1px solid var(--sc-rule);
+  font-family: var(--sc-mono);
+  font-size: 12px;
+  color: var(--sc-meta);
+}
+
+.copy {
+  font: inherit;
+  color: var(--sc-accent);
+  background: none;
+  border: 0;
+  padding: 0 0 0 16px;
+  min-height: 24px;
+  cursor: pointer;
+}
+
+.copy[hidden] {
+  display: none;
+}
+
+.code pre {
+  margin: 0;
+  padding: 14px 16px;
+  /* Shiki wpisuje tło w atrybut style. */
+  background-color: transparent !important;
+  font-size: 14px;
+  line-height: 1.55;
+  tab-size: 2;
+}
+
+.code pre code {
+  font-size: inherit;
+  font-variant-ligatures: none;
+}
+
 blockquote {
   border-left: 2px solid var(--sc-accent);
   margin: 1em 0;
@@ -451,8 +498,17 @@ details[open] > summary {
 }
 
 @media print {
+  :root {
+    color-scheme: light;
+  }
+
+  .code pre {
+    white-space: pre-wrap;
+  }
+
   .pagenav,
   .toc,
+  .copy,
   .theme-toggle {
     display: none;
   }
@@ -685,23 +741,21 @@ pre {
 <!-- quest-log:end --><h2 id="starter-monitoringu">Starter monitoringu</h2>
 <p>Plik <code>monitoring.bicep</code> dostajesz od prowadzącego. Tworzy workspace Log Analytics, regułę zbierania danych z trzema licznikami wydajności (procesor, zajęta pamięć, wolna pamięć), powiązanie reguły z maszyną i agenta Azure Monitor na maszynie. Wzorem jest lab 5.1, kroki 5.1.1-5.1.2, ale w kodzie, bez kreatora. Tagi ze spotkania 2 starter przekazuje wprost na każdy zasób, bo polityka odrzuca zasób bez tagu. Trzy zmiany robisz w krokach 1-3 bloku 1.</p>
 <p>W <code>modules/vm.bicep</code>, w zasobie <code>vm</code>, obok <code>tags: tags</code>:</p>
-<pre><code class="language-bicep">  identity: { type: &#39;SystemAssigned&#39; }
-</code></pre>
+<div class="code"><div class="code-bar"><span>Bicep</span><button type="button" class="copy" aria-live="polite" hidden>Kopiuj</button></div><pre class="shiki shiki-themes github-light-default github-dark-default" style="background-color:light-dark(#ffffff, #0d1117);--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117;color:light-dark(#1f2328, #e6edf3);--shiki-light:#1f2328;--shiki-dark:#e6edf3" tabindex="0"><code><span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  identity: { type: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'SystemAssigned'</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> }</span></span></code></pre></div>
 <p>W <code>main.bicep</code>, po module <code>worldVm</code>:</p>
-<pre><code class="language-bicep">module monitoring &#39;modules/monitoring.bicep&#39; = {
-  name: &#39;monitoring&#39;
-  scope: prodRg
-  params: {
-    workspaceName: &#39;${prodPrefix}-law&#39;
-    dcrName: &#39;${prodPrefix}-dcr-world&#39;
-    location: location
-    tags: prodTags
-    vmName: worldVm.outputs.vmName
-  }
-}
-
-output workspaceName string = monitoring.outputs.workspaceName
-</code></pre>
+<div class="code"><div class="code-bar"><span>Bicep</span><button type="button" class="copy" aria-live="polite" hidden>Kopiuj</button></div><pre class="shiki shiki-themes github-light-default github-dark-default" style="background-color:light-dark(#ffffff, #0d1117);--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117;color:light-dark(#1f2328, #e6edf3);--shiki-light:#1f2328;--shiki-dark:#e6edf3" tabindex="0"><code><span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">module</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> monitoring </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'modules/monitoring.bicep'</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> = {</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  name: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'monitoring'</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  scope: prodRg</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  params: {</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    workspaceName: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'${</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">prodPrefix</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">}-law'</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    dcrName: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'${</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">prodPrefix</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">}-dcr-world'</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    location: location</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    tags: prodTags</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    vmName: worldVm.outputs.vmName</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  }</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">output</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> workspaceName string = monitoring.outputs.workspaceName</span></span></code></pre></div>
 <p>Nazwy <code>prodRg</code>, <code>prodPrefix</code>, <code>prodTags</code>, <code>location</code> i <code>worldVm</code> masz ze spotkań 5-6. Jeśli Twój moduł maszyny nie ma wyjścia <code>vmName</code>, porównaj go z rozwiązaniem wzorcowym spotkania 6. Kto nigdy nie wypchnął <code>modules/vm.bicep</code> (spotkanie 6, blok 5), nie ma czego monitorować ani chronić: weź moduł od prowadzącego i zacznij od kroku 1.</p>
 <h2 id="gdy-coś-nie-działa">Gdy coś nie działa</h2>
 <p>Skrót. Pełne opisy w sekcjach <em>Troubleshooting</em> lab guide&#39;ów, mechanizmy w prologu.</p>
@@ -1058,4 +1112,15 @@ output workspaceName string = monitoring.outputs.workspaceName
   system.addEventListener('change', render);
   render();
   button.hidden = false;
-})();</script></body></html>
+})();</script><script>for (const button of navigator.clipboard ? document.querySelectorAll('.copy') : []) {
+  button.hidden = false;
+  button.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(button.closest('.code').querySelector('code').textContent);
+      button.textContent = 'Skopiowane';
+    } catch {
+      button.textContent = 'Zaznacz i Ctrl+C';
+    }
+    setTimeout(() => (button.textContent = 'Kopiuj'), 2000);
+  });
+}</script></body></html>

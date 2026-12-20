@@ -289,6 +289,53 @@ code {
   color: var(--sc-ink);
 }
 
+/* Bloki kodu: ramka, pasek z językiem i przyciskiem, kolory z builda (scripts/lib/code.mjs).
+   14px mieści 80 znaków w kolumnie tekstu. */
+.code {
+  margin: 1.2em 0;
+  border: 1px solid var(--sc-rule);
+  background: light-dark(#fff, #161618);
+}
+
+.code-bar {
+  display: flex;
+  justify-content: space-between;
+  padding: 2px 16px;
+  border-bottom: 1px solid var(--sc-rule);
+  font-family: var(--sc-mono);
+  font-size: 12px;
+  color: var(--sc-meta);
+}
+
+.copy {
+  font: inherit;
+  color: var(--sc-accent);
+  background: none;
+  border: 0;
+  padding: 0 0 0 16px;
+  min-height: 24px;
+  cursor: pointer;
+}
+
+.copy[hidden] {
+  display: none;
+}
+
+.code pre {
+  margin: 0;
+  padding: 14px 16px;
+  /* Shiki wpisuje tło w atrybut style. */
+  background-color: transparent !important;
+  font-size: 14px;
+  line-height: 1.55;
+  tab-size: 2;
+}
+
+.code pre code {
+  font-size: inherit;
+  font-variant-ligatures: none;
+}
+
 blockquote {
   border-left: 2px solid var(--sc-accent);
   margin: 1em 0;
@@ -451,8 +498,17 @@ details[open] > summary {
 }
 
 @media print {
+  :root {
+    color-scheme: light;
+  }
+
+  .code pre {
+    white-space: pre-wrap;
+  }
+
   .pagenav,
   .toc,
+  .copy,
   .theme-toggle {
     display: none;
   }
@@ -682,13 +738,12 @@ pre {
 <p>Laby 3.3 i 3.4 numerują kroki ciągle (3.3.1-3.3.9 i 3.4.1-3.4.13) i nie mają luk. Dziś rdzeń to 3.3.1-3.3.5 i 3.4.1-3.4.11 bez 3.4.3-3.4.4, wszystko w wariancie platform/prod. Sekcję 1 labu 3.4 (tiery planów) czytasz w domu.</p>
 <!-- quest-log:end --><h2 id="dockerfile">Dockerfile</h2>
 <p>Wzorzec dla kroku 3. Komentarz-prompt na górze pustego <code>app/Dockerfile</code> ma powiedzieć Copilotowi wszystko, czego nie zgadnie:</p>
-<pre><code class="language-dockerfile"># Dockerfile panelu gracza SkyCraft (Flask). Kontekst budowania to folder app/.
-# Obraz bazowy python:3.12-slim (konkretna wersja, nie latest). Najpierw requirements.txt i pip install
-# bez cache, dopiero potem app.py, żeby warstwa z zależnościami nie budowała się przy każdej zmianie kodu.
-# Proces działa jako zwykły użytkownik, nie root. Aplikację uruchamia gunicorn na 0.0.0.0:8080
-# (jeden proces roboczy i cztery wątki, moduł app, obiekt app), nie serwer deweloperski Flaska.
-# Żadnych haseł ani adresów w obrazie: ustawienia przychodzą jako zmienne środowiskowe.
-</code></pre>
+<div class="code"><div class="code-bar"><span>Dockerfile</span><button type="button" class="copy" aria-live="polite" hidden>Kopiuj</button></div><pre class="shiki shiki-themes github-light-default github-dark-default" style="background-color:light-dark(#ffffff, #0d1117);--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117;color:light-dark(#1f2328, #e6edf3);--shiki-light:#1f2328;--shiki-dark:#e6edf3" tabindex="0"><code><span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E"># Dockerfile panelu gracza SkyCraft (Flask). Kontekst budowania to folder app/.</span></span>
+<span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E"># Obraz bazowy python:3.12-slim (konkretna wersja, nie latest). Najpierw requirements.txt i pip install</span></span>
+<span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E"># bez cache, dopiero potem app.py, żeby warstwa z zależnościami nie budowała się przy każdej zmianie kodu.</span></span>
+<span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E"># Proces działa jako zwykły użytkownik, nie root. Aplikację uruchamia gunicorn na 0.0.0.0:8080</span></span>
+<span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E"># (jeden proces roboczy i cztery wątki, moduł app, obiekt app), nie serwer deweloperski Flaska.</span></span>
+<span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E"># Żadnych haseł ani adresów w obrazie: ustawienia przychodzą jako zmienne środowiskowe.</span></span></code></pre></div>
 <p>W tym samym folderze <code>app/.dockerignore</code>: poproś Copilota o plik, który nie wpuszcza do obrazu <code>__pycache__/</code>, <code>*.pyc</code>, <code>.venv/</code>, <code>Dockerfile</code> ani samego <code>.dockerignore</code>.</p>
 <p>Lista kontrolna przeglądu (odhaczasz każdy punkt, zanim porównasz plik z wzorcem):</p>
 <ul>
@@ -704,73 +759,66 @@ pre {
 <li><code>.dockerignore</code> leży w <code>app/</code>, obok <code>Dockerfile</code>, bo folder <code>app/</code> jest kontekstem budowania: narzędzie, które buduje obraz (u kursu i w side queście 3, w GitHub Actions), wysyła go w całości</li>
 </ul>
 <details>
-<summary>Wzorcowy Dockerfile i .dockerignore (rozwiń, gdy prowadzący powie albo gdy kończysz w domu)</summary><pre><code class="language-dockerfile"># Panel gracza SkyCraft. Z tego pliku kurs zbudował obraz ghcr.io/mbiszczanik/skycraft-panel:v1.
-FROM python:3.12-slim
-WORKDIR /app
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
-COPY app.py .
-RUN useradd --create-home panel
-USER panel
-EXPOSE 8080
-CMD [&quot;gunicorn&quot;, &quot;--bind&quot;, &quot;0.0.0.0:8080&quot;, &quot;--workers&quot;, &quot;1&quot;, &quot;--threads&quot;, &quot;4&quot;, &quot;app:app&quot;]
-</code></pre>
-<pre><code>__pycache__/
-*.pyc
-.venv/
-Dockerfile
-.dockerignore
-</code></pre>
+<summary>Wzorcowy Dockerfile i .dockerignore (rozwiń, gdy prowadzący powie albo gdy kończysz w domu)</summary><div class="code"><div class="code-bar"><span>Dockerfile</span><button type="button" class="copy" aria-live="polite" hidden>Kopiuj</button></div><pre class="shiki shiki-themes github-light-default github-dark-default" style="background-color:light-dark(#ffffff, #0d1117);--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117;color:light-dark(#1f2328, #e6edf3);--shiki-light:#1f2328;--shiki-dark:#e6edf3" tabindex="0"><code><span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E"># Panel gracza SkyCraft. Z tego pliku kurs zbudował obraz ghcr.io/mbiszczanik/skycraft-panel:v1.</span></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">FROM</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> python:3.12-slim</span></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">WORKDIR</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> /app</span></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">COPY</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> requirements.txt .</span></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">RUN</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> pip install --no-cache-dir -r requirements.txt</span></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">COPY</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> app.py .</span></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">RUN</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> useradd --create-home panel</span></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">USER</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> panel</span></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">EXPOSE</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> 8080</span></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">CMD</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> [</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">"gunicorn"</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">, </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">"--bind"</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">, </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">"0.0.0.0:8080"</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">, </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">"--workers"</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">, </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">"1"</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">, </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">"--threads"</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">, </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">"4"</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">, </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">"app:app"</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">]</span></span></code></pre></div>
+<div class="code"><div class="code-bar"><span>Tekst</span><button type="button" class="copy" aria-live="polite" hidden>Kopiuj</button></div><pre class="shiki shiki-themes github-light-default github-dark-default" style="background-color:light-dark(#ffffff, #0d1117);--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117;color:light-dark(#1f2328, #e6edf3);--shiki-light:#1f2328;--shiki-dark:#e6edf3" tabindex="0"><code><span class="line"><span>__pycache__/</span></span>
+<span class="line"><span>*.pyc</span></span>
+<span class="line"><span>.venv/</span></span>
+<span class="line"><span>Dockerfile</span></span>
+<span class="line"><span>.dockerignore</span></span></code></pre></div>
 </details><h2 id="moduły-panelu">Moduły panelu</h2>
 <p>Wzorzec dla kroków 22-24. Delegację w module sieci sprawdzasz, a zmiany w <code>main.bicep</code> piszesz sam, bo są krótkie i trzeba je rozumieć linijka po linijce. Trzy nowe moduły generuje Copilot z komentarzy poniżej, a Ty je sprawdzasz.</p>
 <h3 id="delegacja-w-module-sieci">Delegacja w module sieci</h3>
 <p>Moduł <code>modules/network.bicep</code> z labu 3.1.11 ma już właściwość <code>delegations</code> w pętli podsieci, po <code>networkSecurityGroup</code> i <code>defaultOutboundAccess</code>. Sprawdź, że Twój ją ma; jeśli nie, dopisz:</p>
-<pre><code class="language-bicep">        // Opcjonalna delegacja podsieci (AppServiceSubnet dla App Service). Bez niej Azure odrzuca
-        // wdrożenie sieci, gdy w podsieci stoi aplikacja (SubnetMissingRequiredDelegation).
-        delegations: contains(subnet, &#39;delegation&#39;) ? [
-          {
-            // Nazwa delegacji jak w dokumentacji i w Azure CLI: &#39;delegation&#39;.
-            name: &#39;delegation&#39;
-            properties: {
-              serviceName: subnet.delegation
-            }
-          }
-        ] : []
-</code></pre>
+<div class="code"><div class="code-bar"><span>Bicep</span><button type="button" class="copy" aria-live="polite" hidden>Kopiuj</button></div><pre class="shiki shiki-themes github-light-default github-dark-default" style="background-color:light-dark(#ffffff, #0d1117);--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117;color:light-dark(#1f2328, #e6edf3);--shiki-light:#1f2328;--shiki-dark:#e6edf3" tabindex="0"><code><span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E">        // Opcjonalna delegacja podsieci (AppServiceSubnet dla App Service). Bez niej Azure odrzuca</span></span>
+<span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E">        // wdrożenie sieci, gdy w podsieci stoi aplikacja (SubnetMissingRequiredDelegation).</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">        delegations: </span><span style="color:light-dark(#8250DF, #D2A8FF);--shiki-light:#8250DF;--shiki-dark:#D2A8FF">contains</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(subnet, </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'delegation'</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">) ? [</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">          {</span></span>
+<span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E">            // Nazwa delegacji jak w dokumentacji i w Azure CLI: 'delegation'.</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">            name: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'delegation'</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">            properties: {</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">              serviceName: subnet.delegation</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">            }</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">          }</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">        ] : []</span></span></code></pre></div>
 <p>Nazwa delegacji to tylko etykieta zasobu podrzędnego; to, komu podsieć jest delegowana, mówi <code>serviceName</code>. Moduł z labu nazywa delegację tak jak usługę (<code>name: subnet.delegation</code>), a kod wyżej wpisuje na sztywno <code>delegation</code>: tak nazywa ją Azure CLI i tak pokazuje ją przykład w Bicepie z dokumentacji. Usługę nazywasz w <code>main.bicep</code>. Jeśli nazwa w Twoim module różni się od tej z portalu w kroku 13, what-if w kroku 25 pokaże przy <code>AppServiceSubnet</code> jedną linię ze zmianą nazwy, a wdrożenie jest bezpieczne.</p>
 <p>A w <code>main.bicep</code>, w module <code>prodVnet</code>, podsieć aplikacji dostaje delegację:</p>
-<pre><code class="language-bicep">      { name: &#39;AppServiceSubnet&#39;, addressPrefix: &#39;10.2.4.0/24&#39;, delegation: &#39;Microsoft.Web/serverFarms&#39; }
-</code></pre>
+<div class="code"><div class="code-bar"><span>Bicep</span><button type="button" class="copy" aria-live="polite" hidden>Kopiuj</button></div><pre class="shiki shiki-themes github-light-default github-dark-default" style="background-color:light-dark(#ffffff, #0d1117);--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117;color:light-dark(#1f2328, #e6edf3);--shiki-light:#1f2328;--shiki-dark:#e6edf3" tabindex="0"><code><span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">      { name: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'AppServiceSubnet'</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">, addressPrefix: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'10.2.4.0/24'</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">, delegation: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'Microsoft.Web/serverFarms'</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> }</span></span></code></pre></div>
 <h3 id="prompt-dla-modulesplanbicep">Prompt dla <code>modules/plan.bicep</code></h3>
-<pre><code class="language-bicep">// Moduł planu App Service panelu do wdrożenia w grupie platform (save game go nie kasuje).
-// Parametry: planName, location, tags, skuName (&#39;F1&#39;, &#39;B1&#39; albo &#39;S1&#39;, domyślnie &#39;B1&#39;).
-// Zasób: plan App Service Linux (kind &#39;linux&#39;, reserved: true), SKU z parametru, jedna instancja.
-// Wyjście: planId.
-</code></pre>
+<div class="code"><div class="code-bar"><span>Bicep</span><button type="button" class="copy" aria-live="polite" hidden>Kopiuj</button></div><pre class="shiki shiki-themes github-light-default github-dark-default" style="background-color:light-dark(#ffffff, #0d1117);--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117;color:light-dark(#1f2328, #e6edf3);--shiki-light:#1f2328;--shiki-dark:#e6edf3" tabindex="0"><code><span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E">// Moduł planu App Service panelu do wdrożenia w grupie platform (save game go nie kasuje).</span></span>
+<span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E">// Parametry: planName, location, tags, skuName ('F1', 'B1' albo 'S1', domyślnie 'B1').</span></span>
+<span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E">// Zasób: plan App Service Linux (kind 'linux', reserved: true), SKU z parametru, jedna instancja.</span></span>
+<span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E">// Wyjście: planId.</span></span></code></pre></div>
 <h3 id="prompt-dla-modulesregistrybicep">Prompt dla <code>modules/registry.bicep</code></h3>
-<pre><code class="language-bicep">// Moduł rejestru obrazów SkyCraft do wdrożenia w grupie platform.
-// Parametry: acrName (5-50 znaków, same litery i cyfry), location, tags, identityName.
-// Trzy zasoby: (1) Microsoft.ContainerRegistry/registries, SKU Basic, adminUserEnabled false;
-// (2) tożsamość zarządzana przypisana przez użytkownika o nazwie identityName;
-// (3) przypisanie roli AcrPull (7f951dda-4ed3-4680-a7ca-43fe172d538d) dla tej tożsamości z zakresem na rejestr,
-// nazwa przypisania z guid(id rejestru, id tożsamości, id roli), principalType ServicePrincipal.
-// Wyjścia: loginServer, identityId, identityClientId.
-</code></pre>
+<div class="code"><div class="code-bar"><span>Bicep</span><button type="button" class="copy" aria-live="polite" hidden>Kopiuj</button></div><pre class="shiki shiki-themes github-light-default github-dark-default" style="background-color:light-dark(#ffffff, #0d1117);--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117;color:light-dark(#1f2328, #e6edf3);--shiki-light:#1f2328;--shiki-dark:#e6edf3" tabindex="0"><code><span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E">// Moduł rejestru obrazów SkyCraft do wdrożenia w grupie platform.</span></span>
+<span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E">// Parametry: acrName (5-50 znaków, same litery i cyfry), location, tags, identityName.</span></span>
+<span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E">// Trzy zasoby: (1) Microsoft.ContainerRegistry/registries, SKU Basic, adminUserEnabled false;</span></span>
+<span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E">// (2) tożsamość zarządzana przypisana przez użytkownika o nazwie identityName;</span></span>
+<span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E">// (3) przypisanie roli AcrPull (7f951dda-4ed3-4680-a7ca-43fe172d538d) dla tej tożsamości z zakresem na rejestr,</span></span>
+<span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E">// nazwa przypisania z guid(id rejestru, id tożsamości, id roli), principalType ServicePrincipal.</span></span>
+<span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E">// Wyjścia: loginServer, identityId, identityClientId.</span></span></code></pre></div>
 <h3 id="prompt-dla-moduleswebappbicep">Prompt dla <code>modules/webapp.bicep</code></h3>
-<pre><code class="language-bicep">// Moduł panelu gracza SkyCraft do wdrożenia w grupie prod.
-// Parametry: appName, planId (identyfikator planu z modułu plan), location, tags, image (pełna nazwa obrazu),
-// identityId, identityClientId, subnetId, worldServerUrl, appVersion (domyślnie &#39;1&#39;), authClientId.
-// Zasoby: (1) aplikacja kind &#39;app,linux,container&#39; w planie planId, z tożsamością użytkownika identityId, httpsOnly,
-// autoGeneratedDomainNameLabelScope &#39;TenantReuse&#39;, VNet integration w podsieci subnetId,
-// siteConfig: linuxFxVersion &#39;DOCKER|&lt;image&gt;&#39;, obraz pobierany tożsamością (acrUseManagedIdentityCreds,
-// acrUserManagedIdentityID = identityClientId), minTlsVersion 1.2, FTPS wyłączone,
-// ustawienia WORLD_SERVER_URL, WEBSITES_PORT = 8080, APP_VERSION;
-// (2) Microsoft.Web/sites/config &#39;authsettingsV2&#39;: logowanie wymagane, przekierowanie na stronę logowania,
-// dostawca azureActiveDirectory z clientId = authClientId i wydawcą
-// ${environment().authentication.loginEndpoint}${tenant().tenantId}/v2.0, allowedAudiences api://&lt;authClientId&gt;,
-// BEZ sekretu klienta, token store włączony.
-// Wyjście: defaultHostName.
-</code></pre>
+<div class="code"><div class="code-bar"><span>Bicep</span><button type="button" class="copy" aria-live="polite" hidden>Kopiuj</button></div><pre class="shiki shiki-themes github-light-default github-dark-default" style="background-color:light-dark(#ffffff, #0d1117);--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117;color:light-dark(#1f2328, #e6edf3);--shiki-light:#1f2328;--shiki-dark:#e6edf3" tabindex="0"><code><span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E">// Moduł panelu gracza SkyCraft do wdrożenia w grupie prod.</span></span>
+<span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E">// Parametry: appName, planId (identyfikator planu z modułu plan), location, tags, image (pełna nazwa obrazu),</span></span>
+<span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E">// identityId, identityClientId, subnetId, worldServerUrl, appVersion (domyślnie '1'), authClientId.</span></span>
+<span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E">// Zasoby: (1) aplikacja kind 'app,linux,container' w planie planId, z tożsamością użytkownika identityId, httpsOnly,</span></span>
+<span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E">// autoGeneratedDomainNameLabelScope 'TenantReuse', VNet integration w podsieci subnetId,</span></span>
+<span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E">// siteConfig: linuxFxVersion 'DOCKER|&#x3C;image>', obraz pobierany tożsamością (acrUseManagedIdentityCreds,</span></span>
+<span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E">// acrUserManagedIdentityID = identityClientId), minTlsVersion 1.2, FTPS wyłączone,</span></span>
+<span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E">// ustawienia WORLD_SERVER_URL, WEBSITES_PORT = 8080, APP_VERSION;</span></span>
+<span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E">// (2) Microsoft.Web/sites/config 'authsettingsV2': logowanie wymagane, przekierowanie na stronę logowania,</span></span>
+<span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E">// dostawca azureActiveDirectory z clientId = authClientId i wydawcą</span></span>
+<span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E">// ${environment().authentication.loginEndpoint}${tenant().tenantId}/v2.0, allowedAudiences api://&#x3C;authClientId>,</span></span>
+<span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E">// BEZ sekretu klienta, token store włączony.</span></span>
+<span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E">// Wyjście: defaultHostName.</span></span></code></pre></div>
 <p>Lista kontrolna przeglądu modułów (poza listą ze spotkania 4):</p>
 <ul>
 <li>plan: <code>kind: &#39;linux&#39;</code> i <code>reserved: true</code>; <code>F1</code> na liście dozwolonych rozmiarów, domyślnie <code>B1</code>; wyjście <code>planId</code>, a w <code>webapp.bicep</code> żadnego planu</li>
@@ -785,288 +833,281 @@ Dockerfile
 </ul>
 <details>
 <summary>Wzorcowe plan.bicep, registry.bicep i webapp.bicep (rozwiń, gdy prowadzący powie albo gdy kończysz w domu)</summary><p><code>modules/plan.bicep</code>:</p>
-<pre><code class="language-bicep">// modules/plan.bicep
-// Plan App Service panelu w grupie platform: save game go nie kasuje, tylko zmienia na darmowy F1,
-// więc load game podnosi istniejący plan, zamiast tworzyć nowy (Azure ogranicza tworzenie planów).
-
-@description(&#39;Nazwa planu App Service&#39;)
-param planName string
-
-@description(&#39;Region&#39;)
-param location string
-
-@description(&#39;Tagi&#39;)
-param tags object
-
-@description(&#39;Rozmiar planu: F1 między spotkaniami, B1 z VNet integration, S1 dla slotów i autoskalowania&#39;)
-@allowed([
-  &#39;F1&#39;
-  &#39;B1&#39;
-  &#39;S1&#39;
-])
-param skuName string = &#39;B1&#39;
-
-resource plan &#39;Microsoft.Web/serverfarms@2024-04-01&#39; = {
-  name: planName
-  location: location
-  tags: tags
-  kind: &#39;linux&#39;
-  sku: {
-    name: skuName
-    capacity: 1
-  }
-  properties: {
-    reserved: true // plan Linux
-  }
-}
-
-output planId string = plan.id
-</code></pre>
+<div class="code"><div class="code-bar"><span>Bicep</span><button type="button" class="copy" aria-live="polite" hidden>Kopiuj</button></div><pre class="shiki shiki-themes github-light-default github-dark-default" style="background-color:light-dark(#ffffff, #0d1117);--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117;color:light-dark(#1f2328, #e6edf3);--shiki-light:#1f2328;--shiki-dark:#e6edf3" tabindex="0"><code><span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E">// modules/plan.bicep</span></span>
+<span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E">// Plan App Service panelu w grupie platform: save game go nie kasuje, tylko zmienia na darmowy F1,</span></span>
+<span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E">// więc load game podnosi istniejący plan, zamiast tworzyć nowy (Azure ogranicza tworzenie planów).</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">@</span><span style="color:light-dark(#8250DF, #D2A8FF);--shiki-light:#8250DF;--shiki-dark:#D2A8FF">description</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'Nazwa planu App Service'</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">)</span></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">param</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> planName string</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">@</span><span style="color:light-dark(#8250DF, #D2A8FF);--shiki-light:#8250DF;--shiki-dark:#D2A8FF">description</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'Region'</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">)</span></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">param</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> location string</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">@</span><span style="color:light-dark(#8250DF, #D2A8FF);--shiki-light:#8250DF;--shiki-dark:#D2A8FF">description</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'Tagi'</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">)</span></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">param</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> tags object</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">@</span><span style="color:light-dark(#8250DF, #D2A8FF);--shiki-light:#8250DF;--shiki-dark:#D2A8FF">description</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'Rozmiar planu: F1 między spotkaniami, B1 z VNet integration, S1 dla slotów i autoskalowania'</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">)</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">@</span><span style="color:light-dark(#8250DF, #D2A8FF);--shiki-light:#8250DF;--shiki-dark:#D2A8FF">allowed</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">([</span></span>
+<span class="line"><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">  'F1'</span></span>
+<span class="line"><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">  'B1'</span></span>
+<span class="line"><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">  'S1'</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">])</span></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">param</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> skuName string = </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'B1'</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">resource</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> plan </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'Microsoft.Web/serverfarms@2024-04-01'</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> = {</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  name: planName</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  location: location</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  tags: tags</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  kind: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'linux'</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  sku: {</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    name: skuName</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    capacity: </span><span style="color:light-dark(#0550AE, #79C0FF);--shiki-light:#0550AE;--shiki-dark:#79C0FF">1</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  }</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  properties: {</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    reserved: </span><span style="color:light-dark(#0550AE, #79C0FF);--shiki-light:#0550AE;--shiki-dark:#79C0FF">true</span><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E"> // plan Linux</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  }</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">output</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> planId string = plan.id</span></span></code></pre></div>
 <p><code>modules/registry.bicep</code>:</p>
-<pre><code class="language-bicep">// modules/registry.bicep
-// Rejestr obrazów SkyCraft w grupie platform, tożsamość panelu i jej prawo do pobierania obrazów.
-
-@description(&#39;Nazwa rejestru: same litery i cyfry, unikalna w całym Azure (platformskycraftswcacrNN)&#39;)
-@minLength(5)
-@maxLength(50)
-param acrName string
-
-@description(&#39;Region&#39;)
-param location string
-
-@description(&#39;Tagi&#39;)
-param tags object
-
-@description(&#39;Nazwa tożsamości, którą App Service pobiera obraz z rejestru&#39;)
-param identityName string
-
-// Wbudowana rola AcrPull: ten sam identyfikator w każdej subskrypcji.
-var acrPullRoleId = &#39;7f951dda-4ed3-4680-a7ca-43fe172d538d&#39;
-
-resource acr &#39;Microsoft.ContainerRegistry/registries@2023-07-01&#39; = {
-  name: acrName
-  location: location
-  tags: tags
-  sku: {
-    name: &#39;Basic&#39;
-  }
-  properties: {
-    // Hasło admina było potrzebne tylko ACI w bloku 2; App Service pobiera obraz tożsamością.
-    adminUserEnabled: false
-  }
-}
-
-resource identity &#39;Microsoft.ManagedIdentity/userAssignedIdentities@2023-01-31&#39; = {
-  name: identityName
-  location: location
-  tags: tags
-}
-
-// Nazwa z guid(): ta sama przy każdym wdrożeniu, więc load game nie mnoży przypisań.
-resource acrPull &#39;Microsoft.Authorization/roleAssignments@2022-04-01&#39; = {
-  name: guid(acr.id, identity.id, acrPullRoleId)
-  scope: acr
-  properties: {
-    roleDefinitionId: subscriptionResourceId(&#39;Microsoft.Authorization/roleDefinitions&#39;, acrPullRoleId)
-    principalId: identity.properties.principalId
-    principalType: &#39;ServicePrincipal&#39;
-  }
-}
-
-output loginServer string = acr.properties.loginServer
-output identityId string = identity.id
-output identityClientId string = identity.properties.clientId
-</code></pre>
+<div class="code"><div class="code-bar"><span>Bicep</span><button type="button" class="copy" aria-live="polite" hidden>Kopiuj</button></div><pre class="shiki shiki-themes github-light-default github-dark-default" style="background-color:light-dark(#ffffff, #0d1117);--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117;color:light-dark(#1f2328, #e6edf3);--shiki-light:#1f2328;--shiki-dark:#e6edf3" tabindex="0"><code><span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E">// modules/registry.bicep</span></span>
+<span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E">// Rejestr obrazów SkyCraft w grupie platform, tożsamość panelu i jej prawo do pobierania obrazów.</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">@</span><span style="color:light-dark(#8250DF, #D2A8FF);--shiki-light:#8250DF;--shiki-dark:#D2A8FF">description</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'Nazwa rejestru: same litery i cyfry, unikalna w całym Azure (platformskycraftswcacrNN)'</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">)</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">@</span><span style="color:light-dark(#8250DF, #D2A8FF);--shiki-light:#8250DF;--shiki-dark:#D2A8FF">minLength</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(</span><span style="color:light-dark(#0550AE, #79C0FF);--shiki-light:#0550AE;--shiki-dark:#79C0FF">5</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">)</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">@</span><span style="color:light-dark(#8250DF, #D2A8FF);--shiki-light:#8250DF;--shiki-dark:#D2A8FF">maxLength</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(</span><span style="color:light-dark(#0550AE, #79C0FF);--shiki-light:#0550AE;--shiki-dark:#79C0FF">50</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">)</span></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">param</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> acrName string</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">@</span><span style="color:light-dark(#8250DF, #D2A8FF);--shiki-light:#8250DF;--shiki-dark:#D2A8FF">description</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'Region'</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">)</span></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">param</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> location string</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">@</span><span style="color:light-dark(#8250DF, #D2A8FF);--shiki-light:#8250DF;--shiki-dark:#D2A8FF">description</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'Tagi'</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">)</span></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">param</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> tags object</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">@</span><span style="color:light-dark(#8250DF, #D2A8FF);--shiki-light:#8250DF;--shiki-dark:#D2A8FF">description</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'Nazwa tożsamości, którą App Service pobiera obraz z rejestru'</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">)</span></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">param</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> identityName string</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E">// Wbudowana rola AcrPull: ten sam identyfikator w każdej subskrypcji.</span></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">var</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> acrPullRoleId = </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'7f951dda-4ed3-4680-a7ca-43fe172d538d'</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">resource</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> acr </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'Microsoft.ContainerRegistry/registries@2023-07-01'</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> = {</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  name: acrName</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  location: location</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  tags: tags</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  sku: {</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    name: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'Basic'</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  }</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  properties: {</span></span>
+<span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E">    // Hasło admina było potrzebne tylko ACI w bloku 2; App Service pobiera obraz tożsamością.</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    adminUserEnabled: </span><span style="color:light-dark(#0550AE, #79C0FF);--shiki-light:#0550AE;--shiki-dark:#79C0FF">false</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  }</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">resource</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> identity </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'Microsoft.ManagedIdentity/userAssignedIdentities@2023-01-31'</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> = {</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  name: identityName</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  location: location</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  tags: tags</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E">// Nazwa z guid(): ta sama przy każdym wdrożeniu, więc load game nie mnoży przypisań.</span></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">resource</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> acrPull </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'Microsoft.Authorization/roleAssignments@2022-04-01'</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> = {</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  name: </span><span style="color:light-dark(#8250DF, #D2A8FF);--shiki-light:#8250DF;--shiki-dark:#D2A8FF">guid</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(acr.id, identity.id, acrPullRoleId)</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  scope: acr</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  properties: {</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    roleDefinitionId: </span><span style="color:light-dark(#8250DF, #D2A8FF);--shiki-light:#8250DF;--shiki-dark:#D2A8FF">subscriptionResourceId</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'Microsoft.Authorization/roleDefinitions'</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">, acrPullRoleId)</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    principalId: identity.properties.principalId</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    principalType: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'ServicePrincipal'</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  }</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">output</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> loginServer string = acr.properties.loginServer</span></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">output</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> identityId string = identity.id</span></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">output</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> identityClientId string = identity.properties.clientId</span></span></code></pre></div>
 <p><code>modules/webapp.bicep</code>:</p>
-<pre><code class="language-bicep">// modules/webapp.bicep
-// Panel gracza SkyCraft w grupie prod: aplikacja w planie z grupy platform, z kontenerem z ACR,
-// pobieranym tożsamością z grupy platform, z VNet integration i logowaniem przez Entra ID.
-
-@description(&#39;Nazwa aplikacji&#39;)
-param appName string
-
-@description(&#39;Identyfikator planu App Service (wyjście modułu plan)&#39;)
-param planId string
-
-@description(&#39;Region&#39;)
-param location string
-
-@description(&#39;Tagi&#39;)
-param tags object
-
-@description(&#39;Pełna nazwa obrazu, np. platformskycraftswcacr07.azurecr.io/panel:v1&#39;)
-param image string
-
-@description(&#39;Identyfikator zasobu tożsamości użytkownika (z modułu registry)&#39;)
-param identityId string
-
-@description(&#39;Client ID tej samej tożsamości: App Service pobiera nim obraz&#39;)
-param identityClientId string
-
-@description(&#39;Identyfikator podsieci AppServiceSubnet (z delegacją do Microsoft.Web/serverFarms)&#39;)
-param subnetId string
-
-@description(&#39;Adres serwera świata w sieci prywatnej, np. http://10.2.2.4:8085&#39;)
-param worldServerUrl string
-
-@description(&#39;Numer wersji pokazywany na panelu&#39;)
-param appVersion string = &#39;1&#39;
-
-@description(&#39;Application (client) ID rejestracji aplikacji z bloku 5&#39;)
-param authClientId string
-
-resource app &#39;Microsoft.Web/sites@2024-04-01&#39; = {
-  name: appName
-  location: location
-  tags: tags
-  kind: &#39;app,linux,container&#39;
-  identity: {
-    type: &#39;UserAssigned&#39;
-    userAssignedIdentities: {
-      &#39;${identityId}&#39;: {}
-    }
-  }
-  properties: {
-    serverFarmId: planId
-    httpsOnly: true
-    // To samo, co przełącznik „unique default hostname” w kreatorze: nazwa hosta dostaje skrót
-    // zależny od tenanta i nazwy, więc po load game adres jest ten sam, a sąsiad z sali go nie zajmie.
-    autoGeneratedDomainNameLabelScope: &#39;TenantReuse&#39;
-    virtualNetworkSubnetId: subnetId
-    siteConfig: {
-      linuxFxVersion: &#39;DOCKER|${image}&#39;
-      acrUseManagedIdentityCreds: true
-      acrUserManagedIdentityID: identityClientId
-      minTlsVersion: &#39;1.2&#39;
-      ftpsState: &#39;Disabled&#39;
-      appSettings: [
-        {
-          name: &#39;WORLD_SERVER_URL&#39;
-          value: worldServerUrl
-        }
-        {
-          name: &#39;WEBSITES_PORT&#39;
-          value: &#39;8080&#39;
-        }
-        {
-          name: &#39;APP_VERSION&#39;
-          value: appVersion
-        }
-      ]
-    }
-  }
-}
-
-// Easy Auth bez sekretu klienta: logowanie na samym tokenie ID (rejestracja ma zaznaczone ID tokens).
-resource auth &#39;Microsoft.Web/sites/config@2024-04-01&#39; = {
-  parent: app
-  name: &#39;authsettingsV2&#39;
-  properties: {
-    platform: {
-      enabled: true
-    }
-    globalValidation: {
-      requireAuthentication: true
-      unauthenticatedClientAction: &#39;RedirectToLoginPage&#39;
-      redirectToProvider: &#39;azureactivedirectory&#39;
-    }
-    identityProviders: {
-      azureActiveDirectory: {
-        enabled: true
-        registration: {
-          openIdIssuer: &#39;${environment().authentication.loginEndpoint}${tenant().tenantId}/v2.0&#39;
-          clientId: authClientId
-        }
-        validation: {
-          allowedAudiences: [
-            &#39;api://${authClientId}&#39;
-          ]
-        }
-      }
-    }
-    login: {
-      tokenStore: {
-        enabled: true
-      }
-    }
-  }
-}
-
-output defaultHostName string = app.properties.defaultHostName
-</code></pre>
+<div class="code"><div class="code-bar"><span>Bicep</span><button type="button" class="copy" aria-live="polite" hidden>Kopiuj</button></div><pre class="shiki shiki-themes github-light-default github-dark-default" style="background-color:light-dark(#ffffff, #0d1117);--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117;color:light-dark(#1f2328, #e6edf3);--shiki-light:#1f2328;--shiki-dark:#e6edf3" tabindex="0"><code><span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E">// modules/webapp.bicep</span></span>
+<span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E">// Panel gracza SkyCraft w grupie prod: aplikacja w planie z grupy platform, z kontenerem z ACR,</span></span>
+<span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E">// pobieranym tożsamością z grupy platform, z VNet integration i logowaniem przez Entra ID.</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">@</span><span style="color:light-dark(#8250DF, #D2A8FF);--shiki-light:#8250DF;--shiki-dark:#D2A8FF">description</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'Nazwa aplikacji'</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">)</span></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">param</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> appName string</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">@</span><span style="color:light-dark(#8250DF, #D2A8FF);--shiki-light:#8250DF;--shiki-dark:#D2A8FF">description</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'Identyfikator planu App Service (wyjście modułu plan)'</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">)</span></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">param</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> planId string</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">@</span><span style="color:light-dark(#8250DF, #D2A8FF);--shiki-light:#8250DF;--shiki-dark:#D2A8FF">description</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'Region'</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">)</span></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">param</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> location string</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">@</span><span style="color:light-dark(#8250DF, #D2A8FF);--shiki-light:#8250DF;--shiki-dark:#D2A8FF">description</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'Tagi'</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">)</span></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">param</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> tags object</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">@</span><span style="color:light-dark(#8250DF, #D2A8FF);--shiki-light:#8250DF;--shiki-dark:#D2A8FF">description</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'Pełna nazwa obrazu, np. platformskycraftswcacr07.azurecr.io/panel:v1'</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">)</span></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">param</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> image string</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">@</span><span style="color:light-dark(#8250DF, #D2A8FF);--shiki-light:#8250DF;--shiki-dark:#D2A8FF">description</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'Identyfikator zasobu tożsamości użytkownika (z modułu registry)'</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">)</span></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">param</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> identityId string</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">@</span><span style="color:light-dark(#8250DF, #D2A8FF);--shiki-light:#8250DF;--shiki-dark:#D2A8FF">description</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'Client ID tej samej tożsamości: App Service pobiera nim obraz'</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">)</span></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">param</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> identityClientId string</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">@</span><span style="color:light-dark(#8250DF, #D2A8FF);--shiki-light:#8250DF;--shiki-dark:#D2A8FF">description</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'Identyfikator podsieci AppServiceSubnet (z delegacją do Microsoft.Web/serverFarms)'</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">)</span></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">param</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> subnetId string</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">@</span><span style="color:light-dark(#8250DF, #D2A8FF);--shiki-light:#8250DF;--shiki-dark:#D2A8FF">description</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'Adres serwera świata w sieci prywatnej, np. http://10.2.2.4:8085'</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">)</span></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">param</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> worldServerUrl string</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">@</span><span style="color:light-dark(#8250DF, #D2A8FF);--shiki-light:#8250DF;--shiki-dark:#D2A8FF">description</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'Numer wersji pokazywany na panelu'</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">)</span></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">param</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> appVersion string = </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'1'</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">@</span><span style="color:light-dark(#8250DF, #D2A8FF);--shiki-light:#8250DF;--shiki-dark:#D2A8FF">description</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'Application (client) ID rejestracji aplikacji z bloku 5'</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">)</span></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">param</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> authClientId string</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">resource</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> app </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'Microsoft.Web/sites@2024-04-01'</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> = {</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  name: appName</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  location: location</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  tags: tags</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  kind: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'app,linux,container'</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  identity: {</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    type: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'UserAssigned'</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    userAssignedIdentities: {</span></span>
+<span class="line"><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">      '${</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">identityId</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">}'</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">: {}</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    }</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  }</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  properties: {</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    serverFarmId: planId</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    httpsOnly: </span><span style="color:light-dark(#0550AE, #79C0FF);--shiki-light:#0550AE;--shiki-dark:#79C0FF">true</span></span>
+<span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E">    // To samo, co przełącznik „unique default hostname” w kreatorze: nazwa hosta dostaje skrót</span></span>
+<span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E">    // zależny od tenanta i nazwy, więc po load game adres jest ten sam, a sąsiad z sali go nie zajmie.</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    autoGeneratedDomainNameLabelScope: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'TenantReuse'</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    virtualNetworkSubnetId: subnetId</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    siteConfig: {</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">      linuxFxVersion: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'DOCKER|${</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">image</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">}'</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">      acrUseManagedIdentityCreds: </span><span style="color:light-dark(#0550AE, #79C0FF);--shiki-light:#0550AE;--shiki-dark:#79C0FF">true</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">      acrUserManagedIdentityID: identityClientId</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">      minTlsVersion: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'1.2'</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">      ftpsState: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'Disabled'</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">      appSettings: [</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">        {</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">          name: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'WORLD_SERVER_URL'</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">          value: worldServerUrl</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">        }</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">        {</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">          name: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'WEBSITES_PORT'</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">          value: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'8080'</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">        }</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">        {</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">          name: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'APP_VERSION'</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">          value: appVersion</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">        }</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">      ]</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    }</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  }</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E">// Easy Auth bez sekretu klienta: logowanie na samym tokenie ID (rejestracja ma zaznaczone ID tokens).</span></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">resource</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> auth </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'Microsoft.Web/sites/config@2024-04-01'</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> = {</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  parent: app</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  name: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'authsettingsV2'</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  properties: {</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    platform: {</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">      enabled: </span><span style="color:light-dark(#0550AE, #79C0FF);--shiki-light:#0550AE;--shiki-dark:#79C0FF">true</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    }</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    globalValidation: {</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">      requireAuthentication: </span><span style="color:light-dark(#0550AE, #79C0FF);--shiki-light:#0550AE;--shiki-dark:#79C0FF">true</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">      unauthenticatedClientAction: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'RedirectToLoginPage'</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">      redirectToProvider: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'azureactivedirectory'</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    }</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    identityProviders: {</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">      azureActiveDirectory: {</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">        enabled: </span><span style="color:light-dark(#0550AE, #79C0FF);--shiki-light:#0550AE;--shiki-dark:#79C0FF">true</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">        registration: {</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">          openIdIssuer: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'${</span><span style="color:light-dark(#8250DF, #D2A8FF);--shiki-light:#8250DF;--shiki-dark:#D2A8FF">environment</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">().</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">authentication</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">.</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">loginEndpoint</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">}${</span><span style="color:light-dark(#8250DF, #D2A8FF);--shiki-light:#8250DF;--shiki-dark:#D2A8FF">tenant</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">().</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">tenantId</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">}/v2.0'</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">          clientId: authClientId</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">        }</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">        validation: {</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">          allowedAudiences: [</span></span>
+<span class="line"><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">            'api://${</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">authClientId</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">}'</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">          ]</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">        }</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">      }</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    }</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    login: {</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">      tokenStore: {</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">        enabled: </span><span style="color:light-dark(#0550AE, #79C0FF);--shiki-light:#0550AE;--shiki-dark:#79C0FF">true</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">      }</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    }</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  }</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">output</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> defaultHostName string = app.properties.defaultHostName</span></span></code></pre></div>
 </details><h3 id="zmiany-w-mainbicep-i-w-save-gameps1">Zmiany w <code>main.bicep</code> i w <code>save-game.ps1</code></h3>
 <p>Nazwy <code>platformRg</code>, <code>prodRg</code>, <code>platformPrefix</code>, <code>prodPrefix</code>, <code>platformTags</code>, <code>prodTags</code> i <code>prodVnet</code> masz ze spotkania 5, a <code>worldVm</code> ze spotkania 6. Po module <code>worldVm</code>, przed wyjściami, dopisujesz:</p>
-<pre><code class="language-bicep">@description(&#39;Nazwa rejestru ACR: platformskycraftswcacr i Twój numer z listy&#39;)
-param acrName string
-
-@description(&#39;Application (client) ID rejestracji aplikacji panelu (blok 5)&#39;)
-param authClientId string
-
-module registry &#39;modules/registry.bicep&#39; = {
-  name: &#39;registry&#39;
-  scope: platformRg
-  params: {
-    acrName: acrName
-    location: location
-    tags: platformTags
-    identityName: &#39;${platformPrefix}-id-panel&#39;
-  }
-}
-
-module plan &#39;modules/plan.bicep&#39; = {
-  name: &#39;plan&#39;
-  scope: platformRg
-  params: {
-    planName: &#39;${platformPrefix}-asp&#39;
-    location: location
-    tags: platformTags
-  }
-}
-
-module panel &#39;modules/webapp.bicep&#39; = {
-  name: &#39;panel&#39;
-  scope: prodRg
-  params: {
-    appName: &#39;${prodPrefix}-app01&#39;
-    planId: plan.outputs.planId
-    location: location
-    tags: prodTags
-    image: &#39;${registry.outputs.loginServer}/panel:v1&#39;
-    identityId: registry.outputs.identityId
-    identityClientId: registry.outputs.identityClientId
-    subnetId: &#39;${prodVnet.outputs.vnetId}/subnets/AppServiceSubnet&#39;
-    worldServerUrl: &#39;http://${worldVm.outputs.privateIp}:8085&#39;
-    authClientId: authClientId
-  }
-}
-
-output panelUrl string = &#39;https://${panel.outputs.defaultHostName}&#39;
-</code></pre>
+<div class="code"><div class="code-bar"><span>Bicep</span><button type="button" class="copy" aria-live="polite" hidden>Kopiuj</button></div><pre class="shiki shiki-themes github-light-default github-dark-default" style="background-color:light-dark(#ffffff, #0d1117);--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117;color:light-dark(#1f2328, #e6edf3);--shiki-light:#1f2328;--shiki-dark:#e6edf3" tabindex="0"><code><span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">@</span><span style="color:light-dark(#8250DF, #D2A8FF);--shiki-light:#8250DF;--shiki-dark:#D2A8FF">description</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'Nazwa rejestru ACR: platformskycraftswcacr i Twój numer z listy'</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">)</span></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">param</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> acrName string</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">@</span><span style="color:light-dark(#8250DF, #D2A8FF);--shiki-light:#8250DF;--shiki-dark:#D2A8FF">description</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'Application (client) ID rejestracji aplikacji panelu (blok 5)'</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">)</span></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">param</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> authClientId string</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">module</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> registry </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'modules/registry.bicep'</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> = {</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  name: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'registry'</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  scope: platformRg</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  params: {</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    acrName: acrName</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    location: location</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    tags: platformTags</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    identityName: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'${</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">platformPrefix</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">}-id-panel'</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  }</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">module</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> plan </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'modules/plan.bicep'</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> = {</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  name: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'plan'</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  scope: platformRg</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  params: {</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    planName: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'${</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">platformPrefix</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">}-asp'</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    location: location</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    tags: platformTags</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  }</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">module</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> panel </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'modules/webapp.bicep'</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> = {</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  name: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'panel'</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  scope: prodRg</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  params: {</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    appName: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'${</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">prodPrefix</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">}-app01'</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    planId: plan.outputs.planId</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    location: location</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    tags: prodTags</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    image: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'${</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">registry</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">.</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">outputs</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">.</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">loginServer</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">}/panel:v1'</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    identityId: registry.outputs.identityId</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    identityClientId: registry.outputs.identityClientId</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    subnetId: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'${</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">prodVnet</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">.</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">outputs</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">.</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">vnetId</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">}/subnets/AppServiceSubnet'</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    worldServerUrl: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'http://${</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">worldVm</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">.</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">outputs</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">.</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">privateIp</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">}:8085'</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    authClientId: authClientId</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  }</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">output</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> panelUrl string = </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'https://${</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">panel</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">.</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">outputs</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">.</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">defaultHostName</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">}'</span></span></code></pre></div>
 <p>Do <code>prod.bicepparam</code> dochodzą dwie linie: <code>param acrName = &#39;platformskycraftswcacrNN&#39;</code> z Twoim numerem i <code>param authClientId = &#39;&lt;Application (client) ID z kroku 20&gt;&#39;</code>. Identyfikator rejestracji aplikacji nie jest sekretem: każdy, kto otworzy stronę logowania panelu, widzi go w adresie.</p>
 <p>W <code>save-game.ps1</code> zmieniasz trzy rzeczy. Pierwsza to linia z komunikatem o czasie. Mówiła „ok. 2 minuty”, a to nie zgadzało się już na spotkaniu 6: grupa prod z samą maszyną znikała w ok. 5 minut i z panelem trwa to tyle samo. Teraz to poprawiasz:</p>
-<pre><code class="language-powershell">Write-Host &quot;2/4 Grupa $prodRg (skrypt czeka, aż zniknie: ok. 5 minut)&quot;
-</code></pre>
+<div class="code"><div class="code-bar"><span>PowerShell</span><button type="button" class="copy" aria-live="polite" hidden>Kopiuj</button></div><pre class="shiki shiki-themes github-light-default github-dark-default" style="background-color:light-dark(#ffffff, #0d1117);--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117;color:light-dark(#1f2328, #e6edf3);--shiki-light:#1f2328;--shiki-dark:#e6edf3" tabindex="0"><code><span class="line"><span style="color:light-dark(#0550AE, #79C0FF);--shiki-light:#0550AE;--shiki-dark:#79C0FF">Write-Host</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> "2/4 Grupa </span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">$prodRg</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> (skrypt czeka, aż zniknie: ok. 5 minut)"</span></span></code></pre></div>
 <p>Druga to nowy krok zaraz po kasowaniu grupy. Plan zostaje w platform, a save game obniża go do darmowego F1; wcześniej kasuje ustawienie autoskalowania z bloku 4, którego kod nie opisuje. Pod <code>$privateZone</code> dopisujesz <code>$plan        = &#39;platform-skycraft-swc-asp&#39;</code>, numery kroków zmieniasz na 1/4, 2/4 i 4/4, a przed końcowym <code>Write-Host &#39;4/4 Co zostało:&#39;</code> wstawiasz:</p>
-<pre><code class="language-powershell"># Planu nie kasujemy: Azure ogranicza, ile razy subskrypcja może go utworzyć. F1 nic nie kosztuje,
-# a load game podniesie go z powrotem do B1. Autoskalowanie z bloku 4 kasujemy, bo kod go nie opisuje.
-Write-Host &quot;3/4 Plan $plan na F1&quot;
-$planId = az appservice plan list --resource-group $platformRg --query &quot;[?name==&#39;$plan&#39;].id&quot; -o tsv
-if (-not $planId) {
-  Write-Host &#39;   nie ma planu, idę dalej&#39;
-} else {
-  # Azure potrafi zapisać adres planu innymi wielkimi literami, stąd -ieq zamiast filtra w --query.
-  $autoscale = az monitor autoscale list --resource-group $platformRg -o json | ConvertFrom-Json |
-    Where-Object { $_.targetResourceUri -ieq $planId }
-  foreach ($setting in $autoscale) {
-    Write-Host &quot;   kasuję autoskalowanie $($setting.name)&quot;
-    az monitor autoscale delete --resource-group $platformRg --name $setting.name
-  }
-  az appservice plan update --resource-group $platformRg --name $plan --sku F1 --output none
-}
-</code></pre>
+<div class="code"><div class="code-bar"><span>PowerShell</span><button type="button" class="copy" aria-live="polite" hidden>Kopiuj</button></div><pre class="shiki shiki-themes github-light-default github-dark-default" style="background-color:light-dark(#ffffff, #0d1117);--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117;color:light-dark(#1f2328, #e6edf3);--shiki-light:#1f2328;--shiki-dark:#e6edf3" tabindex="0"><code><span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E"># Planu nie kasujemy: Azure ogranicza, ile razy subskrypcja może go utworzyć. F1 nic nie kosztuje,</span></span>
+<span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E"># a load game podniesie go z powrotem do B1. Autoskalowanie z bloku 4 kasujemy, bo kod go nie opisuje.</span></span>
+<span class="line"><span style="color:light-dark(#0550AE, #79C0FF);--shiki-light:#0550AE;--shiki-dark:#79C0FF">Write-Host</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> "3/4 Plan </span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">$plan</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> na F1"</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">$planId </span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">=</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> az appservice plan list </span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">--</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">resource</span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">-</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">group $platformRg </span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">--</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">query </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">"[?name=='</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">$plan</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'].id"</span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72"> -</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">o tsv</span></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">if</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> (</span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">-not</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> $planId) {</span></span>
+<span class="line"><span style="color:light-dark(#0550AE, #79C0FF);--shiki-light:#0550AE;--shiki-dark:#79C0FF">  Write-Host</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> '   nie ma planu, idę dalej'</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">} </span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">else</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> {</span></span>
+<span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E">  # Azure potrafi zapisać adres planu innymi wielkimi literami, stąd -ieq zamiast filtra w --query.</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  $autoscale </span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">=</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> az monitor autoscale list </span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">--</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">resource</span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">-</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">group $platformRg </span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">-</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">o json </span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">|</span><span style="color:light-dark(#0550AE, #79C0FF);--shiki-light:#0550AE;--shiki-dark:#79C0FF"> ConvertFrom-Json</span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72"> |</span></span>
+<span class="line"><span style="color:light-dark(#0550AE, #79C0FF);--shiki-light:#0550AE;--shiki-dark:#79C0FF">    Where-Object</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> { </span><span style="color:light-dark(#0550AE, #79C0FF);--shiki-light:#0550AE;--shiki-dark:#79C0FF">$_</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">.targetResourceUri </span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">-ieq</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> $planId }</span></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">  foreach</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> ($setting </span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">in</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> $autoscale) {</span></span>
+<span class="line"><span style="color:light-dark(#0550AE, #79C0FF);--shiki-light:#0550AE;--shiki-dark:#79C0FF">    Write-Host</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> "   kasuję autoskalowanie </span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">$(</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">$setting.name</span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">)</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">"</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    az monitor autoscale delete </span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">--</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">resource</span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">-</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">group $platformRg </span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">--</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">name $setting.name</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  }</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  az appservice plan update </span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">--</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">resource</span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">-</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">group $platformRg </span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">--</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">name $plan </span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">--</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">sku F1 </span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">--</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">output none</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">}</span></span></code></pre></div>
 <p>Trzecia: linię <code>az group delete --name $prodRg --yes</code> zamień na poniższą. Dzięki temu skrypt uruchomiony drugi raz, gdy grupy już nie ma, dojdzie do kroku z planem, zamiast się zatrzymać.</p>
-<pre><code class="language-powershell">if ((az group exists --name $prodRg -o tsv) -eq &#39;true&#39;) { az group delete --name $prodRg --yes }
-</code></pre>
+<div class="code"><div class="code-bar"><span>PowerShell</span><button type="button" class="copy" aria-live="polite" hidden>Kopiuj</button></div><pre class="shiki shiki-themes github-light-default github-dark-default" style="background-color:light-dark(#ffffff, #0d1117);--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117;color:light-dark(#1f2328, #e6edf3);--shiki-light:#1f2328;--shiki-dark:#e6edf3" tabindex="0"><code><span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">if</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> ((az group exists </span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">--</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">name $prodRg </span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">-</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">o tsv) </span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">-eq</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> 'true'</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">) { az group delete </span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">--</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">name $prodRg </span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">--</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">yes }</span></span></code></pre></div>
 <p>Poza tym w skrypcie nic nie ruszasz: kasowanie grupy radzi sobie z aplikacją wpuszczoną do sieci prywatnej samo, bez odłączania jej wcześniej. Komunikatu w <code>load-game.ps1</code> też nie zmieniasz; wyjście <code>panelUrl</code> pojawi się w kroku 3 skryptu samo.</p>
 <h2 id="gdy-coś-nie-działa">Gdy coś nie działa</h2>
 <p>Skrót. Pełne opisy w sekcji <em>Troubleshooting</em> lab guide&#39;ów, mechanizmy w prologu.</p>
@@ -1293,34 +1334,33 @@ if (-not $planId) {
 <h3 id="sq3-własny-obraz-przez-github-actions">SQ3: Własny obraz przez GitHub Actions</h3>
 <p><strong>Cel:</strong> zbudować obraz z własnego <code>Dockerfile</code> tak, jak kurs zbudował swój: w chmurze GitHuba, bez Dockera na komputerze i bez ACR Tasks.
 <strong>Kroki:</strong> w repozytorium <code>skycraft-platform</code> plik <code>.github/workflows/panel-image.yml</code> z treścią niżej (w tagu wpisz swój login GitHub małymi literami); commit, push, a w GitHubie → <em>Actions</em> poczekaj, aż przebieg skończy się na zielono (sam plik workflow uruchamia przebieg tylko dlatego, że jest na liście <code>paths</code>). Pakiet powstaje jako prywatny: profil → <em>Packages</em> → <code>skycraft-panel</code> → <em>Package settings</em> → <em>Change visibility</em> → <em>Public</em>; bez tego import kończy się błędem <code>StatusCode: 401, Reason: Unauthorized</code>. Potem <code>az acr import --name platformskycraftswcacrNN --source ghcr.io/&lt;login&gt;/skycraft-panel:v2 --image panel:v2</code>.</p>
-<pre><code class="language-yaml">name: Panel image
-on:
-  push:
-    branches: [main]
-    paths: [app/**, .github/workflows/panel-image.yml]
-  workflow_dispatch:
-permissions:
-  contents: read
-  packages: write
-jobs:
-  image:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: docker/setup-buildx-action@v4
-      - uses: docker/login-action@v4
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-      - uses: docker/build-push-action@v7
-        with:
-          context: app
-          file: app/Dockerfile
-          platforms: linux/amd64
-          push: true
-          tags: ghcr.io/&lt;login&gt;/skycraft-panel:v2
-</code></pre>
+<div class="code"><div class="code-bar"><span>YAML</span><button type="button" class="copy" aria-live="polite" hidden>Kopiuj</button></div><pre class="shiki shiki-themes github-light-default github-dark-default" style="background-color:light-dark(#ffffff, #0d1117);--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117;color:light-dark(#1f2328, #e6edf3);--shiki-light:#1f2328;--shiki-dark:#e6edf3" tabindex="0"><code><span class="line"><span style="color:light-dark(#116329, #7EE787);--shiki-light:#116329;--shiki-dark:#7EE787">name</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">Panel image</span></span>
+<span class="line"><span style="color:light-dark(#0550AE, #79C0FF);--shiki-light:#0550AE;--shiki-dark:#79C0FF">on</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">:</span></span>
+<span class="line"><span style="color:light-dark(#116329, #7EE787);--shiki-light:#116329;--shiki-dark:#7EE787">  push</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">:</span></span>
+<span class="line"><span style="color:light-dark(#116329, #7EE787);--shiki-light:#116329;--shiki-dark:#7EE787">    branches</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">: [</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">main</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">]</span></span>
+<span class="line"><span style="color:light-dark(#116329, #7EE787);--shiki-light:#116329;--shiki-dark:#7EE787">    paths</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">: [</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">app/**</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">, </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">.github/workflows/panel-image.yml</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">]</span></span>
+<span class="line"><span style="color:light-dark(#116329, #7EE787);--shiki-light:#116329;--shiki-dark:#7EE787">  workflow_dispatch</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">:</span></span>
+<span class="line"><span style="color:light-dark(#116329, #7EE787);--shiki-light:#116329;--shiki-dark:#7EE787">permissions</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">:</span></span>
+<span class="line"><span style="color:light-dark(#116329, #7EE787);--shiki-light:#116329;--shiki-dark:#7EE787">  contents</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">read</span></span>
+<span class="line"><span style="color:light-dark(#116329, #7EE787);--shiki-light:#116329;--shiki-dark:#7EE787">  packages</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">write</span></span>
+<span class="line"><span style="color:light-dark(#116329, #7EE787);--shiki-light:#116329;--shiki-dark:#7EE787">jobs</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">:</span></span>
+<span class="line"><span style="color:light-dark(#116329, #7EE787);--shiki-light:#116329;--shiki-dark:#7EE787">  image</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">:</span></span>
+<span class="line"><span style="color:light-dark(#116329, #7EE787);--shiki-light:#116329;--shiki-dark:#7EE787">    runs-on</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">ubuntu-latest</span></span>
+<span class="line"><span style="color:light-dark(#116329, #7EE787);--shiki-light:#116329;--shiki-dark:#7EE787">    steps</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">:</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">      - </span><span style="color:light-dark(#116329, #7EE787);--shiki-light:#116329;--shiki-dark:#7EE787">uses</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">actions/checkout@v7</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">      - </span><span style="color:light-dark(#116329, #7EE787);--shiki-light:#116329;--shiki-dark:#7EE787">uses</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">docker/setup-buildx-action@v4</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">      - </span><span style="color:light-dark(#116329, #7EE787);--shiki-light:#116329;--shiki-dark:#7EE787">uses</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">docker/login-action@v4</span></span>
+<span class="line"><span style="color:light-dark(#116329, #7EE787);--shiki-light:#116329;--shiki-dark:#7EE787">        with</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">:</span></span>
+<span class="line"><span style="color:light-dark(#116329, #7EE787);--shiki-light:#116329;--shiki-dark:#7EE787">          registry</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">ghcr.io</span></span>
+<span class="line"><span style="color:light-dark(#116329, #7EE787);--shiki-light:#116329;--shiki-dark:#7EE787">          username</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">${{ github.actor }}</span></span>
+<span class="line"><span style="color:light-dark(#116329, #7EE787);--shiki-light:#116329;--shiki-dark:#7EE787">          password</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">${{ secrets.GITHUB_TOKEN }}</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">      - </span><span style="color:light-dark(#116329, #7EE787);--shiki-light:#116329;--shiki-dark:#7EE787">uses</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">docker/build-push-action@v7</span></span>
+<span class="line"><span style="color:light-dark(#116329, #7EE787);--shiki-light:#116329;--shiki-dark:#7EE787">        with</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">:</span></span>
+<span class="line"><span style="color:light-dark(#116329, #7EE787);--shiki-light:#116329;--shiki-dark:#7EE787">          context</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">app</span></span>
+<span class="line"><span style="color:light-dark(#116329, #7EE787);--shiki-light:#116329;--shiki-dark:#7EE787">          file</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">app/Dockerfile</span></span>
+<span class="line"><span style="color:light-dark(#116329, #7EE787);--shiki-light:#116329;--shiki-dark:#7EE787">          platforms</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">linux/amd64</span></span>
+<span class="line"><span style="color:light-dark(#116329, #7EE787);--shiki-light:#116329;--shiki-dark:#7EE787">          push</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">: </span><span style="color:light-dark(#0550AE, #79C0FF);--shiki-light:#0550AE;--shiki-dark:#79C0FF">true</span></span>
+<span class="line"><span style="color:light-dark(#116329, #7EE787);--shiki-light:#116329;--shiki-dark:#7EE787">          tags</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">ghcr.io/&#x3C;login>/skycraft-panel:v2</span></span></code></pre></div>
 <p><strong>Jak sprawdzić:</strong> rejestr → <em>Services → Repositories</em> → <code>panel</code> ma tagi <code>v1</code> i <code>v2</code>. Hasło do rejestru nie jest tu potrzebne: GitHub loguje się do swojego rejestru tokenem przebiegu, a do Azure trafia tylko import.</p>
 <!-- ankieta:start -->
 <h2 id="na-koniec-mikroankieta">Na koniec: mikroankieta</h2>
@@ -1372,4 +1412,15 @@ jobs:
   system.addEventListener('change', render);
   render();
   button.hidden = false;
-})();</script></body></html>
+})();</script><script>for (const button of navigator.clipboard ? document.querySelectorAll('.copy') : []) {
+  button.hidden = false;
+  button.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(button.closest('.code').querySelector('code').textContent);
+      button.textContent = 'Skopiowane';
+    } catch {
+      button.textContent = 'Zaznacz i Ctrl+C';
+    }
+    setTimeout(() => (button.textContent = 'Kopiuj'), 2000);
+  });
+}</script></body></html>

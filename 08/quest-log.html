@@ -289,6 +289,53 @@ code {
   color: var(--sc-ink);
 }
 
+/* Bloki kodu: ramka, pasek z językiem i przyciskiem, kolory z builda (scripts/lib/code.mjs).
+   14px mieści 80 znaków w kolumnie tekstu. */
+.code {
+  margin: 1.2em 0;
+  border: 1px solid var(--sc-rule);
+  background: light-dark(#fff, #161618);
+}
+
+.code-bar {
+  display: flex;
+  justify-content: space-between;
+  padding: 2px 16px;
+  border-bottom: 1px solid var(--sc-rule);
+  font-family: var(--sc-mono);
+  font-size: 12px;
+  color: var(--sc-meta);
+}
+
+.copy {
+  font: inherit;
+  color: var(--sc-accent);
+  background: none;
+  border: 0;
+  padding: 0 0 0 16px;
+  min-height: 24px;
+  cursor: pointer;
+}
+
+.copy[hidden] {
+  display: none;
+}
+
+.code pre {
+  margin: 0;
+  padding: 14px 16px;
+  /* Shiki wpisuje tło w atrybut style. */
+  background-color: transparent !important;
+  font-size: 14px;
+  line-height: 1.55;
+  tab-size: 2;
+}
+
+.code pre code {
+  font-size: inherit;
+  font-variant-ligatures: none;
+}
+
 blockquote {
   border-left: 2px solid var(--sc-accent);
   margin: 1em 0;
@@ -451,8 +498,17 @@ details[open] > summary {
 }
 
 @media print {
+  :root {
+    color-scheme: light;
+  }
+
+  .code pre {
+    white-space: pre-wrap;
+  }
+
   .pagenav,
   .toc,
+  .copy,
   .theme-toggle {
     display: none;
   }
@@ -712,131 +768,126 @@ pre {
 <p>Wzorzec dla kroków 28-30. Zmianę w module sieci porównujesz z kodem poniżej, a zmiany w <code>main.bicep</code> piszesz sam, bo są krótkie i trzeba je rozumieć linijka po linijce. Moduł konta generuje Copilot z komentarza poniżej, a Ty go sprawdzasz.</p>
 <h3 id="service-endpoint-w-module-sieci">Service endpoint w module sieci</h3>
 <p>Moduł <code>modules/network.bicep</code> ma już w pętli podsieci właściwość <code>delegations</code> ze spotkania 7. Obok niej dopisujesz opcjonalną listę endpointów, po tej samej zasadzie:</p>
-<pre><code class="language-bicep">        // Opcjonalne service endpointy podsieci (np. Microsoft.Storage). Bez nich what-if pokazuje
-        // endpoint dodany w portalu jako dryf i wdrożenie by go usunęło.
-        serviceEndpoints: map(contains(subnet, &#39;serviceEndpoints&#39;) ? subnet.serviceEndpoints : [], endpoint =&gt; {
-          service: endpoint
-        })
-</code></pre>
+<div class="code"><div class="code-bar"><span>Bicep</span><button type="button" class="copy" aria-live="polite" hidden>Kopiuj</button></div><pre class="shiki shiki-themes github-light-default github-dark-default" style="background-color:light-dark(#ffffff, #0d1117);--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117;color:light-dark(#1f2328, #e6edf3);--shiki-light:#1f2328;--shiki-dark:#e6edf3" tabindex="0"><code><span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E">        // Opcjonalne service endpointy podsieci (np. Microsoft.Storage). Bez nich what-if pokazuje</span></span>
+<span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E">        // endpoint dodany w portalu jako dryf i wdrożenie by go usunęło.</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">        serviceEndpoints: </span><span style="color:light-dark(#8250DF, #D2A8FF);--shiki-light:#8250DF;--shiki-dark:#D2A8FF">map</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(</span><span style="color:light-dark(#8250DF, #D2A8FF);--shiki-light:#8250DF;--shiki-dark:#D2A8FF">contains</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(subnet, </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'serviceEndpoints'</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">) ? subnet.serviceEndpoints : [], endpoint => {</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">          service: endpoint</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">        })</span></span></code></pre></div>
 <p>Pętla w pętli nie jest w Bicepie dozwolona w tym miejscu, dlatego <code>map</code> zamiast drugiego <code>for</code>. W <code>main.bicep</code>, w module <code>prodVnet</code>, podsieć aplikacji dostaje endpoint:</p>
-<pre><code class="language-bicep">      { name: &#39;AppServiceSubnet&#39;, addressPrefix: &#39;10.2.4.0/24&#39;, delegation: &#39;Microsoft.Web/serverFarms&#39;, serviceEndpoints: [ &#39;Microsoft.Storage&#39; ] }
-</code></pre>
+<div class="code"><div class="code-bar"><span>Bicep</span><button type="button" class="copy" aria-live="polite" hidden>Kopiuj</button></div><pre class="shiki shiki-themes github-light-default github-dark-default" style="background-color:light-dark(#ffffff, #0d1117);--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117;color:light-dark(#1f2328, #e6edf3);--shiki-light:#1f2328;--shiki-dark:#e6edf3" tabindex="0"><code><span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">      { name: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'AppServiceSubnet'</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">, addressPrefix: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'10.2.4.0/24'</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">, delegation: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'Microsoft.Web/serverFarms'</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">, serviceEndpoints: [ </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'Microsoft.Storage'</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> ] }</span></span></code></pre></div>
 <h3 id="prompt-dla-modulesstoragebicep">Prompt dla <code>modules/storage.bicep</code></h3>
-<pre><code class="language-bicep">// Moduł skarbca SkyCraft do wdrożenia w grupie platform (save game go nie kasuje).
-// Parametry: storageName (3-24 znaki, małe litery i cyfry), location, tags, skuName (domyślnie &#39;Standard_LRS&#39;,
-// dozwolone Standard_LRS, Standard_ZRS, Standard_GRS i Standard_GZRS), allowedSubnetIds (tablica, domyślnie pusta),
-// allowedIps (tablica, domyślnie pusta).
-// Zasoby: (1) konto storage kind StorageV2, warstwa Hot, minimalny TLS 1.2, tylko HTTPS, bez anonimowego dostępu do
-// blobów, networkAcls: bypass None, defaultAction Deny gdy któraś z list jest niepusta, inaczej Allow, reguły z list;
-// (2) usługa blobów z kontenerem &#39;game-assets&#39;, publicAccess None;
-// (3) usługa plików z udziałem &#39;skycraft-config&#39;, shareQuota 100.
-// Wyjścia: storageAccountName, shareName.
-</code></pre>
+<div class="code"><div class="code-bar"><span>Bicep</span><button type="button" class="copy" aria-live="polite" hidden>Kopiuj</button></div><pre class="shiki shiki-themes github-light-default github-dark-default" style="background-color:light-dark(#ffffff, #0d1117);--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117;color:light-dark(#1f2328, #e6edf3);--shiki-light:#1f2328;--shiki-dark:#e6edf3" tabindex="0"><code><span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E">// Moduł skarbca SkyCraft do wdrożenia w grupie platform (save game go nie kasuje).</span></span>
+<span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E">// Parametry: storageName (3-24 znaki, małe litery i cyfry), location, tags, skuName (domyślnie 'Standard_LRS',</span></span>
+<span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E">// dozwolone Standard_LRS, Standard_ZRS, Standard_GRS i Standard_GZRS), allowedSubnetIds (tablica, domyślnie pusta),</span></span>
+<span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E">// allowedIps (tablica, domyślnie pusta).</span></span>
+<span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E">// Zasoby: (1) konto storage kind StorageV2, warstwa Hot, minimalny TLS 1.2, tylko HTTPS, bez anonimowego dostępu do</span></span>
+<span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E">// blobów, networkAcls: bypass None, defaultAction Deny gdy któraś z list jest niepusta, inaczej Allow, reguły z list;</span></span>
+<span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E">// (2) usługa blobów z kontenerem 'game-assets', publicAccess None;</span></span>
+<span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E">// (3) usługa plików z udziałem 'skycraft-config', shareQuota 100.</span></span>
+<span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E">// Wyjścia: storageAccountName, shareName.</span></span></code></pre></div>
 <details>
-<summary>Rozwiązanie wzorcowe: <code>modules/storage.bicep</code> (rozwiń po własnej próbie)</summary><pre><code class="language-bicep">// modules/storage.bicep
-// Skarbiec SkyCraft w grupie platform: konto storage, kontener na assety i udział plików z konfiguracją.
-// Save game tej grupy nie kasuje.
-
-@description(&#39;Nazwa konta: od 3 do 24 znaków, małe litery i cyfry, np. platformskycraftswcsa07&#39;)
-param storageName string
-
-@description(&#39;Region&#39;)
-param location string
-
-@description(&#39;Tagi&#39;)
-param tags object
-
-@description(&#39;Redundancja konta&#39;)
-@allowed([
-  &#39;Standard_LRS&#39;
-  &#39;Standard_ZRS&#39;
-  &#39;Standard_GRS&#39;
-  &#39;Standard_GZRS&#39;
-])
-param skuName string = &#39;Standard_LRS&#39;
-
-@description(&#39;Identyfikatory podsieci z service endpointem Microsoft.Storage, które wolno wpuścić&#39;)
-param allowedSubnetIds array = []
-
-@description(&#39;Adresy IP, które wolno wpuścić (Twój adres do pracy z Storage Explorerem)&#39;)
-param allowedIps array = []
-
-resource account &#39;Microsoft.Storage/storageAccounts@2023-05-01&#39; = {
-  name: storageName
-  location: location
-  tags: tags
-  sku: {
-    name: skuName
-  }
-  kind: &#39;StorageV2&#39;
-  properties: {
-    accessTier: &#39;Hot&#39;
-    minimumTlsVersion: &#39;TLS1_2&#39;
-    supportsHttpsTrafficOnly: true
-    allowBlobPublicAccess: false
-    networkAcls: {
-      // Bez wpisów na listach firewall zostaje otwarty; z wpisem domyślna reguła to odmowa.
-      defaultAction: (empty(allowedSubnetIds) &amp;&amp; empty(allowedIps)) ? &#39;Allow&#39; : &#39;Deny&#39;
-      bypass: &#39;None&#39;
-      virtualNetworkRules: [for id in allowedSubnetIds: {
-        id: id
-        action: &#39;Allow&#39;
-      }]
-      ipRules: [for ip in allowedIps: {
-        value: ip
-        action: &#39;Allow&#39;
-      }]
-    }
-  }
-}
-
-resource blobService &#39;Microsoft.Storage/storageAccounts/blobServices@2023-05-01&#39; = {
-  parent: account
-  name: &#39;default&#39;
-}
-
-resource assets &#39;Microsoft.Storage/storageAccounts/blobServices/containers@2023-05-01&#39; = {
-  parent: blobService
-  name: &#39;game-assets&#39;
-  properties: {
-    publicAccess: &#39;None&#39;
-  }
-}
-
-resource fileService &#39;Microsoft.Storage/storageAccounts/fileServices@2023-05-01&#39; = {
-  parent: account
-  name: &#39;default&#39;
-}
-
-resource config &#39;Microsoft.Storage/storageAccounts/fileServices/shares@2023-05-01&#39; = {
-  parent: fileService
-  name: &#39;skycraft-config&#39;
-  properties: {
-    shareQuota: 100
-  }
-}
-
-output storageAccountName string = account.name
-output shareName string = config.name
-</code></pre>
+<summary>Rozwiązanie wzorcowe: <code>modules/storage.bicep</code> (rozwiń po własnej próbie)</summary><div class="code"><div class="code-bar"><span>Bicep</span><button type="button" class="copy" aria-live="polite" hidden>Kopiuj</button></div><pre class="shiki shiki-themes github-light-default github-dark-default" style="background-color:light-dark(#ffffff, #0d1117);--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117;color:light-dark(#1f2328, #e6edf3);--shiki-light:#1f2328;--shiki-dark:#e6edf3" tabindex="0"><code><span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E">// modules/storage.bicep</span></span>
+<span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E">// Skarbiec SkyCraft w grupie platform: konto storage, kontener na assety i udział plików z konfiguracją.</span></span>
+<span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E">// Save game tej grupy nie kasuje.</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">@</span><span style="color:light-dark(#8250DF, #D2A8FF);--shiki-light:#8250DF;--shiki-dark:#D2A8FF">description</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'Nazwa konta: od 3 do 24 znaków, małe litery i cyfry, np. platformskycraftswcsa07'</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">)</span></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">param</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> storageName string</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">@</span><span style="color:light-dark(#8250DF, #D2A8FF);--shiki-light:#8250DF;--shiki-dark:#D2A8FF">description</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'Region'</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">)</span></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">param</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> location string</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">@</span><span style="color:light-dark(#8250DF, #D2A8FF);--shiki-light:#8250DF;--shiki-dark:#D2A8FF">description</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'Tagi'</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">)</span></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">param</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> tags object</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">@</span><span style="color:light-dark(#8250DF, #D2A8FF);--shiki-light:#8250DF;--shiki-dark:#D2A8FF">description</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'Redundancja konta'</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">)</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">@</span><span style="color:light-dark(#8250DF, #D2A8FF);--shiki-light:#8250DF;--shiki-dark:#D2A8FF">allowed</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">([</span></span>
+<span class="line"><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">  'Standard_LRS'</span></span>
+<span class="line"><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">  'Standard_ZRS'</span></span>
+<span class="line"><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">  'Standard_GRS'</span></span>
+<span class="line"><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">  'Standard_GZRS'</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">])</span></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">param</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> skuName string = </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'Standard_LRS'</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">@</span><span style="color:light-dark(#8250DF, #D2A8FF);--shiki-light:#8250DF;--shiki-dark:#D2A8FF">description</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'Identyfikatory podsieci z service endpointem Microsoft.Storage, które wolno wpuścić'</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">)</span></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">param</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> allowedSubnetIds array = []</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">@</span><span style="color:light-dark(#8250DF, #D2A8FF);--shiki-light:#8250DF;--shiki-dark:#D2A8FF">description</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'Adresy IP, które wolno wpuścić (Twój adres do pracy z Storage Explorerem)'</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">)</span></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">param</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> allowedIps array = []</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">resource</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> account </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'Microsoft.Storage/storageAccounts@2023-05-01'</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> = {</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  name: storageName</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  location: location</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  tags: tags</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  sku: {</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    name: skuName</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  }</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  kind: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'StorageV2'</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  properties: {</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    accessTier: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'Hot'</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    minimumTlsVersion: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'TLS1_2'</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    supportsHttpsTrafficOnly: </span><span style="color:light-dark(#0550AE, #79C0FF);--shiki-light:#0550AE;--shiki-dark:#79C0FF">true</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    allowBlobPublicAccess: </span><span style="color:light-dark(#0550AE, #79C0FF);--shiki-light:#0550AE;--shiki-dark:#79C0FF">false</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    networkAcls: {</span></span>
+<span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E">      // Bez wpisów na listach firewall zostaje otwarty; z wpisem domyślna reguła to odmowa.</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">      defaultAction: (</span><span style="color:light-dark(#8250DF, #D2A8FF);--shiki-light:#8250DF;--shiki-dark:#D2A8FF">empty</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(allowedSubnetIds) &#x26;&#x26; </span><span style="color:light-dark(#8250DF, #D2A8FF);--shiki-light:#8250DF;--shiki-dark:#D2A8FF">empty</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(allowedIps)) ? </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'Allow'</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> : </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'Deny'</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">      bypass: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'None'</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">      virtualNetworkRules: [</span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">for</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> id </span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">in</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> allowedSubnetIds: {</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">        id: id</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">        action: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'Allow'</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">      }]</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">      ipRules: [</span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">for</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> ip </span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">in</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> allowedIps: {</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">        value: ip</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">        action: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'Allow'</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">      }]</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    }</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  }</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">resource</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> blobService </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'Microsoft.Storage/storageAccounts/blobServices@2023-05-01'</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> = {</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  parent: account</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  name: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'default'</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">resource</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> assets </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'Microsoft.Storage/storageAccounts/blobServices/containers@2023-05-01'</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> = {</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  parent: blobService</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  name: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'game-assets'</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  properties: {</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    publicAccess: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'None'</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  }</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">resource</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> fileService </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'Microsoft.Storage/storageAccounts/fileServices@2023-05-01'</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> = {</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  parent: account</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  name: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'default'</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">resource</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> config </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'Microsoft.Storage/storageAccounts/fileServices/shares@2023-05-01'</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> = {</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  parent: fileService</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  name: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'skycraft-config'</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  properties: {</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    shareQuota: </span><span style="color:light-dark(#0550AE, #79C0FF);--shiki-light:#0550AE;--shiki-dark:#79C0FF">100</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  }</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">output</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> storageAccountName string = account.name</span></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">output</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> shareName string = config.name</span></span></code></pre></div>
 </details><p>Moduł nie dostaje w <code>main.bicep</code> list podsieci i adresów, więc opisuje konto z otwartym firewallem. Firewall z kroku 25 zostaje ćwiczeniem w portalu: po save game Azure usuwa z konta regułę dla podsieci prod, której już nie ma, a konto zostaje z domyślną odmową. Dlatego krok 27 otwiera firewall z powrotem jeszcze na zajęciach.</p>
 <h3 id="zmiany-w-mainbicep">Zmiany w <code>main.bicep</code></h3>
 <p>Nazwy <code>platformRg</code>, <code>prodRg</code>, <code>platformPrefix</code>, <code>prodPrefix</code>, <code>platformTags</code>, <code>prodTags</code>, <code>prodVnet</code>, <code>registry</code>, <code>plan</code> i <code>panel</code> masz ze spotkań 5-7. Po module <code>registry</code> dopisujesz:</p>
-<pre><code class="language-bicep">@description(&#39;Nazwa konta storage: platformskycraftswcsa i Twój numer z listy&#39;)
-param storageName string
-
-module storage &#39;modules/storage.bicep&#39; = {
-  name: &#39;storage&#39;
-  scope: platformRg
-  params: {
-    storageName: storageName
-    location: location
-    tags: platformTags
-  }
-}
-
-output storageAccountName string = storage.outputs.storageAccountName
-</code></pre>
+<div class="code"><div class="code-bar"><span>Bicep</span><button type="button" class="copy" aria-live="polite" hidden>Kopiuj</button></div><pre class="shiki shiki-themes github-light-default github-dark-default" style="background-color:light-dark(#ffffff, #0d1117);--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117;color:light-dark(#1f2328, #e6edf3);--shiki-light:#1f2328;--shiki-dark:#e6edf3" tabindex="0"><code><span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">@</span><span style="color:light-dark(#8250DF, #D2A8FF);--shiki-light:#8250DF;--shiki-dark:#D2A8FF">description</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'Nazwa konta storage: platformskycraftswcsa i Twój numer z listy'</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">)</span></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">param</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> storageName string</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">module</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> storage </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'modules/storage.bicep'</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> = {</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  name: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'storage'</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  scope: platformRg</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  params: {</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    storageName: storageName</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    location: location</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    tags: platformTags</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  }</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">output</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> storageAccountName string = storage.outputs.storageAccountName</span></span></code></pre></div>
 <p>Do <code>prod.bicepparam</code> dopisujesz linię <code>param storageName = &#39;platformskycraftswcsaNN&#39;</code> z Twoim numerem.</p>
 <p>W <code>save-game.ps1</code> nic nie zmieniasz: konto storage stoi w platform, więc zostaje po save game.</p>
 <h2 id="gdy-coś-nie-działa">Gdy coś nie działa</h2>
@@ -970,34 +1021,33 @@ output storageAccountName string = storage.outputs.storageAccountName
 <h3 id="sq3-udział-plików-zamontowany-w-aplikacji">SQ3: Udział plików zamontowany w aplikacji</h3>
 <p><strong>Cel:</strong> zamontować udział <code>skycraft-config</code> w aplikacji i zobaczyć, co się dzieje, gdy zmieni się klucz albo sieć.
 <strong>Kroki:</strong> aplikacja <code>prod-skycraft-swc-app01</code> → <em>Settings → Configuration → Path mappings → Add storage mount</em>: nazwa, <em>Account name</em>, <em>Storage type: Azure Files</em>, <em>Protocol: SMB</em>, <em>Storage container</em> (udział), <em>Mount path</em> <code>/mnt/config</code>; <em>Add</em>. Portal nie sprawdza mapowania przy zapisie. Potem w koncie obróć klucz, którego używa mapowanie, i zrestartuj aplikację: panel przestaje odpowiadać (503), a log platformy mówi <code>VolumeMountFailure</code>; napraw to, wpisując nowy klucz w mapowaniu. Przy firewallu konta na <em>Selected networks</em> aplikacja startuje, gdy podsieć integracji ma <code>Microsoft.Storage</code> i jest na liście reguł konta; bez tej reguły aplikacja nie startuje. W kodzie mapowanie opisuje moduł panelu (po zasobie <code>auth</code>, przed wyjściami):</p>
-<pre><code class="language-bicep">@description(&#39;Nazwa konta storage z udziałem do zamontowania (wyjście modułu storage)&#39;)
-param storageAccountName string
-
-@description(&#39;Grupa, w której stoi konto storage (platform)&#39;)
-param storageResourceGroup string
-
-@description(&#39;Nazwa udziału&#39;)
-param shareName string = &#39;skycraft-config&#39;
-
-resource account &#39;Microsoft.Storage/storageAccounts@2023-05-01&#39; existing = {
-  name: storageAccountName
-  scope: resourceGroup(storageResourceGroup)
-}
-
-resource mounts &#39;Microsoft.Web/sites/config@2024-04-01&#39; = {
-  parent: app
-  name: &#39;azurestorageaccounts&#39;
-  properties: {
-    cfg: {
-      type: &#39;AzureFiles&#39;
-      accountName: storageAccountName
-      shareName: shareName
-      mountPath: &#39;/mnt/config&#39;
-      accessKey: account.listKeys().keys[0].value
-    }
-  }
-}
-</code></pre>
+<div class="code"><div class="code-bar"><span>Bicep</span><button type="button" class="copy" aria-live="polite" hidden>Kopiuj</button></div><pre class="shiki shiki-themes github-light-default github-dark-default" style="background-color:light-dark(#ffffff, #0d1117);--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117;color:light-dark(#1f2328, #e6edf3);--shiki-light:#1f2328;--shiki-dark:#e6edf3" tabindex="0"><code><span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">@</span><span style="color:light-dark(#8250DF, #D2A8FF);--shiki-light:#8250DF;--shiki-dark:#D2A8FF">description</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'Nazwa konta storage z udziałem do zamontowania (wyjście modułu storage)'</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">)</span></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">param</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> storageAccountName string</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">@</span><span style="color:light-dark(#8250DF, #D2A8FF);--shiki-light:#8250DF;--shiki-dark:#D2A8FF">description</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'Grupa, w której stoi konto storage (platform)'</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">)</span></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">param</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> storageResourceGroup string</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">@</span><span style="color:light-dark(#8250DF, #D2A8FF);--shiki-light:#8250DF;--shiki-dark:#D2A8FF">description</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'Nazwa udziału'</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">)</span></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">param</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> shareName string = </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'skycraft-config'</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">resource</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> account </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'Microsoft.Storage/storageAccounts@2023-05-01'</span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72"> existing</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> = {</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  name: storageAccountName</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  scope: </span><span style="color:light-dark(#8250DF, #D2A8FF);--shiki-light:#8250DF;--shiki-dark:#D2A8FF">resourceGroup</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(storageResourceGroup)</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">resource</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> mounts </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'Microsoft.Web/sites/config@2024-04-01'</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> = {</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  parent: app</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  name: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'azurestorageaccounts'</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  properties: {</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    cfg: {</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">      type: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'AzureFiles'</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">      accountName: storageAccountName</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">      shareName: shareName</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">      mountPath: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'/mnt/config'</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">      accessKey: account.</span><span style="color:light-dark(#8250DF, #D2A8FF);--shiki-light:#8250DF;--shiki-dark:#D2A8FF">listKeys</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">().keys[</span><span style="color:light-dark(#0550AE, #79C0FF);--shiki-light:#0550AE;--shiki-dark:#79C0FF">0</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">].value</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    }</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  }</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">}</span></span></code></pre></div>
 <p>W <code>main.bicep</code>, w <code>params</code> modułu <code>panel</code>, dopisz <code>storageAccountName: storage.outputs.storageAccountName</code> i <code>storageResourceGroup: platformRg.name</code>. Jeśli na czas questa ustawiłeś zaporę na <em>Selected networks</em>, na koniec otwórz konto z powrotem, jak w kroku 27.</p>
 <p><strong>Jak sprawdzić:</strong> po save game i load game mapowanie wraca z kodu, o ile moduł sieci opisuje <code>serviceEndpoints</code>.</p>
 <p>Side questy 4-6: replikacja obiektów (konto docelowe, bez kroku w labie), szyfrowanie kluczem klienta (<a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-4-storage/4.1-storage-accounts/lab-guide-4.1.md">Lab 4.1, krok 4.1.9</a> tylko pokazuje opcję) i prywatny punkt końcowy dla konta. Te trzy nie mają jeszcze instrukcji; ich opisy dopiszemy po próbie.</p>
@@ -1052,4 +1102,15 @@ resource mounts &#39;Microsoft.Web/sites/config@2024-04-01&#39; = {
   system.addEventListener('change', render);
   render();
   button.hidden = false;
-})();</script></body></html>
+})();</script><script>for (const button of navigator.clipboard ? document.querySelectorAll('.copy') : []) {
+  button.hidden = false;
+  button.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(button.closest('.code').querySelector('code').textContent);
+      button.textContent = 'Skopiowane';
+    } catch {
+      button.textContent = 'Zaznacz i Ctrl+C';
+    }
+    setTimeout(() => (button.textContent = 'Kopiuj'), 2000);
+  });
+}</script></body></html>

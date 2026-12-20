@@ -289,6 +289,53 @@ code {
   color: var(--sc-ink);
 }
 
+/* Bloki kodu: ramka, pasek z językiem i przyciskiem, kolory z builda (scripts/lib/code.mjs).
+   14px mieści 80 znaków w kolumnie tekstu. */
+.code {
+  margin: 1.2em 0;
+  border: 1px solid var(--sc-rule);
+  background: light-dark(#fff, #161618);
+}
+
+.code-bar {
+  display: flex;
+  justify-content: space-between;
+  padding: 2px 16px;
+  border-bottom: 1px solid var(--sc-rule);
+  font-family: var(--sc-mono);
+  font-size: 12px;
+  color: var(--sc-meta);
+}
+
+.copy {
+  font: inherit;
+  color: var(--sc-accent);
+  background: none;
+  border: 0;
+  padding: 0 0 0 16px;
+  min-height: 24px;
+  cursor: pointer;
+}
+
+.copy[hidden] {
+  display: none;
+}
+
+.code pre {
+  margin: 0;
+  padding: 14px 16px;
+  /* Shiki wpisuje tło w atrybut style. */
+  background-color: transparent !important;
+  font-size: 14px;
+  line-height: 1.55;
+  tab-size: 2;
+}
+
+.code pre code {
+  font-size: inherit;
+  font-variant-ligatures: none;
+}
+
 blockquote {
   border-left: 2px solid var(--sc-accent);
   margin: 1em 0;
@@ -451,8 +498,17 @@ details[open] > summary {
 }
 
 @media print {
+  :root {
+    color-scheme: light;
+  }
+
+  .code pre {
+    white-space: pre-wrap;
+  }
+
   .pagenav,
   .toc,
+  .copy,
   .theme-toggle {
     display: none;
   }
@@ -595,9 +651,8 @@ pre {
 <p><strong>Co to jest.</strong> Moduł ma parametry na wejściu i <code>output</code> na wyjściu. W <code>main.bicep</code> wyjście jednego modułu wpisujesz jako parametr drugiego: <code>moduł.outputs.nazwa</code>. To jedyny kanał, którym moduły przekazują sobie dane; nie ma zmiennych globalnych ani wspólnego stanu.</p>
 <p><strong>Jaki problem rozwiązuje.</strong> Dwa naraz. Pierwszy to <strong>dane</strong>: moduł sieci nie zna identyfikatora NSG, dopóki NSG nie powstanie, a moduł DNS nie zna adresu, dopóki Azure go nie przydzieli. Wyjście modułu to wartość, która istnieje dopiero po jego wdrożeniu, więc z definicji jest prawdziwa. Drugi to <strong>kolejność</strong>: nie piszesz jej. ARM czyta referencje i sam ustala, że NSG mają powstać przed siecią prod, a publiczny adres przed load balancerem i rekordem <code>play</code>. Moduły, które nie odwołują się do siebie, wdraża równolegle: hub, trzy NSG i publiczny adres startują w tej samej sekundzie.</p>
 <p><strong>Jak działa.</strong> Najlepiej pokazują to dwie linie z dzisiejszego <code>main.bicep</code>:</p>
-<pre><code class="language-bicep">nsgId: authNsg.outputs.nsgId           // podsieć Auth w prodVnet: NSG musi już istnieć
-remoteVnetId: prodVnet.outputs.vnetId  // peering w hubie: sieć prod musi już istnieć
-</code></pre>
+<div class="code"><div class="code-bar"><span>Bicep</span><button type="button" class="copy" aria-live="polite" hidden>Kopiuj</button></div><pre class="shiki shiki-themes github-light-default github-dark-default" style="background-color:light-dark(#ffffff, #0d1117);--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117;color:light-dark(#1f2328, #e6edf3);--shiki-light:#1f2328;--shiki-dark:#e6edf3" tabindex="0"><code><span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">nsgId: authNsg.outputs.nsgId           </span><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E">// podsieć Auth w prodVnet: NSG musi już istnieć</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">remoteVnetId: prodVnet.outputs.vnetId  </span><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E">// peering w hubie: sieć prod musi już istnieć</span></span></code></pre></div>
 <p>Pierwsza wiąże podsieć Auth z NSG i przy okazji mówi ARM, że <code>prodVnet</code> czeka na <code>authNsg</code>. Druga przekazuje identyfikator sieci prod do peeringu po stronie huba. Żadnego <code>dependsOn</code> w obu przypadkach: zależność wynika z danych.</p>
 <p>Dwa zasoby na platformie leżą „w dwóch grupach naraz” i na nich najlepiej widać, jaki problem ten mechanizm rozwiązuje. <strong>Peering</strong> ma dwie strony, każda jest zasobem w innej sieci, a sieci są w innych grupach. Dlatego <code>peering.bicep</code> opisuje jedną stronę, a w <code>main.bicep</code> wołasz go dwa razy: <code>hubToProd</code> ze <code>scope: platformRg</code> i <code>prodToHub</code> ze <code>scope: prodRg</code>, każdy z identyfikatorem sieci zdalnej z wyjścia drugiego modułu sieci. <strong>Link strefy prywatnej</strong> jest zasobem strefy, czyli leży w hubie, ale wskazuje na sieć prod; identyfikator tej sieci wchodzi do modułu DNS jako parametr <code>prodVnetId</code>, z wyjścia <code>prodVnet</code>. Moduł DNS nie wie, że sieć jest w innej grupie, i nie musi wiedzieć.</p>
 <p>Jeden wyjątek, jedyny w <code>main.bicep</code>: strona <code>prodToHub</code> dostaje <code>dependsOn: [hubToProd]</code>. Kolejności stron peeringu nie da się wyprowadzić z danych, bo żadna nie używa wyjścia drugiej; dwie strony zapisywane w tym samym momencie potrafią się zderzyć na tej samej sieci, dlatego stronę prod wołasz po stronie huba (<code>dependsOn: [hubToProd]</code>, jedyny <code>dependsOn</code> w <code>main.bicep</code>). Tak wygląda uzasadnione <code>dependsOn</code>: gdy zależność istnieje w usłudze, a nie w danych.</p>
@@ -628,10 +683,9 @@ remoteVnetId: prodVnet.outputs.vnetId  // peering w hubie: sieć prod musi już 
 <p><strong>Co to jest.</strong> Szablon z <code>targetScope = &#39;subscription&#39;</code> działa poziom wyżej niż dotychczas: nie wewnątrz grupy zasobów, tylko na całej subskrypcji. Może tworzyć grupy zasobów jako zwykłe zasoby typu <code>Microsoft.Resources/resourceGroups</code>, a moduły kierować do nich przez <code>scope:</code>. Wdrażasz go poleceniem <code>az deployment sub</code> zamiast <code>az deployment group</code>.</p>
 <p><strong>Jaki problem rozwiązuje.</strong> Do dziś grupy <code>platform-skycraft-swc-rg</code> i <code>prod-skycraft-swc-rg</code> istniały, bo je kliknąłeś. Po save game grupa prod znika razem z zawartością i ktoś musi ją utworzyć na nowo, zanim cokolwiek do niej trafi. Jeśli robi to <code>main.bicep</code>, load game jest jednym poleceniem; jeśli nie, jest instrukcją „najpierw kliknij grupę, potem uruchom skrypt”, a takich instrukcji nikt nie pamięta po miesiącu.</p>
 <p><strong>Jak działa.</strong> <code>main.bicep</code> deklaruje dwie grupy z tagami i dziesięć modułów, każdy z <code>scope: platformRg</code> albo <code>scope: prodRg</code>. Moduł widzi wtedy swoją grupę jak zwykle: <code>resourceGroup().location</code> w module działa, bo moduł jest wdrażany do grupy; w samym <code>main.bicep</code> już nie, bo tam grupy nie ma. Trzy polecenia, w tej kolejności, z tym samym zestawem opcji:</p>
-<pre><code class="language-text">az deployment sub validate --location swedencentral --template-file main.bicep --parameters prod.bicepparam
-az deployment sub what-if  --location swedencentral --template-file main.bicep --parameters prod.bicepparam
-az deployment sub create   --location swedencentral --template-file main.bicep --parameters prod.bicepparam --name skycraft-adopt-... --confirm-with-what-if
-</code></pre>
+<div class="code"><div class="code-bar"><span>Tekst</span><button type="button" class="copy" aria-live="polite" hidden>Kopiuj</button></div><pre class="shiki shiki-themes github-light-default github-dark-default" style="background-color:light-dark(#ffffff, #0d1117);--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117;color:light-dark(#1f2328, #e6edf3);--shiki-light:#1f2328;--shiki-dark:#e6edf3" tabindex="0"><code><span class="line"><span>az deployment sub validate --location swedencentral --template-file main.bicep --parameters prod.bicepparam</span></span>
+<span class="line"><span>az deployment sub what-if  --location swedencentral --template-file main.bicep --parameters prod.bicepparam</span></span>
+<span class="line"><span>az deployment sub create   --location swedencentral --template-file main.bicep --parameters prod.bicepparam --name skycraft-adopt-... --confirm-with-what-if</span></span></code></pre></div>
 <p><code>--location</code> nie mówi, gdzie stoją zasoby (to robią parametry), tylko gdzie Azure zapisze metadane wdrożenia; bez tej opcji polecenie nie wystartuje. <code>--name</code> to nazwa wdrożenia, pod którą znajdziesz je w portalu w <em>Subscription → Deployments</em>, z czasem, statusem i wyjściami; bez nazwy CLI weźmie nazwę pliku i kolejne wdrożenia nadpiszą sobie historię. <code>--confirm-with-what-if</code> pokazuje what-if i czeka na <code>y</code>, więc nie da się wdrożyć czegoś, czego nie widziałeś. Wyjścia szablonu (<code>playFqdn</code>, <code>publicIp</code>) czytasz przez <code>az deployment sub show --name &lt;nazwa&gt; --query properties.outputs</code>; tym samym poleceniem kończy się skrypt load game.</p>
 <p>Governance ze spotkania 2 działa na ten szablon jak na kliknięcie, bo ARM nie odróżnia klientów. Policy z efektem <em>Deny</em> sprawdza grupę w chwili, gdy ARM ją zapisuje (żądanie PUT), więc tag <code>Environment</code> musi być w kodzie zasobu <code>resourceGroups</code>; bez niego już what-if kończy się błędem <code>RequestDisallowedByPolicy - Resource &#39;prod-skycraft-swc-rg&#39; was disallowed by policy</code>, bo ARM sprawdza policy w tej samej wstępnej walidacji, którą uruchamia what-if; <code>create</code> bez tagu pada tak samo po kilku sekundach, zanim powstanie cokolwiek, i tak samo wtedy, gdy grupy już stoją z tagami, bo zapis bez tagu by je zdjął. Blokady <code>CanNotDelete</code> stoją od spotkania 3 na sieci huba i strefie publicznej, a nie na całej grupie. Wdrożeniu nie przeszkadzają: zatrzymują kasowanie, a wdrożenie to zapis, więc what-if i <code>create</code> przechodzą przez nie bez śladu. Save game też przez nie przechodzi, bo kasuje link strefy prywatnej, a na nim blokady nie ma.</p>
 <p><strong>Typowe błędy.</strong></p>
@@ -726,4 +780,15 @@ az deployment sub create   --location swedencentral --template-file main.bicep -
   system.addEventListener('change', render);
   render();
   button.hidden = false;
-})();</script></body></html>
+})();</script><script>for (const button of navigator.clipboard ? document.querySelectorAll('.copy') : []) {
+  button.hidden = false;
+  button.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(button.closest('.code').querySelector('code').textContent);
+      button.textContent = 'Skopiowane';
+    } catch {
+      button.textContent = 'Zaznacz i Ctrl+C';
+    }
+    setTimeout(() => (button.textContent = 'Kopiuj'), 2000);
+  });
+}</script></body></html>

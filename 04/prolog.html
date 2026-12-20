@@ -289,6 +289,53 @@ code {
   color: var(--sc-ink);
 }
 
+/* Bloki kodu: ramka, pasek z językiem i przyciskiem, kolory z builda (scripts/lib/code.mjs).
+   14px mieści 80 znaków w kolumnie tekstu. */
+.code {
+  margin: 1.2em 0;
+  border: 1px solid var(--sc-rule);
+  background: light-dark(#fff, #161618);
+}
+
+.code-bar {
+  display: flex;
+  justify-content: space-between;
+  padding: 2px 16px;
+  border-bottom: 1px solid var(--sc-rule);
+  font-family: var(--sc-mono);
+  font-size: 12px;
+  color: var(--sc-meta);
+}
+
+.copy {
+  font: inherit;
+  color: var(--sc-accent);
+  background: none;
+  border: 0;
+  padding: 0 0 0 16px;
+  min-height: 24px;
+  cursor: pointer;
+}
+
+.copy[hidden] {
+  display: none;
+}
+
+.code pre {
+  margin: 0;
+  padding: 14px 16px;
+  /* Shiki wpisuje tło w atrybut style. */
+  background-color: transparent !important;
+  font-size: 14px;
+  line-height: 1.55;
+  tab-size: 2;
+}
+
+.code pre code {
+  font-size: inherit;
+  font-variant-ligatures: none;
+}
+
 blockquote {
   border-left: 2px solid var(--sc-accent);
   margin: 1em 0;
@@ -451,8 +498,17 @@ details[open] > summary {
 }
 
 @media print {
+  :root {
+    color-scheme: light;
+  }
+
+  .code pre {
+    white-space: pre-wrap;
+  }
+
   .pagenav,
   .toc,
+  .copy,
   .theme-toggle {
     display: none;
   }
@@ -573,20 +629,19 @@ pre {
 <p><strong>Co to jest.</strong> Bicep to język domenowy Microsoftu do pisania szablonów ARM. Plik <code>.bicep</code> jest kompilowany (<code>az bicep build</code>) do dokładnie takiego JSON-a, jaki widziałeś w eksporcie; Azure nigdy nie widzi Bicepa, tylko wynik kompilacji. Odwrotny kierunek też istnieje: <code>az bicep decompile</code> zamienia JSON na Bicep, z zastrzeżeniem <em>best-effort</em>, bo z wyniku nie da się odtworzyć intencji autora.</p>
 <p><strong>Jaki problem rozwiązuje.</strong> Ten sam szablon w Bicepie ma wyraźnie mniej linii niż w JSON-ie (na próbie 35 zamiast 57) i, co ważniejsze, jest czytelny na przeglądzie kodu. Nawiasy kwadratowe, cudzysłowy wokół kluczy i ręczne <code>dependsOn</code> znikają; zostaje to, co opisuje zasób.</p>
 <p><strong>Jak działa.</strong> Cztery elementy składni, które wystarczą na to spotkanie:</p>
-<pre><code class="language-bicep">@description(&#39;Azure region&#39;)
-param location string = resourceGroup().location
-
-var tags = { Project: &#39;SkyCraft&#39;, Environment: &#39;Platform&#39;, CostCenter: &#39;MSDN&#39;, Owner: &#39;twoj-login&#39; }
-
-resource vnet &#39;Microsoft.Network/virtualNetworks@2023-05-01&#39; = {
-  name: &#39;platform-skycraft-swc-vnet&#39;
-  location: location
-  tags: tags
-  properties: { addressSpace: { addressPrefixes: [&#39;10.0.0.0/16&#39;] } }
-}
-
-output vnetId string = vnet.id
-</code></pre>
+<div class="code"><div class="code-bar"><span>Bicep</span><button type="button" class="copy" aria-live="polite" hidden>Kopiuj</button></div><pre class="shiki shiki-themes github-light-default github-dark-default" style="background-color:light-dark(#ffffff, #0d1117);--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117;color:light-dark(#1f2328, #e6edf3);--shiki-light:#1f2328;--shiki-dark:#e6edf3" tabindex="0"><code><span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">@</span><span style="color:light-dark(#8250DF, #D2A8FF);--shiki-light:#8250DF;--shiki-dark:#D2A8FF">description</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'Azure region'</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">)</span></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">param</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> location string = </span><span style="color:light-dark(#8250DF, #D2A8FF);--shiki-light:#8250DF;--shiki-dark:#D2A8FF">resourceGroup</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">().location</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">var</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> tags = { Project: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'SkyCraft'</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">, Environment: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'Platform'</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">, CostCenter: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'MSDN'</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">, Owner: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'twoj-login'</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">resource</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> vnet </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'Microsoft.Network/virtualNetworks@2023-05-01'</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> = {</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  name: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'platform-skycraft-swc-vnet'</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  location: location</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  tags: tags</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  properties: { addressSpace: { addressPrefixes: [</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'10.0.0.0/16'</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">] } }</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">output</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> vnetId string = vnet.id</span></span></code></pre></div>
 <p><code>param</code> to wejście, z typem i opcjonalną wartością domyślną; dekoratory <code>@description</code>, <code>@allowed</code>, <code>@minLength</code>, <code>@secure</code> dokładają dokumentację i walidację. <code>var</code> to wartość wyliczana. <code>resource</code> ma symbol (<code>vnet</code>), typ z wersją API po znaku <code>@</code> i ciało z właściwościami. <code>output</code> zwraca wartość dalej. Najważniejsza różnica wobec ARM: <strong>zależności są niejawne</strong>. Gdy jeden zasób odwołuje się do drugiego, na przykład podsieć w sieci do <code>nsg.id</code>, kompilator sam wpisze <code>dependsOn</code> do JSON-a. Wyjście, takie jak <code>vnet.id</code> wyżej, nie ma <code>dependsOn</code>: ARM oblicza je w ramach tego samego wdrożenia.  Ręczne <code>dependsOn</code> piszesz tylko wtedy, gdy zależność nie wynika z żadnego odwołania. Zasób, który już istnieje i którego szablon nie tworzy, deklarujesz słowem <code>existing</code>, żeby móc się do niego odwoływać.</p>
 <p>Pętle i warunki: <code>[for subnet in subnets: { ... }]</code> tworzy listę z tablicy parametrów, <code>if (condition)</code> przy zasobie tworzy go warunkowo. Moduł ze spotkania używa pętli po podsieciach.</p>
 <p><strong>Typowe błędy.</strong></p>
@@ -616,12 +671,11 @@ output vnetId string = vnet.id
 <p><strong>Co to jest.</strong> GitHub Copilot to asystent kodu w VS Code (masz go w GitHub Student Developer Pack ze spotkania 1). Uzupełnia kod w edytorze na podstawie kontekstu pliku i odpowiada na pytania w oknie czatu. Dla Bicepa działa dobrze, bo składnia jest regularna, a typy zasobów są publicznie udokumentowane.</p>
 <p><strong>Jaki problem rozwiązuje.</strong> Odciąża od pisania rzeczy, które umiesz napisać: szkielet modułu, pętlę po podsieciach, dekoratory na parametrach. Nie zastępuje wiedzy o tym, co ma wyjść; dlatego na tym spotkaniu moduł sieci piszesz najpierw ręcznie według labu, a dopiero potem prosisz Copilota o to samo. Wtedy wiesz, jak wygląda dobry wynik, i potrafisz ocenić zły.</p>
 <p><strong>Jak działa.</strong> Najskuteczniejszy sposób w Bicepie to <strong>komentarz-prompt</strong> na górze pustego pliku: kilka linii opisujących, co ma powstać, z parametrami, konwencją nazw, tagami i wyjściami. Copilot dopisuje kod pod komentarzem. Im konkretniejszy prompt, tym mniej poprawek: model nie zna konwencji SkyCraft ani tego, że region ma być parametrem, dopóki mu tego nie napiszesz. Przykład promptu użyjesz w bloku 4:</p>
-<pre><code class="language-bicep">// Bicep module: virtual network for the SkyCraft platform.
-// Params: namePrefix (e.g. platform-skycraft-swc), location (default resourceGroup().location),
-// environment (allowed: dev, prod, platform), vnetAddressPrefix, subnets (array of {name, addressPrefix}).
-// Tags: Project=SkyCraft, Environment=&lt;environment&gt;, CostCenter=MSDN, Owner=&lt;param&gt;.
-// Outputs: vnetId, subnetIds. Latest stable API version, no hardcoded location.
-</code></pre>
+<div class="code"><div class="code-bar"><span>Bicep</span><button type="button" class="copy" aria-live="polite" hidden>Kopiuj</button></div><pre class="shiki shiki-themes github-light-default github-dark-default" style="background-color:light-dark(#ffffff, #0d1117);--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117;color:light-dark(#1f2328, #e6edf3);--shiki-light:#1f2328;--shiki-dark:#e6edf3" tabindex="0"><code><span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E">// Bicep module: virtual network for the SkyCraft platform.</span></span>
+<span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E">// Params: namePrefix (e.g. platform-skycraft-swc), location (default resourceGroup().location),</span></span>
+<span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E">// environment (allowed: dev, prod, platform), vnetAddressPrefix, subnets (array of {name, addressPrefix}).</span></span>
+<span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E">// Tags: Project=SkyCraft, Environment=&#x3C;environment>, CostCenter=MSDN, Owner=&#x3C;param>.</span></span>
+<span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E">// Outputs: vnetId, subnetIds. Latest stable API version, no hardcoded location.</span></span></code></pre></div>
 <p>Każdy wygenerowany plik przechodzi przez tę samą <strong>listę kontrolną</strong>, w tej kolejności:</p>
 <ol>
 <li><strong>Wersja API</strong> istnieje i nie jest <code>preview</code> (edytor podkreśli nieznaną).</li>
@@ -684,4 +738,15 @@ output vnetId string = vnet.id
   system.addEventListener('change', render);
   render();
   button.hidden = false;
-})();</script></body></html>
+})();</script><script>for (const button of navigator.clipboard ? document.querySelectorAll('.copy') : []) {
+  button.hidden = false;
+  button.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(button.closest('.code').querySelector('code').textContent);
+      button.textContent = 'Skopiowane';
+    } catch {
+      button.textContent = 'Zaznacz i Ctrl+C';
+    }
+    setTimeout(() => (button.textContent = 'Kopiuj'), 2000);
+  });
+}</script></body></html>

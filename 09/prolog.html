@@ -289,6 +289,53 @@ code {
   color: var(--sc-ink);
 }
 
+/* Bloki kodu: ramka, pasek z językiem i przyciskiem, kolory z builda (scripts/lib/code.mjs).
+   14px mieści 80 znaków w kolumnie tekstu. */
+.code {
+  margin: 1.2em 0;
+  border: 1px solid var(--sc-rule);
+  background: light-dark(#fff, #161618);
+}
+
+.code-bar {
+  display: flex;
+  justify-content: space-between;
+  padding: 2px 16px;
+  border-bottom: 1px solid var(--sc-rule);
+  font-family: var(--sc-mono);
+  font-size: 12px;
+  color: var(--sc-meta);
+}
+
+.copy {
+  font: inherit;
+  color: var(--sc-accent);
+  background: none;
+  border: 0;
+  padding: 0 0 0 16px;
+  min-height: 24px;
+  cursor: pointer;
+}
+
+.copy[hidden] {
+  display: none;
+}
+
+.code pre {
+  margin: 0;
+  padding: 14px 16px;
+  /* Shiki wpisuje tło w atrybut style. */
+  background-color: transparent !important;
+  font-size: 14px;
+  line-height: 1.55;
+  tab-size: 2;
+}
+
+.code pre code {
+  font-size: inherit;
+  font-variant-ligatures: none;
+}
+
 blockquote {
   border-left: 2px solid var(--sc-accent);
   margin: 1em 0;
@@ -451,8 +498,17 @@ details[open] > summary {
 }
 
 @media print {
+  :root {
+    color-scheme: light;
+  }
+
+  .code pre {
+    white-space: pre-wrap;
+  }
+
   .pagenav,
   .toc,
+  .copy,
   .theme-toggle {
     display: none;
   }
@@ -563,17 +619,15 @@ pre {
 <p><strong>Co to jest.</strong> KQL (<em>Kusto Query Language</em>) to język zapytań do workspace. Zapytanie zaczyna się od nazwy tabeli, a kolejne kroki łączysz znakiem <code>|</code>, tak jak polecenia w terminalu: każdy krok dostaje wynik poprzedniego. Najczęstsze kroki to <code>where</code> (filtr), <code>summarize</code> (grupowanie i liczenie), <code>order by</code> (sortowanie), <code>project</code> (wybór kolumn) i <code>take</code> (kilka przykładowych wierszy). Dwie tabele, z którymi pracujesz: Heartbeat, do której agent zapisuje sygnał życia, i Perf, do której trafiają liczniki z reguły.</p>
 <p><strong>Jaki problem rozwiązuje.</strong> Dane są w workspace, ale same nic nie mówią. Pytanie „czy agent żyje i od kiedy” albo „jakie było średnie obciążenie procesora w ostatnim kwadransie” wymaga zapytania. To samo zapytanie możesz potem zamienić w alert (koncept 3).</p>
 <p><strong>Jak działa.</strong> Dwa zapytania z zajęć:</p>
-<pre><code class="language-kusto">Heartbeat
-| where TimeGenerated &gt; ago(30m)
-| summarize rows = count(), newest = max(TimeGenerated) by Computer, Category
-</code></pre>
-<pre><code class="language-kusto">Perf
-| where TimeGenerated &gt; ago(30m)
-| where Computer == &quot;prod-skycraft-swc-world-vm&quot;
-| where ObjectName == &quot;Processor&quot; and CounterName == &quot;% Processor Time&quot; and InstanceName == &quot;total&quot;
-| summarize avgCpu = avg(CounterValue) by bin(TimeGenerated, 5m)
-| order by TimeGenerated asc
-</code></pre>
+<div class="code"><div class="code-bar"><span>KQL</span><button type="button" class="copy" aria-live="polite" hidden>Kopiuj</button></div><pre class="shiki shiki-themes github-light-default github-dark-default" style="background-color:light-dark(#ffffff, #0d1117);--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117;color:light-dark(#1f2328, #e6edf3);--shiki-light:#1f2328;--shiki-dark:#e6edf3" tabindex="0"><code><span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">Heartbeat</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">| </span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">where</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> TimeGenerated > </span><span style="color:light-dark(#0550AE, #79C0FF);--shiki-light:#0550AE;--shiki-dark:#79C0FF">ago</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(</span><span style="color:light-dark(#0550AE, #79C0FF);--shiki-light:#0550AE;--shiki-dark:#79C0FF">30m</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">)</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">| </span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">summarize</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> rows = </span><span style="color:light-dark(#0550AE, #79C0FF);--shiki-light:#0550AE;--shiki-dark:#79C0FF">count()</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">, newest = </span><span style="color:light-dark(#0550AE, #79C0FF);--shiki-light:#0550AE;--shiki-dark:#79C0FF">max</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(TimeGenerated) </span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">by</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> Computer, Category</span></span></code></pre></div>
+<div class="code"><div class="code-bar"><span>KQL</span><button type="button" class="copy" aria-live="polite" hidden>Kopiuj</button></div><pre class="shiki shiki-themes github-light-default github-dark-default" style="background-color:light-dark(#ffffff, #0d1117);--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117;color:light-dark(#1f2328, #e6edf3);--shiki-light:#1f2328;--shiki-dark:#e6edf3" tabindex="0"><code><span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">Perf</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">| </span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">where</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> TimeGenerated > </span><span style="color:light-dark(#0550AE, #79C0FF);--shiki-light:#0550AE;--shiki-dark:#79C0FF">ago</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(</span><span style="color:light-dark(#0550AE, #79C0FF);--shiki-light:#0550AE;--shiki-dark:#79C0FF">30m</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">)</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">| </span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">where</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> Computer == </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">"prod-skycraft-swc-world-vm"</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">| </span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">where</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> ObjectName == </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">"Processor"</span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72"> and</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> CounterName == </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">"% Processor Time"</span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72"> and</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> InstanceName == </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">"total"</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">| </span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">summarize</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> avgCpu = </span><span style="color:light-dark(#0550AE, #79C0FF);--shiki-light:#0550AE;--shiki-dark:#79C0FF">avg</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(CounterValue) </span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">by</span><span style="color:light-dark(#0550AE, #79C0FF);--shiki-light:#0550AE;--shiki-dark:#79C0FF"> bin</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(TimeGenerated, </span><span style="color:light-dark(#0550AE, #79C0FF);--shiki-light:#0550AE;--shiki-dark:#79C0FF">5m</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">)</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">| </span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">order</span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72"> by</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> TimeGenerated </span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">asc</span></span></code></pre></div>
 <p><code>ago(30m)</code> liczy czas wstecz od teraz, a <code>bin(TimeGenerated, 5m)</code> wrzuca próbki do pięciominutowych koszyków, żeby wykres nie miał punktu co minutę. Wiersz Heartbeat zawiera nazwę maszyny, identyfikator zasobu i kategorię agenta, więc po nim poznasz, że dane pochodzą z tej maszyny, którą wdrożyłeś teraz, a nie z jej poprzedniej wersji.</p>
 <p>W tabeli Perf liczniki mają nazwę obiektu, nazwę licznika i nazwę instancji. Na Linuksie procesor ma trzy instancje (<code>total</code>, <code>cpu0</code> i <code>cpu1</code>), a pamięć dwa liczniki: procent użytej pamięci i dostępne megabajty.</p>
 <p><strong>Typowe błędy.</strong></p>
@@ -702,4 +756,15 @@ pre {
   system.addEventListener('change', render);
   render();
   button.hidden = false;
-})();</script></body></html>
+})();</script><script>for (const button of navigator.clipboard ? document.querySelectorAll('.copy') : []) {
+  button.hidden = false;
+  button.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(button.closest('.code').querySelector('code').textContent);
+      button.textContent = 'Skopiowane';
+    } catch {
+      button.textContent = 'Zaznacz i Ctrl+C';
+    }
+    setTimeout(() => (button.textContent = 'Kopiuj'), 2000);
+  });
+}</script></body></html>

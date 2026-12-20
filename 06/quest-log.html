@@ -289,6 +289,53 @@ code {
   color: var(--sc-ink);
 }
 
+/* Bloki kodu: ramka, pasek z językiem i przyciskiem, kolory z builda (scripts/lib/code.mjs).
+   14px mieści 80 znaków w kolumnie tekstu. */
+.code {
+  margin: 1.2em 0;
+  border: 1px solid var(--sc-rule);
+  background: light-dark(#fff, #161618);
+}
+
+.code-bar {
+  display: flex;
+  justify-content: space-between;
+  padding: 2px 16px;
+  border-bottom: 1px solid var(--sc-rule);
+  font-family: var(--sc-mono);
+  font-size: 12px;
+  color: var(--sc-meta);
+}
+
+.copy {
+  font: inherit;
+  color: var(--sc-accent);
+  background: none;
+  border: 0;
+  padding: 0 0 0 16px;
+  min-height: 24px;
+  cursor: pointer;
+}
+
+.copy[hidden] {
+  display: none;
+}
+
+.code pre {
+  margin: 0;
+  padding: 14px 16px;
+  /* Shiki wpisuje tło w atrybut style. */
+  background-color: transparent !important;
+  font-size: 14px;
+  line-height: 1.55;
+  tab-size: 2;
+}
+
+.code pre code {
+  font-size: inherit;
+  font-variant-ligatures: none;
+}
+
 blockquote {
   border-left: 2px solid var(--sc-accent);
   margin: 1em 0;
@@ -451,8 +498,17 @@ details[open] > summary {
 }
 
 @media print {
+  :root {
+    color-scheme: light;
+  }
+
+  .code pre {
+    white-space: pre-wrap;
+  }
+
   .pagenav,
   .toc,
+  .copy,
   .theme-toggle {
     display: none;
   }
@@ -666,48 +722,46 @@ pre {
 <p>Lab 3.2 numeruje kroki ciągle od 3.2.1 do 3.2.33 i nie ma luk. Dziś rdzeń to 3.2.8-3.2.13 w wariancie prod (jedna maszyna world); 3.2.1-3.2.7 czytasz jako wzorzec klikania. Krok 2.3.21 to test sond load balancera, który spotkanie 3 odłożyło do dziś.</p>
 <!-- quest-log:end --><h2 id="skrypt-instalacji-serwera">Skrypt instalacji serwera</h2>
 <p>Ten sam tekst wklejasz w kroku 11 do <em>Run command → RunShellScript</em> i zapisujesz w kroku 19 jako <code>scripts/install-world.sh</code>. Serwer gry to zastępnik: Python 3 z Ubuntu serwuje jedną stronę na porcie 8085, na który czeka sonda i reguła load balancera ze spotkania 3. Skrypt można uruchamiać wiele razy; za każdym razem zostawia usługę włączoną, także po restarcie maszyny.</p>
-<pre><code class="language-bash">#!/bin/bash
-# install-world.sh: zastępnik serwera świata SkyCraft. Jedna strona na porcie 8085 jako usługa systemd.
-set -e
-mkdir -p /opt/skycraft
-echo &quot;&lt;h1&gt;SkyCraft world server: $(hostname)&lt;/h1&gt;&quot; &gt; /opt/skycraft/index.html
-cat &gt; /etc/systemd/system/skycraft-world.service &lt;&lt;&#39;EOF&#39;
-[Unit]
-Description=SkyCraft world server (stand-in)
-After=network.target
-
-[Service]
-WorkingDirectory=/opt/skycraft
-ExecStart=/usr/bin/python3 -m http.server 8085
-Restart=always
-
-[Install]
-WantedBy=multi-user.target
-EOF
-systemctl daemon-reload
-systemctl enable --now skycraft-world
-# Usługa potrzebuje chwili na otwarcie portu. Bez tego czekania ostatnia linia potrafi wypaść
-# przed pierwszym nasłuchem, `set -e` przerywa skrypt, a w bloku 5 zatrzymuje to całe load game.
-for i in $(seq 1 10); do ss -ltn | grep -q &#39;:8085&#39; &amp;&amp; break; sleep 1; done
-systemctl is-active skycraft-world
-ss -ltn | grep 8085
-</code></pre>
+<div class="code"><div class="code-bar"><span>Bash</span><button type="button" class="copy" aria-live="polite" hidden>Kopiuj</button></div><pre class="shiki shiki-themes github-light-default github-dark-default" style="background-color:light-dark(#ffffff, #0d1117);--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117;color:light-dark(#1f2328, #e6edf3);--shiki-light:#1f2328;--shiki-dark:#e6edf3" tabindex="0"><code><span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E">#!/bin/bash</span></span>
+<span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E"># install-world.sh: zastępnik serwera świata SkyCraft. Jedna strona na porcie 8085 jako usługa systemd.</span></span>
+<span class="line"><span style="color:light-dark(#0550AE, #79C0FF);--shiki-light:#0550AE;--shiki-dark:#79C0FF">set</span><span style="color:light-dark(#0550AE, #79C0FF);--shiki-light:#0550AE;--shiki-dark:#79C0FF"> -e</span></span>
+<span class="line"><span style="color:light-dark(#953800, #FFA657);--shiki-light:#953800;--shiki-dark:#FFA657">mkdir</span><span style="color:light-dark(#0550AE, #79C0FF);--shiki-light:#0550AE;--shiki-dark:#79C0FF"> -p</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> /opt/skycraft</span></span>
+<span class="line"><span style="color:light-dark(#0550AE, #79C0FF);--shiki-light:#0550AE;--shiki-dark:#79C0FF">echo</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> "&#x3C;h1>SkyCraft world server: $(</span><span style="color:light-dark(#953800, #FFA657);--shiki-light:#953800;--shiki-dark:#FFA657">hostname</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">)&#x3C;/h1>"</span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72"> ></span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> /opt/skycraft/index.html</span></span>
+<span class="line"><span style="color:light-dark(#953800, #FFA657);--shiki-light:#953800;--shiki-dark:#FFA657">cat</span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72"> ></span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> /etc/systemd/system/skycraft-world.service</span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72"> &#x3C;&#x3C;</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">'EOF'</span></span>
+<span class="line"><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">[Unit]</span></span>
+<span class="line"><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">Description=SkyCraft world server (stand-in)</span></span>
+<span class="line"><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">After=network.target</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">[Service]</span></span>
+<span class="line"><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">WorkingDirectory=/opt/skycraft</span></span>
+<span class="line"><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">ExecStart=/usr/bin/python3 -m http.server 8085</span></span>
+<span class="line"><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">Restart=always</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">[Install]</span></span>
+<span class="line"><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">WantedBy=multi-user.target</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">EOF</span></span>
+<span class="line"><span style="color:light-dark(#953800, #FFA657);--shiki-light:#953800;--shiki-dark:#FFA657">systemctl</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> daemon-reload</span></span>
+<span class="line"><span style="color:light-dark(#953800, #FFA657);--shiki-light:#953800;--shiki-dark:#FFA657">systemctl</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> enable</span><span style="color:light-dark(#0550AE, #79C0FF);--shiki-light:#0550AE;--shiki-dark:#79C0FF"> --now</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> skycraft-world</span></span>
+<span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E"># Usługa potrzebuje chwili na otwarcie portu. Bez tego czekania ostatnia linia potrafi wypaść</span></span>
+<span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E"># przed pierwszym nasłuchem, `set -e` przerywa skrypt, a w bloku 5 zatrzymuje to całe load game.</span></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">for</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> i </span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">in</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> $(</span><span style="color:light-dark(#953800, #FFA657);--shiki-light:#953800;--shiki-dark:#FFA657">seq</span><span style="color:light-dark(#0550AE, #79C0FF);--shiki-light:#0550AE;--shiki-dark:#79C0FF"> 1</span><span style="color:light-dark(#0550AE, #79C0FF);--shiki-light:#0550AE;--shiki-dark:#79C0FF"> 10</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">); </span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">do</span><span style="color:light-dark(#953800, #FFA657);--shiki-light:#953800;--shiki-dark:#FFA657"> ss</span><span style="color:light-dark(#0550AE, #79C0FF);--shiki-light:#0550AE;--shiki-dark:#79C0FF"> -ltn</span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72"> |</span><span style="color:light-dark(#953800, #FFA657);--shiki-light:#953800;--shiki-dark:#FFA657"> grep</span><span style="color:light-dark(#0550AE, #79C0FF);--shiki-light:#0550AE;--shiki-dark:#79C0FF"> -q</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> ':8085'</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> &#x26;&#x26; </span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">break</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">; </span><span style="color:light-dark(#953800, #FFA657);--shiki-light:#953800;--shiki-dark:#FFA657">sleep</span><span style="color:light-dark(#0550AE, #79C0FF);--shiki-light:#0550AE;--shiki-dark:#79C0FF"> 1</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">; </span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">done</span></span>
+<span class="line"><span style="color:light-dark(#953800, #FFA657);--shiki-light:#953800;--shiki-dark:#FFA657">systemctl</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> is-active</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> skycraft-world</span></span>
+<span class="line"><span style="color:light-dark(#953800, #FFA657);--shiki-light:#953800;--shiki-dark:#FFA657">ss</span><span style="color:light-dark(#0550AE, #79C0FF);--shiki-light:#0550AE;--shiki-dark:#79C0FF"> -ltn</span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72"> |</span><span style="color:light-dark(#953800, #FFA657);--shiki-light:#953800;--shiki-dark:#FFA657"> grep</span><span style="color:light-dark(#0550AE, #79C0FF);--shiki-light:#0550AE;--shiki-dark:#79C0FF"> 8085</span></span></code></pre></div>
 <p>W VS Code zapisz plik z końcami linii LF (pasek stanu, na dole po prawej: <code>LF</code>, nie <code>CRLF</code>); <code>main.bicep</code> i tak usuwa znaki <code>\r</code> funkcją <code>replace</code>, ale plik z CRLF wklejony w portalu w kroku 11 skończy się błędem <code>$&#39;\r&#39;: command not found</code>.</p>
 <h2 id="moduł-maszyny">Moduł maszyny</h2>
 <p>Wzorzec dla kroków 20 i 21. Komentarz-prompt na górze <code>modules/vm.bicep</code> ma powiedzieć Copilotowi wszystko, czego nie zgadnie:</p>
-<pre><code class="language-bicep">// Moduł maszyny wirtualnej SkyCraft (world server) do wdrożenia w grupie prod.
-// Parametry: vmName, location, tags, vmSize (domyślnie Standard_B2ls_v2), adminUsername (domyślnie azureuser),
-// sshPublicKey (string), subnetId, backendPoolId, outboundPoolId, installScript (string), shutdownTime (domyślnie &#39;2200&#39;),
-// shutdownTimeZone (domyślnie &#39;W. Europe Standard Time&#39;), shutdownEmail.
-// Cztery zasoby: (1) NIC &#39;${vmName}-nic&#39; z jednym ipconfig w podsieci subnetId i w pulach backendPoolId i outboundPoolId, bez publicznego adresu;
-// (2) maszyna Linux z obrazu Canonical 0001-com-ubuntu-server-jammy 22_04-lts-gen2, dysk OS &#39;${vmName}-osdisk&#39; StandardSSD_LRS
-// z deleteOption Delete, NIC z deleteOption Delete, logowanie tylko kluczem (disablePasswordAuthentication),
-// Trusted Launch (secure boot i vTPM), boot diagnostics wyłączone;
-// (3) Microsoft.Compute/virtualMachines/runCommands o nazwie &#39;install-world&#39; ze skryptem z parametru installScript;
-// (4) Microsoft.DevTestLab/schedules &#39;shutdown-computevm-${vmName}&#39; typu ComputeVmShutdownTask o godzinie shutdownTime
-// w strefie shutdownTimeZone, z powiadomieniem e-mail 30 minut przed na shutdownEmail.
-// Wyjścia: vmId, vmName, privateIp (adres prywatny z NIC).
-</code></pre>
+<div class="code"><div class="code-bar"><span>Bicep</span><button type="button" class="copy" aria-live="polite" hidden>Kopiuj</button></div><pre class="shiki shiki-themes github-light-default github-dark-default" style="background-color:light-dark(#ffffff, #0d1117);--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117;color:light-dark(#1f2328, #e6edf3);--shiki-light:#1f2328;--shiki-dark:#e6edf3" tabindex="0"><code><span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E">// Moduł maszyny wirtualnej SkyCraft (world server) do wdrożenia w grupie prod.</span></span>
+<span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E">// Parametry: vmName, location, tags, vmSize (domyślnie Standard_B2ls_v2), adminUsername (domyślnie azureuser),</span></span>
+<span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E">// sshPublicKey (string), subnetId, backendPoolId, outboundPoolId, installScript (string), shutdownTime (domyślnie '2200'),</span></span>
+<span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E">// shutdownTimeZone (domyślnie 'W. Europe Standard Time'), shutdownEmail.</span></span>
+<span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E">// Cztery zasoby: (1) NIC '${vmName}-nic' z jednym ipconfig w podsieci subnetId i w pulach backendPoolId i outboundPoolId, bez publicznego adresu;</span></span>
+<span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E">// (2) maszyna Linux z obrazu Canonical 0001-com-ubuntu-server-jammy 22_04-lts-gen2, dysk OS '${vmName}-osdisk' StandardSSD_LRS</span></span>
+<span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E">// z deleteOption Delete, NIC z deleteOption Delete, logowanie tylko kluczem (disablePasswordAuthentication),</span></span>
+<span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E">// Trusted Launch (secure boot i vTPM), boot diagnostics wyłączone;</span></span>
+<span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E">// (3) Microsoft.Compute/virtualMachines/runCommands o nazwie 'install-world' ze skryptem z parametru installScript;</span></span>
+<span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E">// (4) Microsoft.DevTestLab/schedules 'shutdown-computevm-${vmName}' typu ComputeVmShutdownTask o godzinie shutdownTime</span></span>
+<span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E">// w strefie shutdownTimeZone, z powiadomieniem e-mail 30 minut przed na shutdownEmail.</span></span>
+<span class="line"><span style="color:light-dark(#6E7781, #8B949E);--shiki-light:#6E7781;--shiki-dark:#8B949E">// Wyjścia: vmId, vmName, privateIp (adres prywatny z NIC).</span></span></code></pre></div>
 <p>Lista kontrolna przeglądu (poza listą ze spotkania 4):</p>
 <ul>
 <li>obraz <code>22_04-lts-gen2</code>, nie <code>24_04</code> i nie Gen1: Trusted Launch wymaga Gen2</li>
@@ -719,32 +773,31 @@ ss -ltn | grep 8085
 <li>żadnej nazwy, regionu ani adresu e-mail na sztywno</li>
 </ul>
 <p>W <code>main.bicep</code> dopisujesz (nazwy modułów <code>prodVnet</code>, <code>lb</code>, <code>lbPip</code> i zmienne <code>platformPrefix</code>, <code>prodPrefix</code> masz ze spotkania 5):</p>
-<pre><code class="language-bicep">@description(&#39;Adres e-mail na powiadomienie o auto-shutdown&#39;)
-param shutdownEmail string
-
-resource sshKey &#39;Microsoft.Compute/sshPublicKeys@2024-07-01&#39; existing = {
-  name: &#39;${platformPrefix}-ssh&#39;
-  scope: platformRg
-}
-
-module worldVm &#39;modules/vm.bicep&#39; = {
-  name: &#39;worldVm&#39;
-  scope: prodRg
-  params: {
-    vmName: &#39;${prodPrefix}-world-vm&#39;
-    location: location
-    tags: prodTags
-    sshPublicKey: sshKey.properties.publicKey
-    subnetId: &#39;${prodVnet.outputs.vnetId}/subnets/WorldSubnet&#39;
-    backendPoolId: &#39;${lb.outputs.loadBalancerId}/backendAddressPools/${prodPrefix}-lb-be-world&#39;
-    outboundPoolId: &#39;${lb.outputs.loadBalancerId}/backendAddressPools/${prodPrefix}-lb-be-outbound&#39;
-    installScript: replace(loadTextContent(&#39;scripts/install-world.sh&#39;), &#39;\r&#39;, &#39;&#39;)
-    shutdownEmail: shutdownEmail
-  }
-}
-
-output serverUrl string = &#39;http://${lbPip.outputs.ipAddress}:8085&#39;
-</code></pre>
+<div class="code"><div class="code-bar"><span>Bicep</span><button type="button" class="copy" aria-live="polite" hidden>Kopiuj</button></div><pre class="shiki shiki-themes github-light-default github-dark-default" style="background-color:light-dark(#ffffff, #0d1117);--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117;color:light-dark(#1f2328, #e6edf3);--shiki-light:#1f2328;--shiki-dark:#e6edf3" tabindex="0"><code><span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">@</span><span style="color:light-dark(#8250DF, #D2A8FF);--shiki-light:#8250DF;--shiki-dark:#D2A8FF">description</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'Adres e-mail na powiadomienie o auto-shutdown'</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">)</span></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">param</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> shutdownEmail string</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">resource</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> sshKey </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'Microsoft.Compute/sshPublicKeys@2024-07-01'</span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72"> existing</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> = {</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  name: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'${</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">platformPrefix</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">}-ssh'</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  scope: platformRg</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">module</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> worldVm </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'modules/vm.bicep'</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> = {</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  name: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'worldVm'</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  scope: prodRg</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  params: {</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    vmName: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'${</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">prodPrefix</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">}-world-vm'</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    location: location</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    tags: prodTags</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    sshPublicKey: sshKey.properties.publicKey</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    subnetId: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'${</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">prodVnet</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">.</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">outputs</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">.</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">vnetId</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">}/subnets/WorldSubnet'</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    backendPoolId: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'${</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">lb</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">.</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">outputs</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">.</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">loadBalancerId</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">}/backendAddressPools/${</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">prodPrefix</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">}-lb-be-world'</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    outboundPoolId: </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'${</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">lb</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">.</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">outputs</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">.</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">loadBalancerId</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">}/backendAddressPools/${</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">prodPrefix</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">}-lb-be-outbound'</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    installScript: </span><span style="color:light-dark(#8250DF, #D2A8FF);--shiki-light:#8250DF;--shiki-dark:#D2A8FF">replace</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(</span><span style="color:light-dark(#8250DF, #D2A8FF);--shiki-light:#8250DF;--shiki-dark:#D2A8FF">loadTextContent</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'scripts/install-world.sh'</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">), </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'</span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">\r</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">, </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">''</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">)</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    shutdownEmail: shutdownEmail</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  }</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">output</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> serverUrl string = </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'http://${</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">lbPip</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">.</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">outputs</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">.</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">ipAddress</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">}:8085'</span></span></code></pre></div>
 <p>Jeśli Twój <code>loadbalancer.bicep</code> nazywa wyjście inaczej niż <code>loadBalancerId</code>, użyj swojej nazwy; jeśli nie ma go wcale, dopisz <code>output loadBalancerId string = loadBalancer.id</code>. Do <code>prod.bicepparam</code> dochodzi jedna linia: <code>param shutdownEmail = &#39;twoj.adres@example.com&#39;</code>. Komunikatu w <code>load-game.ps1</code> nie ruszasz: maszyna i Run Command powstają równolegle z siecią, więc wdrożenie trwa tyle samo co na spotkaniu 5.</p>
 <h2 id="gdy-coś-nie-działa">Gdy coś nie działa</h2>
 <p>Skrót. Pełne opisy w sekcji <em>Troubleshooting</em> lab guide&#39;a, mechanizmy w prologu.</p>
@@ -978,4 +1031,15 @@ output serverUrl string = &#39;http://${lbPip.outputs.ipAddress}:8085&#39;
   system.addEventListener('change', render);
   render();
   button.hidden = false;
-})();</script></body></html>
+})();</script><script>for (const button of navigator.clipboard ? document.querySelectorAll('.copy') : []) {
+  button.hidden = false;
+  button.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(button.closest('.code').querySelector('code').textContent);
+      button.textContent = 'Skopiowane';
+    } catch {
+      button.textContent = 'Zaznacz i Ctrl+C';
+    }
+    setTimeout(() => (button.textContent = 'Kopiuj'), 2000);
+  });
+}</script></body></html>
