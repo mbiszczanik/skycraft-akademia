@@ -760,7 +760,7 @@ pre {
 <strong>Jak sprawdzić:</strong> rola widoczna na liście z typem <em>CustomRole</em>.  Maszyn jeszcze nie masz, więc działania roli dziś nie sprawdzisz. Zapisz jej nazwę i przetestuj ją, gdy w <code>dev-skycraft-swc-rg</code> pojawi się maszyna.</p>
 <h3 id="sq6-tag-dziedziczony-przez-policy-z-efektem-modify">SQ6: Tag dziedziczony przez policy z efektem Modify</h3>
 <p><strong>Cel:</strong> rozwiązać problem, który zobaczyłeś w rdzeniu: tagi nie schodzą z grupy na zasoby.
-<strong>Kroki:</strong> znajdź wbudowaną policy <em>Inherit a tag from the resource group if missing</em>, przypisz ją na subskrypcji dla tagu <code>Project</code> z efektem <em>Modify</em>, utwórz zadanie naprawcze (remediation task).
+<strong>Kroki:</strong> znajdź wbudowaną policy <em>Inherit a tag from the resource group if missing</em>, przypisz ją na subskrypcji dla tagu <code>Project</code> z efektem <em>Modify</em> i z nazwą przypisania <code>Inherit-Project-Tag</code>, a potem utwórz zadanie naprawcze (remediation task).
 <strong>Jak sprawdzić:</strong> przypisanie wymaga tożsamości zarządzanej, a portal tworzy ją sam w zakładce <em>Managed identity</em>  i daje jej rolę <em>Contributor</em>. Realny efekt zobaczysz dopiero na zasobach, czyli od spotkania 3. Zanotuj, jak długo trwała ocena zgodności. Tożsamość tego przypisania ma rolę na całej subskrypcji. Jeśli zrobiłeś krok 1.3.8, to przypisanie już masz (<code>Inherit-Project-Tag</code>): nie twórz drugiego, utwórz tylko zadanie naprawcze. Przypisanie zostaw do spotkania 3. Kiedy je w końcu usuniesz, sprawdź w <em>Access control (IAM)</em> subskrypcji, czy rola tej tożsamości zniknęła; jeśli nie, usuń też ją.</p>
 <!-- ankieta:start -->
 <h2 id="na-koniec-mikroankieta">Na koniec: mikroankieta</h2>
