@@ -16,6 +16,7 @@
   --sc-paper: #f2efe9;
   --sc-sky: #dde6f2;
   --sc-accent: #1d4ed8;
+  --sc-ok: #0b6b45;
   /* Tylko diagramy: obrys węzła i tekst na wyróżnieniu w kolorze akcentu. */
   --sc-node-line: #b9b0a0;
   --sc-invert: #ffffff;
@@ -38,6 +39,7 @@
     --sc-paper: #0e0e0f;
     --sc-sky: #0d1426;
     --sc-accent: #60a5fa;
+    --sc-ok: #4ade80;
     --sc-node-line: rgba(255, 255, 255, 0.3);
     --sc-invert: #0e0e0f;
   }
@@ -58,6 +60,7 @@
     --sc-paper: #0e0e0f;
     --sc-sky: #0d1426;
     --sc-accent: #60a5fa;
+    --sc-ok: #4ade80;
     --sc-node-line: rgba(255, 255, 255, 0.3);
     --sc-invert: #0e0e0f;
   }
@@ -381,6 +384,8 @@ details[open] > summary {
 }
 
 .pagenav a {
+  display: inline-block;
+  min-height: 24px;
   color: var(--sc-meta);
   text-decoration-color: var(--sc-rule);
 }
@@ -426,6 +431,7 @@ details[open] > summary {
   background: none;
   border: 0;
   padding: 0;
+  min-height: 24px;
   cursor: pointer;
 }
 
@@ -452,6 +458,8 @@ details[open] > summary {
   text-transform: uppercase;
   color: var(--sc-meta);
   margin-bottom: 0.4em;
+  cursor: pointer;
+  min-height: 24px;
 }
 
 .toc ul {
@@ -460,6 +468,12 @@ details[open] > summary {
   list-style: none;
   columns: 2;
   column-gap: 2em;
+}
+
+@media (max-width: 600px) {
+  .toc ul {
+    columns: 1;
+  }
 }
 
 .toc li {
@@ -500,6 +514,128 @@ details[open] > summary {
   color: var(--sc-soft);
 }
 
+/* Karty kroków quest logu (scripts/lib/queststep.mjs). */
+ol.steps {
+  list-style: none;
+  padding: 0;
+}
+
+ol.steps > li.step {
+  border: 1px solid var(--sc-rule);
+  border-left: 3px solid var(--sc-accent);
+  padding: 18px 20px;
+  margin: 0 0 18px;
+}
+
+ol.steps > li.step:has(.num input:checked) {
+  border-left-color: var(--sc-ok);
+}
+
+.step .num {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-family: var(--sc-mono);
+  font-size: 15px;
+  color: var(--sc-accent);
+}
+
+.step .num input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--sc-ok);
+}
+
+.step table {
+  font-size: 16px;
+}
+
+.step li.done,
+.step li.ref,
+.step li.tip {
+  padding-left: 0;
+}
+
+.step li.done::before,
+.step li.ref::before,
+.step li.tip::before {
+  content: none;
+}
+
+.step .kind {
+  display: block;
+  font-family: var(--sc-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sc-meta);
+}
+
+.step li.done {
+  border-left: 3px solid var(--sc-ok);
+  background: color-mix(in srgb, var(--sc-ok) 9%, transparent);
+  padding: 10px 14px;
+  color: var(--sc-ink);
+  font-size: 16px;
+}
+
+.step li.done .kind {
+  color: var(--sc-ok);
+}
+
+.step li.ref {
+  font-size: 15px;
+  color: var(--sc-soft);
+}
+
+.step li.ref .kind {
+  display: inline;
+  margin-right: 8px;
+}
+
+.step :not(pre) > code {
+  background: color-mix(in srgb, var(--sc-accent) 12%, transparent);
+  color: var(--sc-ink);
+  padding: 1px 5px;
+}
+
+/* Pasek postępu (scripts/lib/pagescript.mjs). */
+.progress {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 0;
+  background: var(--sc-paper);
+  border-bottom: 1px solid var(--sc-rule);
+  font-family: var(--sc-mono);
+  font-size: 13px;
+  color: var(--sc-ink);
+}
+
+.progress span {
+  margin-right: auto;
+}
+
+.progress button {
+  font: inherit;
+  min-height: 28px;
+  color: var(--sc-accent);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+h2,
+ol.steps > li.step {
+  scroll-margin-top: 52px;
+}
+
 /* Druk (Ctrl+P): papier bez gradientu, pełna szerokość, bez podpisu; checkboxy zostają do odhaczania długopisem. */
 @page {
   margin: 18mm 16mm;
@@ -516,6 +652,7 @@ details[open] > summary {
 
   .pagenav,
   .toc,
+  .progress,
   .copy,
   .theme-toggle {
     display: none;
@@ -537,6 +674,10 @@ details[open] > summary {
 
   .sig {
     display: none;
+  }
+
+  ol.steps > li.step {
+    break-inside: auto;
   }
 
   h1 {
@@ -587,8 +728,8 @@ pre {
 </style></head>
 <body><main><div class="eyebrow"><a href="../index.html">SkyCraft: Akademia Chmury</a><button type="button" class="theme-toggle" hidden>Ciemny</button></div>
 <h1 id="quest-log-spotkanie-5-warsztat-rzemieślnika-ii">Quest log: Spotkanie 5: Warsztat rzemieślnika II</h1>
-<nav class="pagenav"><a href="../index.html">Strona główna</a><span class="sep">›</span><span>Spotkanie 5: Warsztat rzemieślnika II</span><span class="sep">›</span><a href="prolog.html">Prolog</a><span class="sep">·</span><span class="current">Quest log</span></nav>
-<nav class="toc"><div class="toc-title">Na tej stronie</div><ul><li><a href="#blok-1-git-clone-i-przegląd-stanu-platformy-30-min">Blok 1: git clone i przegląd stanu platformy (30 min)</a></li><li><a href="#blok-2-moduły-z-copilota-i-starter-25-min">Blok 2: moduły z Copilota i starter (25 min)</a></li><li><a href="#blok-3-mainbicep-i-parametry-40-min">Blok 3: main.bicep i parametry (40 min)</a></li><li><a href="#blok-4-prod-pod-kontrolą-kodu-przez-existing-35-min">Blok 4: prod pod kontrolą kodu przez existing (35 min)</a></li><li><a href="#blok-5-pierwszy-save-game-35-min">Blok 5: pierwszy save game (35 min)</a></li><li><a href="#czego-z-labów-nie-robisz">Czego z labów nie robisz</a></li><li><a href="#skrypty-save-game-i-load-game">Skrypty save game i load game</a></li><li><a href="#gdy-coś-nie-działa">Gdy coś nie działa</a></li><li><a href="#sprzątanie-10-min-wszyscy">Sprzątanie (10 min, wszyscy)</a></li><li><a href="#side-questy">Side questy</a></li><li><a href="#na-koniec-mikroankieta">Na koniec: mikroankieta</a></li><li><a href="#zgłoś-błąd-w-labie">Zgłoś błąd w labie</a></li><li><a href="#przed-spotkaniem-6">Przed spotkaniem 6</a></li></ul></nav>
+<nav class="pagenav" aria-label="Okruszki"><a href="../index.html">Strona główna</a><span class="sep">›</span><span>Spotkanie 5: Warsztat rzemieślnika II</span><span class="sep">›</span><a href="prolog.html">Prolog</a><span class="sep">·</span><span class="current">Quest log</span></nav>
+<details class="toc" open><summary class="toc-title">Na tej stronie</summary><nav aria-label="Na tej stronie"><ul><li><a href="#blok-1-git-clone-i-przegląd-stanu-platformy-30-min">Blok 1: git clone i przegląd stanu platformy (30 min)</a></li><li><a href="#blok-2-moduły-z-copilota-i-starter-25-min">Blok 2: moduły z Copilota i starter (25 min)</a></li><li><a href="#blok-3-mainbicep-i-parametry-40-min">Blok 3: main.bicep i parametry (40 min)</a></li><li><a href="#blok-4-prod-pod-kontrolą-kodu-przez-existing-35-min">Blok 4: prod pod kontrolą kodu przez existing (35 min)</a></li><li><a href="#blok-5-pierwszy-save-game-35-min">Blok 5: pierwszy save game (35 min)</a></li><li><a href="#czego-z-labów-nie-robisz">Czego z labów nie robisz</a></li><li><a href="#skrypty-save-game-i-load-game">Skrypty save game i load game</a></li><li><a href="#gdy-coś-nie-działa">Gdy coś nie działa</a></li><li><a href="#sprzątanie-10-min-wszyscy">Sprzątanie (10 min, wszyscy)</a></li><li><a href="#side-questy">Side questy</a></li><li><a href="#na-koniec-mikroankieta">Na koniec: mikroankieta</a></li><li><a href="#zgłoś-błąd-w-labie">Zgłoś błąd w labie</a></li><li><a href="#przed-spotkaniem-6">Przed spotkaniem 6</a></li></ul></nav></details>
 <p>Lab guide to mapa, ta strona to quest log. Nie czytasz labu od góry do dołu: skaczesz do kroków z listy poniżej, w tej kolejności, i odhaczasz po drodze. Każdy numer kroku jest linkiem prosto w to miejsce lab guide&#39;a. Kto skończy blok przed czasem, przechodzi do sekcji „Side questy”. Na końcu strony: sprzątanie na koniec zajęć i lista rzeczy do zrobienia przed następnym spotkaniem.</p>
 <p><figure class="diagram" role="img" aria-label="Mapa platformy: spotkanie 5, cała platforma w kodzie"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1125 354" width="1125" height="354"><!-- svg-source:excalidraw --><metadata></metadata><defs></defs><g stroke-linecap="round" transform="translate(377 49) rotate(0 183 47)"><path d="M0 0 C109.48 0, 218.96 0, 366 0 M366 0 C366 28.88, 366 57.75, 366 94 M366 94 C234.6 94, 103.21 94, 0 94 M0 94 C0 68.81, 0 43.61, 0 0" stroke="#1d4ed8" stroke-width="1.5" fill="none" stroke-dasharray="8 9"></path></g><g stroke-linecap="round"><g transform="translate(10 41) rotate(0 550 0)"><path d="M0 0 C274.51 0, 549.03 0, 1100 0 M0 0 C419.76 0, 839.52 0, 1100 0" stroke="#b9b0a0" stroke-width="2" fill="none"></path></g><g transform="translate(10 41) rotate(0 550 0)"><path d="M1076.51 8.55 C1082.37 6.42, 1088.23 4.28, 1100 0 M1076.51 8.55 C1085.47 5.29, 1094.44 2.02, 1100 0" stroke="#b9b0a0" stroke-width="2" fill="none"></path></g><g transform="translate(10 41) rotate(0 550 0)"><path d="M1076.51 -8.55 C1082.37 -6.42, 1088.23 -4.28, 1100 0 M1076.51 -8.55 C1085.47 -5.29, 1094.44 -2.02, 1100 0" stroke="#b9b0a0" stroke-width="2" fill="none"></path></g></g><mask></mask><g transform="translate(10 10) rotate(0 58.5 9.375)"><text x="0" y="14.5751953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#4a4635" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">SPOTKANIA 1–2</text></g><g stroke-linecap="round" transform="translate(182 35) rotate(0 6 6)"><path d="M12 6 C12 6.35, 11.97 6.7, 11.91 7.04 C11.85 7.38, 11.76 7.73, 11.64 8.05 C11.52 8.38, 11.37 8.7, 11.2 9 C11.02 9.3, 10.82 9.59, 10.6 9.86 C10.37 10.12, 10.12 10.37, 9.86 10.6 C9.59 10.82, 9.3 11.02, 9 11.2 C8.7 11.37, 8.38 11.52, 8.05 11.64 C7.73 11.76, 7.38 11.85, 7.04 11.91 C6.7 11.97, 6.35 12, 6 12 C5.65 12, 5.3 11.97, 4.96 11.91 C4.62 11.85, 4.27 11.76, 3.95 11.64 C3.62 11.52, 3.3 11.37, 3 11.2 C2.7 11.02, 2.41 10.82, 2.14 10.6 C1.88 10.37, 1.63 10.12, 1.4 9.86 C1.18 9.59, 0.98 9.3, 0.8 9 C0.63 8.7, 0.48 8.38, 0.36 8.05 C0.24 7.73, 0.15 7.38, 0.09 7.04 C0.03 6.7, 0 6.35, 0 6 C0 5.65, 0.03 5.3, 0.09 4.96 C0.15 4.62, 0.24 4.27, 0.36 3.95 C0.48 3.62, 0.63 3.3, 0.8 3 C0.98 2.7, 1.18 2.41, 1.4 2.14 C1.63 1.88, 1.88 1.63, 2.14 1.4 C2.41 1.18, 2.7 0.98, 3 0.8 C3.3 0.63, 3.62 0.48, 3.95 0.36 C4.27 0.24, 4.62 0.15, 4.96 0.09 C5.3 0.03, 5.65 0, 6 0 C6.35 0, 6.7 0.03, 7.04 0.09 C7.38 0.15, 7.73 0.24, 8.05 0.36 C8.38 0.48, 8.7 0.63, 9 0.8 C9.3 0.98, 9.59 1.18, 9.86 1.4 C10.12 1.63, 10.37 1.88, 10.6 2.14 C10.82 2.41, 11.02 2.7, 11.2 3 C11.37 3.3, 11.52 3.62, 11.64 3.95 C11.76 4.27, 11.85 4.62, 11.91 4.96 C11.97 5.3, 11.98 5.83, 12 6 C12.02 6.17, 12.02 5.83, 12 6" stroke="none" stroke-width="0" fill="#f2efe9"></path><path d="M12 6 C12 6.35, 11.97 6.7, 11.91 7.04 C11.85 7.38, 11.76 7.73, 11.64 8.05 C11.52 8.38, 11.37 8.7, 11.2 9 C11.02 9.3, 10.82 9.59, 10.6 9.86 C10.37 10.12, 10.12 10.37, 9.86 10.6 C9.59 10.82, 9.3 11.02, 9 11.2 C8.7 11.37, 8.38 11.52, 8.05 11.64 C7.73 11.76, 7.38 11.85, 7.04 11.91 C6.7 11.97, 6.35 12, 6 12 C5.65 12, 5.3 11.97, 4.96 11.91 C4.62 11.85, 4.27 11.76, 3.95 11.64 C3.62 11.52, 3.3 11.37, 3 11.2 C2.7 11.02, 2.41 10.82, 2.14 10.6 C1.88 10.37, 1.63 10.12, 1.4 9.86 C1.18 9.59, 0.98 9.3, 0.8 9 C0.63 8.7, 0.48 8.38, 0.36 8.05 C0.24 7.73, 0.15 7.38, 0.09 7.04 C0.03 6.7, 0 6.35, 0 6 C0 5.65, 0.03 5.3, 0.09 4.96 C0.15 4.62, 0.24 4.27, 0.36 3.95 C0.48 3.62, 0.63 3.3, 0.8 3 C0.98 2.7, 1.18 2.41, 1.4 2.14 C1.63 1.88, 1.88 1.63, 2.14 1.4 C2.41 1.18, 2.7 0.98, 3 0.8 C3.3 0.63, 3.62 0.48, 3.95 0.36 C4.27 0.24, 4.62 0.15, 4.96 0.09 C5.3 0.03, 5.65 0, 6 0 C6.35 0, 6.7 0.03, 7.04 0.09 C7.38 0.15, 7.73 0.24, 8.05 0.36 C8.38 0.48, 8.7 0.63, 9 0.8 C9.3 0.98, 9.59 1.18, 9.86 1.4 C10.12 1.63, 10.37 1.88, 10.6 2.14 C10.82 2.41, 11.02 2.7, 11.2 3 C11.37 3.3, 11.52 3.62, 11.64 3.95 C11.76 4.27, 11.85 4.62, 11.91 4.96 C11.97 5.3, 11.98 5.83, 12 6 C12.02 6.17, 12.02 5.83, 12 6" stroke="#656056" stroke-width="1" fill="none"></path></g><g stroke-linecap="round" transform="translate(10 54) rotate(0 178 42)"><path d="M0 0 L356 0 L356 84 L0 84" stroke="none" stroke-width="0" fill="#f2efe9"></path><path d="M0 0 C88.85 0, 177.71 0, 356 0 M0 0 C76.03 0, 152.06 0, 356 0 M356 0 C356 29.83, 356 59.67, 356 84 M356 0 C356 17.68, 356 35.35, 356 84 M356 84 C263.53 84, 171.06 84, 0 84 M356 84 C224.59 84, 93.18 84, 0 84 M0 84 C0 66.14, 0 48.29, 0 0 M0 84 C0 62.93, 0 41.85, 0 0" stroke="#b9b0a0" stroke-width="1" fill="none"></path></g><g transform="translate(22 64) rotate(0 113.5 11.875)"><text x="0" y="17.00537109375" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="19px" fill="#14130f" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Tożsamości i governance</text></g><g transform="translate(22 94) rotate(0 108 20)"><text x="0" y="14.3203125" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="16px" fill="#4a4635" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Entra ID, persony, grupy</text><text x="0" y="34.3203125" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="16px" fill="#4a4635" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">RBAC, tagi, policy, budżet</text></g><g transform="translate(382 10) rotate(0 49.5 9.375)"><text x="0" y="14.5751953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#4a4635" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">SPOTKANIE 3</text></g><g stroke-linecap="round" transform="translate(554 35) rotate(0 6 6)"><path d="M12 6 C12 6.35, 11.97 6.7, 11.91 7.04 C11.85 7.38, 11.76 7.73, 11.64 8.05 C11.52 8.38, 11.37 8.7, 11.2 9 C11.02 9.3, 10.82 9.59, 10.6 9.86 C10.37 10.12, 10.12 10.37, 9.86 10.6 C9.59 10.82, 9.3 11.02, 9 11.2 C8.7 11.37, 8.38 11.52, 8.05 11.64 C7.73 11.76, 7.38 11.85, 7.04 11.91 C6.7 11.97, 6.35 12, 6 12 C5.65 12, 5.3 11.97, 4.96 11.91 C4.62 11.85, 4.27 11.76, 3.95 11.64 C3.62 11.52, 3.3 11.37, 3 11.2 C2.7 11.02, 2.41 10.82, 2.14 10.6 C1.88 10.37, 1.63 10.12, 1.4 9.86 C1.18 9.59, 0.98 9.3, 0.8 9 C0.63 8.7, 0.48 8.38, 0.36 8.05 C0.24 7.73, 0.15 7.38, 0.09 7.04 C0.03 6.7, 0 6.35, 0 6 C0 5.65, 0.03 5.3, 0.09 4.96 C0.15 4.62, 0.24 4.27, 0.36 3.95 C0.48 3.62, 0.63 3.3, 0.8 3 C0.98 2.7, 1.18 2.41, 1.4 2.14 C1.63 1.88, 1.88 1.63, 2.14 1.4 C2.41 1.18, 2.7 0.98, 3 0.8 C3.3 0.63, 3.62 0.48, 3.95 0.36 C4.27 0.24, 4.62 0.15, 4.96 0.09 C5.3 0.03, 5.65 0, 6 0 C6.35 0, 6.7 0.03, 7.04 0.09 C7.38 0.15, 7.73 0.24, 8.05 0.36 C8.38 0.48, 8.7 0.63, 9 0.8 C9.3 0.98, 9.59 1.18, 9.86 1.4 C10.12 1.63, 10.37 1.88, 10.6 2.14 C10.82 2.41, 11.02 2.7, 11.2 3 C11.37 3.3, 11.52 3.62, 11.64 3.95 C11.76 4.27, 11.85 4.62, 11.91 4.96 C11.97 5.3, 11.98 5.83, 12 6 C12.02 6.17, 12.02 5.83, 12 6" stroke="none" stroke-width="0" fill="#f2efe9"></path><path d="M12 6 C12 6.35, 11.97 6.7, 11.91 7.04 C11.85 7.38, 11.76 7.73, 11.64 8.05 C11.52 8.38, 11.37 8.7, 11.2 9 C11.02 9.3, 10.82 9.59, 10.6 9.86 C10.37 10.12, 10.12 10.37, 9.86 10.6 C9.59 10.82, 9.3 11.02, 9 11.2 C8.7 11.37, 8.38 11.52, 8.05 11.64 C7.73 11.76, 7.38 11.85, 7.04 11.91 C6.7 11.97, 6.35 12, 6 12 C5.65 12, 5.3 11.97, 4.96 11.91 C4.62 11.85, 4.27 11.76, 3.95 11.64 C3.62 11.52, 3.3 11.37, 3 11.2 C2.7 11.02, 2.41 10.82, 2.14 10.6 C1.88 10.37, 1.63 10.12, 1.4 9.86 C1.18 9.59, 0.98 9.3, 0.8 9 C0.63 8.7, 0.48 8.38, 0.36 8.05 C0.24 7.73, 0.15 7.38, 0.09 7.04 C0.03 6.7, 0 6.35, 0 6 C0 5.65, 0.03 5.3, 0.09 4.96 C0.15 4.62, 0.24 4.27, 0.36 3.95 C0.48 3.62, 0.63 3.3, 0.8 3 C0.98 2.7, 1.18 2.41, 1.4 2.14 C1.63 1.88, 1.88 1.63, 2.14 1.4 C2.41 1.18, 2.7 0.98, 3 0.8 C3.3 0.63, 3.62 0.48, 3.95 0.36 C4.27 0.24, 4.62 0.15, 4.96 0.09 C5.3 0.03, 5.65 0, 6 0 C6.35 0, 6.7 0.03, 7.04 0.09 C7.38 0.15, 7.73 0.24, 8.05 0.36 C8.38 0.48, 8.7 0.63, 9 0.8 C9.3 0.98, 9.59 1.18, 9.86 1.4 C10.12 1.63, 10.37 1.88, 10.6 2.14 C10.82 2.41, 11.02 2.7, 11.2 3 C11.37 3.3, 11.52 3.62, 11.64 3.95 C11.76 4.27, 11.85 4.62, 11.91 4.96 C11.97 5.3, 11.98 5.83, 12 6 C12.02 6.17, 12.02 5.83, 12 6" stroke="#656056" stroke-width="1" fill="none"></path></g><g stroke-linecap="round" transform="translate(382 54) rotate(0 178 42)"><path d="M0 0 L356 0 L356 84 L0 84" stroke="none" stroke-width="0" fill="#f2efe9"></path><path d="M0 0 C88.87 0, 177.74 0, 356 0 M0 0 C118.73 0, 237.45 0, 356 0 M356 0 C356 25.75, 356 51.49, 356 84 M356 0 C356 30.51, 356 61.02, 356 84 M356 84 C258.14 84, 160.28 84, 0 84 M356 84 C221.35 84, 86.7 84, 0 84 M0 84 C0 65.56, 0 47.13, 0 0 M0 84 C0 53.25, 0 22.49, 0 0" stroke="#b9b0a0" stroke-width="1" fill="none"></path></g><g transform="translate(394 64) rotate(0 24.5 11.875)"><text x="0" y="17.00537109375" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="19px" fill="#14130f" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Sieci</text></g><g transform="translate(394 94) rotate(0 75 20)"><text x="0" y="14.3203125" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="16px" fill="#4a4635" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Hub i spoke, NSG</text><text x="0" y="34.3203125" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="16px" fill="#4a4635" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">DNS, load balancer</text></g><g transform="translate(754 10) rotate(0 99 9.375)"><text x="0" y="14.5751953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#1d4ed8" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">SPOTKANIA 4–5 · DZIŚ 5</text></g><g stroke-linecap="round" transform="translate(926 35) rotate(0 6 6)"><path d="M12 6 C12 6.35, 11.97 6.7, 11.91 7.04 C11.85 7.38, 11.76 7.73, 11.64 8.05 C11.52 8.38, 11.37 8.7, 11.2 9 C11.02 9.3, 10.82 9.59, 10.6 9.86 C10.37 10.12, 10.12 10.37, 9.86 10.6 C9.59 10.82, 9.3 11.02, 9 11.2 C8.7 11.37, 8.38 11.52, 8.05 11.64 C7.73 11.76, 7.38 11.85, 7.04 11.91 C6.7 11.97, 6.35 12, 6 12 C5.65 12, 5.3 11.97, 4.96 11.91 C4.62 11.85, 4.27 11.76, 3.95 11.64 C3.62 11.52, 3.3 11.37, 3 11.2 C2.7 11.02, 2.41 10.82, 2.14 10.6 C1.88 10.37, 1.63 10.12, 1.4 9.86 C1.18 9.59, 0.98 9.3, 0.8 9 C0.63 8.7, 0.48 8.38, 0.36 8.05 C0.24 7.73, 0.15 7.38, 0.09 7.04 C0.03 6.7, 0 6.35, 0 6 C0 5.65, 0.03 5.3, 0.09 4.96 C0.15 4.62, 0.24 4.27, 0.36 3.95 C0.48 3.62, 0.63 3.3, 0.8 3 C0.98 2.7, 1.18 2.41, 1.4 2.14 C1.63 1.88, 1.88 1.63, 2.14 1.4 C2.41 1.18, 2.7 0.98, 3 0.8 C3.3 0.63, 3.62 0.48, 3.95 0.36 C4.27 0.24, 4.62 0.15, 4.96 0.09 C5.3 0.03, 5.65 0, 6 0 C6.35 0, 6.7 0.03, 7.04 0.09 C7.38 0.15, 7.73 0.24, 8.05 0.36 C8.38 0.48, 8.7 0.63, 9 0.8 C9.3 0.98, 9.59 1.18, 9.86 1.4 C10.12 1.63, 10.37 1.88, 10.6 2.14 C10.82 2.41, 11.02 2.7, 11.2 3 C11.37 3.3, 11.52 3.62, 11.64 3.95 C11.76 4.27, 11.85 4.62, 11.91 4.96 C11.97 5.3, 11.98 5.83, 12 6 C12.02 6.17, 12.02 5.83, 12 6" stroke="none" stroke-width="0" fill="#1d4ed8"></path><path d="M12 6 C12 6.35, 11.97 6.7, 11.91 7.04 C11.85 7.38, 11.76 7.73, 11.64 8.05 C11.52 8.38, 11.37 8.7, 11.2 9 C11.02 9.3, 10.82 9.59, 10.6 9.86 C10.37 10.12, 10.12 10.37, 9.86 10.6 C9.59 10.82, 9.3 11.02, 9 11.2 C8.7 11.37, 8.38 11.52, 8.05 11.64 C7.73 11.76, 7.38 11.85, 7.04 11.91 C6.7 11.97, 6.35 12, 6 12 C5.65 12, 5.3 11.97, 4.96 11.91 C4.62 11.85, 4.27 11.76, 3.95 11.64 C3.62 11.52, 3.3 11.37, 3 11.2 C2.7 11.02, 2.41 10.82, 2.14 10.6 C1.88 10.37, 1.63 10.12, 1.4 9.86 C1.18 9.59, 0.98 9.3, 0.8 9 C0.63 8.7, 0.48 8.38, 0.36 8.05 C0.24 7.73, 0.15 7.38, 0.09 7.04 C0.03 6.7, 0 6.35, 0 6 C0 5.65, 0.03 5.3, 0.09 4.96 C0.15 4.62, 0.24 4.27, 0.36 3.95 C0.48 3.62, 0.63 3.3, 0.8 3 C0.98 2.7, 1.18 2.41, 1.4 2.14 C1.63 1.88, 1.88 1.63, 2.14 1.4 C2.41 1.18, 2.7 0.98, 3 0.8 C3.3 0.63, 3.62 0.48, 3.95 0.36 C4.27 0.24, 4.62 0.15, 4.96 0.09 C5.3 0.03, 5.65 0, 6 0 C6.35 0, 6.7 0.03, 7.04 0.09 C7.38 0.15, 7.73 0.24, 8.05 0.36 C8.38 0.48, 8.7 0.63, 9 0.8 C9.3 0.98, 9.59 1.18, 9.86 1.4 C10.12 1.63, 10.37 1.88, 10.6 2.14 C10.82 2.41, 11.02 2.7, 11.2 3 C11.37 3.3, 11.52 3.62, 11.64 3.95 C11.76 4.27, 11.85 4.62, 11.91 4.96 C11.97 5.3, 11.98 5.83, 12 6 C12.02 6.17, 12.02 5.83, 12 6" stroke="#1d4ed8" stroke-width="1" fill="none"></path></g><g stroke-linecap="round" transform="translate(754 54) rotate(0 178 42)"><path d="M0 0 L356 0 L356 84 L0 84" stroke="none" stroke-width="0" fill="#dde6f2"></path><path d="M0 0 C88.88 0, 177.77 0, 356 0 M0 0 C90.22 0, 180.45 0, 356 0 M356 0 C356 21.66, 356 43.32, 356 84 M356 0 C356 26.55, 356 53.1, 356 84 M356 84 C252.76 84, 149.51 84, 0 84 M356 84 C218.12 84, 80.23 84, 0 84 M0 84 C0 64.99, 0 45.97, 0 0 M0 84 C0 60.37, 0 36.74, 0 0" stroke="#1d4ed8" stroke-width="1" fill="none"></path></g><g transform="translate(766 64) rotate(0 108.5 11.875)"><text x="0" y="17.00537109375" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="19px" fill="#14130f" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Infrastructure as Code</text></g><g transform="translate(766 94) rotate(0 83 20)"><text x="0" y="14.3203125" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="16px" fill="#4a4635" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Moduły i parametry</text><text x="0" y="34.3203125" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="16px" fill="#4a4635" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">save game, load game</text></g><g transform="translate(10 180) rotate(0 58.5 9.375)"><text x="0" y="14.5751953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#4a4635" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">SPOTKANIA 6–7</text></g><g stroke-linecap="round" transform="translate(182 205) rotate(0 6 6)"><path d="M12 6 C12 6.35, 11.97 6.7, 11.91 7.04 C11.85 7.38, 11.76 7.73, 11.64 8.05 C11.52 8.38, 11.37 8.7, 11.2 9 C11.02 9.3, 10.82 9.59, 10.6 9.86 C10.37 10.12, 10.12 10.37, 9.86 10.6 C9.59 10.82, 9.3 11.02, 9 11.2 C8.7 11.37, 8.38 11.52, 8.05 11.64 C7.73 11.76, 7.38 11.85, 7.04 11.91 C6.7 11.97, 6.35 12, 6 12 C5.65 12, 5.3 11.97, 4.96 11.91 C4.62 11.85, 4.27 11.76, 3.95 11.64 C3.62 11.52, 3.3 11.37, 3 11.2 C2.7 11.02, 2.41 10.82, 2.14 10.6 C1.88 10.37, 1.63 10.12, 1.4 9.86 C1.18 9.59, 0.98 9.3, 0.8 9 C0.63 8.7, 0.48 8.38, 0.36 8.05 C0.24 7.73, 0.15 7.38, 0.09 7.04 C0.03 6.7, 0 6.35, 0 6 C0 5.65, 0.03 5.3, 0.09 4.96 C0.15 4.62, 0.24 4.27, 0.36 3.95 C0.48 3.62, 0.63 3.3, 0.8 3 C0.98 2.7, 1.18 2.41, 1.4 2.14 C1.63 1.88, 1.88 1.63, 2.14 1.4 C2.41 1.18, 2.7 0.98, 3 0.8 C3.3 0.63, 3.62 0.48, 3.95 0.36 C4.27 0.24, 4.62 0.15, 4.96 0.09 C5.3 0.03, 5.65 0, 6 0 C6.35 0, 6.7 0.03, 7.04 0.09 C7.38 0.15, 7.73 0.24, 8.05 0.36 C8.38 0.48, 8.7 0.63, 9 0.8 C9.3 0.98, 9.59 1.18, 9.86 1.4 C10.12 1.63, 10.37 1.88, 10.6 2.14 C10.82 2.41, 11.02 2.7, 11.2 3 C11.37 3.3, 11.52 3.62, 11.64 3.95 C11.76 4.27, 11.85 4.62, 11.91 4.96 C11.97 5.3, 11.98 5.83, 12 6 C12.02 6.17, 12.02 5.83, 12 6" stroke="none" stroke-width="0" fill="#f2efe9"></path><path d="M12 6 C12 6.35, 11.97 6.7, 11.91 7.04 C11.85 7.38, 11.76 7.73, 11.64 8.05 C11.52 8.38, 11.37 8.7, 11.2 9 C11.02 9.3, 10.82 9.59, 10.6 9.86 C10.37 10.12, 10.12 10.37, 9.86 10.6 C9.59 10.82, 9.3 11.02, 9 11.2 C8.7 11.37, 8.38 11.52, 8.05 11.64 C7.73 11.76, 7.38 11.85, 7.04 11.91 C6.7 11.97, 6.35 12, 6 12 C5.65 12, 5.3 11.97, 4.96 11.91 C4.62 11.85, 4.27 11.76, 3.95 11.64 C3.62 11.52, 3.3 11.37, 3 11.2 C2.7 11.02, 2.41 10.82, 2.14 10.6 C1.88 10.37, 1.63 10.12, 1.4 9.86 C1.18 9.59, 0.98 9.3, 0.8 9 C0.63 8.7, 0.48 8.38, 0.36 8.05 C0.24 7.73, 0.15 7.38, 0.09 7.04 C0.03 6.7, 0 6.35, 0 6 C0 5.65, 0.03 5.3, 0.09 4.96 C0.15 4.62, 0.24 4.27, 0.36 3.95 C0.48 3.62, 0.63 3.3, 0.8 3 C0.98 2.7, 1.18 2.41, 1.4 2.14 C1.63 1.88, 1.88 1.63, 2.14 1.4 C2.41 1.18, 2.7 0.98, 3 0.8 C3.3 0.63, 3.62 0.48, 3.95 0.36 C4.27 0.24, 4.62 0.15, 4.96 0.09 C5.3 0.03, 5.65 0, 6 0 C6.35 0, 6.7 0.03, 7.04 0.09 C7.38 0.15, 7.73 0.24, 8.05 0.36 C8.38 0.48, 8.7 0.63, 9 0.8 C9.3 0.98, 9.59 1.18, 9.86 1.4 C10.12 1.63, 10.37 1.88, 10.6 2.14 C10.82 2.41, 11.02 2.7, 11.2 3 C11.37 3.3, 11.52 3.62, 11.64 3.95 C11.76 4.27, 11.85 4.62, 11.91 4.96 C11.97 5.3, 11.98 5.83, 12 6 C12.02 6.17, 12.02 5.83, 12 6" stroke="#656056" stroke-width="1" fill="none"></path></g><g stroke-linecap="round" transform="translate(10 224) rotate(0 178 42)"><path d="M0 0 L356 0 L356 84 L0 84" stroke="none" stroke-width="0" fill="#f2efe9"></path><path d="M0 0 C88.9 0, 177.8 0, 356 0 M0 0 C132.92 0, 265.84 0, 356 0 M356 0 C356 17.57, 356 35.14, 356 84 M356 0 C356 22.59, 356 45.17, 356 84 M356 84 C247.37 84, 138.74 84, 0 84 M356 84 C214.88 84, 73.76 84, 0 84 M0 84 C0 64.41, 0 44.82, 0 0 M0 84 C0 50.69, 0 17.38, 0 0" stroke="#b9b0a0" stroke-width="1" fill="none"></path></g><g transform="translate(22 234) rotate(0 34.5 11.875)"><text x="0" y="17.00537109375" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="19px" fill="#14130f" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Compute</text></g><g transform="translate(22 264) rotate(0 87.5 20)"><text x="0" y="14.3203125" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="16px" fill="#4a4635" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">VM serwera gry</text><text x="0" y="34.3203125" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="16px" fill="#4a4635" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">ACR, ACI, App Service</text></g><g transform="translate(382 180) rotate(0 49.5 9.375)"><text x="0" y="14.5751953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#4a4635" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">SPOTKANIE 8</text></g><g stroke-linecap="round" transform="translate(554 205) rotate(0 6 6)"><path d="M12 6 C12 6.35, 11.97 6.7, 11.91 7.04 C11.85 7.38, 11.76 7.73, 11.64 8.05 C11.52 8.38, 11.37 8.7, 11.2 9 C11.02 9.3, 10.82 9.59, 10.6 9.86 C10.37 10.12, 10.12 10.37, 9.86 10.6 C9.59 10.82, 9.3 11.02, 9 11.2 C8.7 11.37, 8.38 11.52, 8.05 11.64 C7.73 11.76, 7.38 11.85, 7.04 11.91 C6.7 11.97, 6.35 12, 6 12 C5.65 12, 5.3 11.97, 4.96 11.91 C4.62 11.85, 4.27 11.76, 3.95 11.64 C3.62 11.52, 3.3 11.37, 3 11.2 C2.7 11.02, 2.41 10.82, 2.14 10.6 C1.88 10.37, 1.63 10.12, 1.4 9.86 C1.18 9.59, 0.98 9.3, 0.8 9 C0.63 8.7, 0.48 8.38, 0.36 8.05 C0.24 7.73, 0.15 7.38, 0.09 7.04 C0.03 6.7, 0 6.35, 0 6 C0 5.65, 0.03 5.3, 0.09 4.96 C0.15 4.62, 0.24 4.27, 0.36 3.95 C0.48 3.62, 0.63 3.3, 0.8 3 C0.98 2.7, 1.18 2.41, 1.4 2.14 C1.63 1.88, 1.88 1.63, 2.14 1.4 C2.41 1.18, 2.7 0.98, 3 0.8 C3.3 0.63, 3.62 0.48, 3.95 0.36 C4.27 0.24, 4.62 0.15, 4.96 0.09 C5.3 0.03, 5.65 0, 6 0 C6.35 0, 6.7 0.03, 7.04 0.09 C7.38 0.15, 7.73 0.24, 8.05 0.36 C8.38 0.48, 8.7 0.63, 9 0.8 C9.3 0.98, 9.59 1.18, 9.86 1.4 C10.12 1.63, 10.37 1.88, 10.6 2.14 C10.82 2.41, 11.02 2.7, 11.2 3 C11.37 3.3, 11.52 3.62, 11.64 3.95 C11.76 4.27, 11.85 4.62, 11.91 4.96 C11.97 5.3, 11.98 5.83, 12 6 C12.02 6.17, 12.02 5.83, 12 6" stroke="none" stroke-width="0" fill="#f2efe9"></path><path d="M12 6 C12 6.35, 11.97 6.7, 11.91 7.04 C11.85 7.38, 11.76 7.73, 11.64 8.05 C11.52 8.38, 11.37 8.7, 11.2 9 C11.02 9.3, 10.82 9.59, 10.6 9.86 C10.37 10.12, 10.12 10.37, 9.86 10.6 C9.59 10.82, 9.3 11.02, 9 11.2 C8.7 11.37, 8.38 11.52, 8.05 11.64 C7.73 11.76, 7.38 11.85, 7.04 11.91 C6.7 11.97, 6.35 12, 6 12 C5.65 12, 5.3 11.97, 4.96 11.91 C4.62 11.85, 4.27 11.76, 3.95 11.64 C3.62 11.52, 3.3 11.37, 3 11.2 C2.7 11.02, 2.41 10.82, 2.14 10.6 C1.88 10.37, 1.63 10.12, 1.4 9.86 C1.18 9.59, 0.98 9.3, 0.8 9 C0.63 8.7, 0.48 8.38, 0.36 8.05 C0.24 7.73, 0.15 7.38, 0.09 7.04 C0.03 6.7, 0 6.35, 0 6 C0 5.65, 0.03 5.3, 0.09 4.96 C0.15 4.62, 0.24 4.27, 0.36 3.95 C0.48 3.62, 0.63 3.3, 0.8 3 C0.98 2.7, 1.18 2.41, 1.4 2.14 C1.63 1.88, 1.88 1.63, 2.14 1.4 C2.41 1.18, 2.7 0.98, 3 0.8 C3.3 0.63, 3.62 0.48, 3.95 0.36 C4.27 0.24, 4.62 0.15, 4.96 0.09 C5.3 0.03, 5.65 0, 6 0 C6.35 0, 6.7 0.03, 7.04 0.09 C7.38 0.15, 7.73 0.24, 8.05 0.36 C8.38 0.48, 8.7 0.63, 9 0.8 C9.3 0.98, 9.59 1.18, 9.86 1.4 C10.12 1.63, 10.37 1.88, 10.6 2.14 C10.82 2.41, 11.02 2.7, 11.2 3 C11.37 3.3, 11.52 3.62, 11.64 3.95 C11.76 4.27, 11.85 4.62, 11.91 4.96 C11.97 5.3, 11.98 5.83, 12 6 C12.02 6.17, 12.02 5.83, 12 6" stroke="#656056" stroke-width="1" fill="none"></path></g><g stroke-linecap="round" transform="translate(382 224) rotate(0 178 42)"><path d="M0 0 L356 0 L356 84 L0 84" stroke="none" stroke-width="0" fill="#f2efe9"></path><path d="M0 0 C88.92 0, 177.83 0, 356 0 M0 0 C104.42 0, 208.84 0, 356 0 M356 0 C356 30.28, 356 60.57, 356 84 M356 0 C356 18.62, 356 37.24, 356 84 M356 84 C241.98 84, 127.97 84, 0 84 M356 84 C282.84 84, 209.68 84, 0 84 M0 84 C0 63.83, 0 43.66, 0 0 M0 84 C0 57.81, 0 31.63, 0 0" stroke="#b9b0a0" stroke-width="1" fill="none"></path></g><g transform="translate(394 234) rotate(0 34.5 11.875)"><text x="0" y="17.00537109375" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="19px" fill="#14130f" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Storage</text></g><g transform="translate(394 264) rotate(0 46 20)"><text x="0" y="14.3203125" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="16px" fill="#4a4635" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Blob, Files</text><text x="0" y="34.3203125" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="16px" fill="#4a4635" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">SAS</text></g><g transform="translate(754 180) rotate(0 49.5 9.375)"><text x="0" y="14.5751953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#4a4635" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">SPOTKANIE 9</text></g><g stroke-linecap="round" transform="translate(926 205) rotate(0 6 6)"><path d="M12 6 C12 6.35, 11.97 6.7, 11.91 7.04 C11.85 7.38, 11.76 7.73, 11.64 8.05 C11.52 8.38, 11.37 8.7, 11.2 9 C11.02 9.3, 10.82 9.59, 10.6 9.86 C10.37 10.12, 10.12 10.37, 9.86 10.6 C9.59 10.82, 9.3 11.02, 9 11.2 C8.7 11.37, 8.38 11.52, 8.05 11.64 C7.73 11.76, 7.38 11.85, 7.04 11.91 C6.7 11.97, 6.35 12, 6 12 C5.65 12, 5.3 11.97, 4.96 11.91 C4.62 11.85, 4.27 11.76, 3.95 11.64 C3.62 11.52, 3.3 11.37, 3 11.2 C2.7 11.02, 2.41 10.82, 2.14 10.6 C1.88 10.37, 1.63 10.12, 1.4 9.86 C1.18 9.59, 0.98 9.3, 0.8 9 C0.63 8.7, 0.48 8.38, 0.36 8.05 C0.24 7.73, 0.15 7.38, 0.09 7.04 C0.03 6.7, 0 6.35, 0 6 C0 5.65, 0.03 5.3, 0.09 4.96 C0.15 4.62, 0.24 4.27, 0.36 3.95 C0.48 3.62, 0.63 3.3, 0.8 3 C0.98 2.7, 1.18 2.41, 1.4 2.14 C1.63 1.88, 1.88 1.63, 2.14 1.4 C2.41 1.18, 2.7 0.98, 3 0.8 C3.3 0.63, 3.62 0.48, 3.95 0.36 C4.27 0.24, 4.62 0.15, 4.96 0.09 C5.3 0.03, 5.65 0, 6 0 C6.35 0, 6.7 0.03, 7.04 0.09 C7.38 0.15, 7.73 0.24, 8.05 0.36 C8.38 0.48, 8.7 0.63, 9 0.8 C9.3 0.98, 9.59 1.18, 9.86 1.4 C10.12 1.63, 10.37 1.88, 10.6 2.14 C10.82 2.41, 11.02 2.7, 11.2 3 C11.37 3.3, 11.52 3.62, 11.64 3.95 C11.76 4.27, 11.85 4.62, 11.91 4.96 C11.97 5.3, 11.98 5.83, 12 6 C12.02 6.17, 12.02 5.83, 12 6" stroke="none" stroke-width="0" fill="#f2efe9"></path><path d="M12 6 C12 6.35, 11.97 6.7, 11.91 7.04 C11.85 7.38, 11.76 7.73, 11.64 8.05 C11.52 8.38, 11.37 8.7, 11.2 9 C11.02 9.3, 10.82 9.59, 10.6 9.86 C10.37 10.12, 10.12 10.37, 9.86 10.6 C9.59 10.82, 9.3 11.02, 9 11.2 C8.7 11.37, 8.38 11.52, 8.05 11.64 C7.73 11.76, 7.38 11.85, 7.04 11.91 C6.7 11.97, 6.35 12, 6 12 C5.65 12, 5.3 11.97, 4.96 11.91 C4.62 11.85, 4.27 11.76, 3.95 11.64 C3.62 11.52, 3.3 11.37, 3 11.2 C2.7 11.02, 2.41 10.82, 2.14 10.6 C1.88 10.37, 1.63 10.12, 1.4 9.86 C1.18 9.59, 0.98 9.3, 0.8 9 C0.63 8.7, 0.48 8.38, 0.36 8.05 C0.24 7.73, 0.15 7.38, 0.09 7.04 C0.03 6.7, 0 6.35, 0 6 C0 5.65, 0.03 5.3, 0.09 4.96 C0.15 4.62, 0.24 4.27, 0.36 3.95 C0.48 3.62, 0.63 3.3, 0.8 3 C0.98 2.7, 1.18 2.41, 1.4 2.14 C1.63 1.88, 1.88 1.63, 2.14 1.4 C2.41 1.18, 2.7 0.98, 3 0.8 C3.3 0.63, 3.62 0.48, 3.95 0.36 C4.27 0.24, 4.62 0.15, 4.96 0.09 C5.3 0.03, 5.65 0, 6 0 C6.35 0, 6.7 0.03, 7.04 0.09 C7.38 0.15, 7.73 0.24, 8.05 0.36 C8.38 0.48, 8.7 0.63, 9 0.8 C9.3 0.98, 9.59 1.18, 9.86 1.4 C10.12 1.63, 10.37 1.88, 10.6 2.14 C10.82 2.41, 11.02 2.7, 11.2 3 C11.37 3.3, 11.52 3.62, 11.64 3.95 C11.76 4.27, 11.85 4.62, 11.91 4.96 C11.97 5.3, 11.98 5.83, 12 6 C12.02 6.17, 12.02 5.83, 12 6" stroke="#656056" stroke-width="1" fill="none"></path></g><g stroke-linecap="round" transform="translate(754 224) rotate(0 178 42)"><path d="M0 0 L356 0 L356 84 L0 84" stroke="none" stroke-width="0" fill="#f2efe9"></path><path d="M0 0 C88.93 0, 177.87 0, 356 0 M0 0 C75.92 0, 151.84 0, 356 0 M356 0 C356 26.19, 356 52.39, 356 84 M356 0 C356 31.46, 356 62.92, 356 84 M356 84 C236.6 84, 117.2 84, 0 84 M356 84 C279.6 84, 203.21 84, 0 84 M0 84 C0 63.25, 0 42.51, 0 0 M0 84 C0 64.94, 0 45.87, 0 0" stroke="#b9b0a0" stroke-width="1" fill="none"></path></g><g transform="translate(766 234) rotate(0 49.5 11.875)"><text x="0" y="17.00537109375" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="19px" fill="#14130f" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Monitoring</text></g><g transform="translate(766 264) rotate(0 87.5 20)"><text x="0" y="14.3203125" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="16px" fill="#4a4635" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Log Analytics, alerty</text><text x="0" y="34.3203125" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="16px" fill="#4a4635" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Network Watcher</text></g><g transform="translate(382 324) rotate(0 125 10)"><text x="0" y="15.546875" font-family="JetBrains Mono, Cascadia, monospace" font-size="16px" fill="#1d4ed8" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">main.bicep: cała platforma</text></g><g stroke-linecap="round"><g transform="translate(10 211) rotate(0 550 0)"><path d="M0 0 C274.51 0, 549.03 0, 1100 0 M0 0 C419.76 0, 839.52 0, 1100 0" stroke="#b9b0a0" stroke-width="2" fill="none"></path></g><g transform="translate(10 211) rotate(0 550 0)"><path d="M1076.51 8.55 C1082.37 6.42, 1088.23 4.28, 1100 0 M1076.51 8.55 C1085.47 5.29, 1094.44 2.02, 1100 0" stroke="#b9b0a0" stroke-width="2" fill="none"></path></g><g transform="translate(10 211) rotate(0 550 0)"><path d="M1076.51 -8.55 C1082.37 -6.42, 1088.23 -4.28, 1100 0 M1076.51 -8.55 C1085.47 -5.29, 1094.44 -2.02, 1100 0" stroke="#b9b0a0" stroke-width="2" fill="none"></path></g></g><mask></mask><g stroke-linecap="round" transform="translate(749 49) rotate(0 183 47)"><path d="M0 0 C109.48 0, 218.96 0, 366 0 M366 0 C366 28.88, 366 57.75, 366 94 M366 94 C234.6 94, 103.21 94, 0 94 M0 94 C0 68.81, 0 43.61, 0 0" stroke="#1d4ed8" stroke-width="1.5" fill="none" stroke-dasharray="8 9"></path></g></svg></figure></p>
 <p>Po dzisiejszych zajęciach potrafisz:</p>
@@ -605,84 +746,113 @@ pre {
 <!-- quest-log:start -->
 <p>Laby: <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-3-compute/3.1-infrastructure-as-code/lab-guide-3.1.md">Lab 3.1: infrastruktura jako kod</a></p>
 <h2 id="blok-1-git-clone-i-przegląd-stanu-platformy-30-min">Blok 1: git clone i przegląd stanu platformy (30 min)</h2>
-<ul>
-<li><input type="checkbox"> <strong>1.</strong> <code>git clone</code> własnego repozytorium <code>skycraft-platform</code> na komputerze sali, <code>git config user.name &quot;Imię Nazwisko&quot;</code> i <code>git config user.email &quot;twój@adres&quot;</code>, otwarcie folderu w VS Code; <code>az login</code> i <code>az account show</code> (sprawdź, że to Twoja subskrypcja); sprawdzenie <code>az bicep version</code> i ikony Copilota na pasku stanu → <a href="https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository">GitHub Docs: klonowanie repozytorium</a><ul>
-<li>ma wyjść: folder z <code>modules/network.bicep</code> ze spotkania 4; VS Code z Copilotem; <code>git status</code> czysty</li>
+<ol class="steps">
+<li class="step" value="1"><label class="num"><input type="checkbox" aria-label="Krok 1: git clone własnego repozytorium skycraft-platform na kompute"> Krok 1</label>
+<div class="txt"><code>git clone</code> własnego repozytorium <code>skycraft-platform</code> na komputerze sali, <code>git config user.name &quot;Imię Nazwisko&quot;</code> i <code>git config user.email &quot;twój@adres&quot;</code>, otwarcie folderu w VS Code; <code>az login</code> i <code>az account show</code> (sprawdź, że to Twoja subskrypcja); sprawdzenie <code>az bicep version</code> i ikony Copilota na pasku stanu<ul>
+<li class="done"><span class="kind">Ma wyjść</span> folder z <code>modules/network.bicep</code> ze spotkania 4; VS Code z Copilotem; <code>git status</code> czysty</li>
+<li class="ref"><span class="kind">Instrukcja</span> <a href="https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository">GitHub Docs: klonowanie repozytorium</a></li>
 </ul>
-</li>
-<li><input type="checkbox"> <strong>2.</strong> <code>modules/nsg.bicep</code> ręcznie wg labu: parametry <code>nsgName</code>, <code>location</code>, <code>securityRules</code>, <code>tags</code>; pętla <code>for</code> po regułach; wyjścia <code>nsgId</code> i <code>nsgName</code>; dwie zmiany wobec labu. Linię <code>sourceAddressPrefix</code> z labu <strong>zastąp</strong> przez <code>sourceAddressPrefix: rule.?sourceAddressPrefix</code> (lab bez źródła wstawia <code>&#39;*&#39;</code>) i dopisz <code>sourceAddressPrefixes: rule.?sourceAddressPrefixes</code>, bo reguła db ma dwa źródła. Dopisz też <code>description: rule.?description</code> (portal ma opisy, bez nich what-if pokaże <em>Modify</em>) → <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-3-compute/3.1-infrastructure-as-code/lab-guide-3.1.md#step-3112-create-network-security-group-module">3.1.12</a><ul>
-<li>ma wyjść: <code>az bicep build --file modules/nsg.bicep</code> przechodzi bez błędów; reguła w pętli obsługuje i <code>sourceAddressPrefix</code>, i <code>sourceAddressPrefixes</code></li>
+</div></li>
+<li class="step" value="2"><label class="num"><input type="checkbox" aria-label="Krok 2: modules/nsg.bicep ręcznie wg labu: parametry nsgName, locati"> Krok 2</label>
+<div class="txt"><code>modules/nsg.bicep</code> ręcznie wg labu: parametry <code>nsgName</code>, <code>location</code>, <code>securityRules</code>, <code>tags</code>; pętla <code>for</code> po regułach; wyjścia <code>nsgId</code> i <code>nsgName</code>; dwie zmiany wobec labu. Linię <code>sourceAddressPrefix</code> z labu <strong>zastąp</strong> przez <code>sourceAddressPrefix: rule.?sourceAddressPrefix</code> (lab bez źródła wstawia <code>&#39;*&#39;</code>) i dopisz <code>sourceAddressPrefixes: rule.?sourceAddressPrefixes</code>, bo reguła db ma dwa źródła. Dopisz też <code>description: rule.?description</code> (portal ma opisy, bez nich what-if pokaże <em>Modify</em>)<ul>
+<li class="done"><span class="kind">Ma wyjść</span> <code>az bicep build --file modules/nsg.bicep</code> przechodzi bez błędów; reguła w pętli obsługuje i <code>sourceAddressPrefix</code>, i <code>sourceAddressPrefixes</code></li>
+<li class="ref"><span class="kind">Instrukcja</span> <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-3-compute/3.1-infrastructure-as-code/lab-guide-3.1.md#step-3112-create-network-security-group-module">3.1.12</a></li>
 </ul>
-</li>
-<li><input type="checkbox"> <strong>3.</strong> Reguły trzech NSG spisane z portalu (<em>Inbound security rules</em>, tylko własne, bez <code>65000+</code>): nazwa, priorytet, protokół, port docelowy, źródła, opis; na każdym <code>Allow-SSH-From-Bastion</code> 100 TCP 22 z <code>10.0.0.0/26</code>; auth <code>Allow-Auth-GamePort</code> 110 TCP 3724; world <code>Allow-World-GamePort</code> 110 TCP 8085; db <code>Allow-MySQL-From-AppTier</code> 110 TCP 3306 z dwóch źródeł <code>10.2.1.0/24</code> i <code>10.2.2.0/24</code> (jedna reguła, pole <em>Source IP addresses</em> z dwoma wpisami)<ul>
-<li>ma wyjść: sześć reguł (nazwy co do znaku jak w portalu) w pliku tekstowym albo na kartce, gotowe do wklejenia jako tablice obiektów w bloku 3</li>
+</div></li>
+<li class="step" value="3"><label class="num"><input type="checkbox" aria-label="Krok 3: Reguły trzech NSG spisane z portalu (Inbound security rules,"> Krok 3</label>
+<div class="txt">Reguły trzech NSG spisane z portalu (<em>Inbound security rules</em>, tylko własne, bez <code>65000+</code>): nazwa, priorytet, protokół, port docelowy, źródła, opis; na każdym <code>Allow-SSH-From-Bastion</code> 100 TCP 22 z <code>10.0.0.0/26</code>; auth <code>Allow-Auth-GamePort</code> 110 TCP 3724; world <code>Allow-World-GamePort</code> 110 TCP 8085; db <code>Allow-MySQL-From-AppTier</code> 110 TCP 3306 z dwóch źródeł <code>10.2.1.0/24</code> i <code>10.2.2.0/24</code> (jedna reguła, pole <em>Source IP addresses</em> z dwoma wpisami)<ul>
+<li class="done"><span class="kind">Ma wyjść</span> sześć reguł (nazwy co do znaku jak w portalu) w pliku tekstowym albo na kartce, gotowe do wklejenia jako tablice obiektów w bloku 3</li>
 </ul>
-</li>
-</ul>
+</div></li>
+</ol>
 <h2 id="blok-2-moduły-z-copilota-i-starter-25-min">Blok 2: moduły z Copilota i starter (25 min)</h2>
-<ul>
-<li><input type="checkbox"> <strong>4.</strong> <code>modules/publicip.bicep</code> z komentarza-promptu: parametry <code>publicIpName</code>, <code>location</code>, <code>tags</code>; SKU Standard, przypisanie statyczne; wyjścia <code>publicIpId</code> i <code>ipAddress</code>; przegląd wg listy kontrolnej ze spotkania 4 → <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-3-compute/3.1-infrastructure-as-code/lab-guide-3.1.md#step-3116-create-public-ip-module">3.1.16</a><ul>
-<li>ma wyjść: <code>az bicep build</code> przechodzi; w kodzie nie ma regionu ani nazwy na sztywno</li>
+<ol class="steps">
+<li class="step" value="4"><label class="num"><input type="checkbox" aria-label="Krok 4: modules/publicip.bicep z komentarza-promptu: parametry publi"> Krok 4</label>
+<div class="txt"><code>modules/publicip.bicep</code> z komentarza-promptu: parametry <code>publicIpName</code>, <code>location</code>, <code>tags</code>; SKU Standard, przypisanie statyczne; wyjścia <code>publicIpId</code> i <code>ipAddress</code>; przegląd wg listy kontrolnej ze spotkania 4<ul>
+<li class="done"><span class="kind">Ma wyjść</span> <code>az bicep build</code> przechodzi; w kodzie nie ma regionu ani nazwy na sztywno</li>
+<li class="ref"><span class="kind">Instrukcja</span> <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-3-compute/3.1-infrastructure-as-code/lab-guide-3.1.md#step-3116-create-public-ip-module">3.1.16</a></li>
 </ul>
-</li>
-<li><input type="checkbox"> <strong>5.</strong> <code>modules/loadbalancer.bicep</code> z komentarza-promptu: <code>namePrefix</code>, <code>publicIpId</code>, tablice <code>backendPools</code>, <code>healthProbes</code>, <code>lbRules</code>, <code>outboundRules</code>; frontend z podanego adresu; przegląd: nazwy <code>${namePrefix}-lb</code>, <code>-lb-frontend</code>; w każdej regule równoważenia <code>disableOutboundSnat: true</code> (lab to już ustawia; ze SNAT obok reguły wychodzącej Azure odrzuci wdrożenie) i <code>enableTcpReset: true</code>, jak w portalu na spotkaniu 3; reguła wychodząca z <code>protocol</code>, <code>allocatedOutboundPorts</code>, <code>idleTimeoutInMinutes</code>, <code>enableTcpReset</code> i pulą podaną po nazwie. Gdybyś wkleił moduł z labu: czyta <code>probe.probeThreshold</code> bez wartości domyślnej, więc przy <code>main.bicep</code> z kursu dopisz w sondzie <code>probeThreshold: 1</code> albo zostań przy własnym module → <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-3-compute/3.1-infrastructure-as-code/lab-guide-3.1.md#step-3113-create-load-balancer-module">3.1.13</a><ul>
-<li>ma wyjść: <code>az bicep build</code> przechodzi; moduł nie tworzy adresu IP, tylko go używa</li>
+</div></li>
+<li class="step" value="5"><label class="num"><input type="checkbox" aria-label="Krok 5: modules/loadbalancer.bicep z komentarza-promptu: namePrefix,"> Krok 5</label>
+<div class="txt"><code>modules/loadbalancer.bicep</code> z komentarza-promptu: <code>namePrefix</code>, <code>publicIpId</code>, tablice <code>backendPools</code>, <code>healthProbes</code>, <code>lbRules</code>, <code>outboundRules</code>; frontend z podanego adresu; przegląd: nazwy <code>${namePrefix}-lb</code>, <code>-lb-frontend</code>; w każdej regule równoważenia <code>disableOutboundSnat: true</code> (lab to już ustawia; ze SNAT obok reguły wychodzącej Azure odrzuci wdrożenie) i <code>enableTcpReset: true</code>, jak w portalu na spotkaniu 3; reguła wychodząca z <code>protocol</code>, <code>allocatedOutboundPorts</code>, <code>idleTimeoutInMinutes</code>, <code>enableTcpReset</code> i pulą podaną po nazwie. Gdybyś wkleił moduł z labu: czyta <code>probe.probeThreshold</code> bez wartości domyślnej, więc przy <code>main.bicep</code> z kursu dopisz w sondzie <code>probeThreshold: 1</code> albo zostań przy własnym module<ul>
+<li class="done"><span class="kind">Ma wyjść</span> <code>az bicep build</code> przechodzi; moduł nie tworzy adresu IP, tylko go używa</li>
+<li class="ref"><span class="kind">Instrukcja</span> <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-3-compute/3.1-infrastructure-as-code/lab-guide-3.1.md#step-3113-create-load-balancer-module">3.1.13</a></li>
 </ul>
-</li>
-<li><input type="checkbox"> <strong>6.</strong> Starter od prowadzącego: <a href="starter/modules/dns.bicep">dns.bicep</a> i <a href="starter/modules/peering.bicep">peering.bicep</a> do folderu <code>modules/</code>, przegląd wg <a href="starter/README.md">README startera</a>, <code>az bicep build</code> na obu<ul>
-<li>ma wyjść: sześć modułów w <code>modules/</code>; wiesz, skąd <code>dns.bicep</code> weźmie adres dla rekordu <code>play</code> i dlaczego <code>peering.bicep</code> wywołasz dwa razy</li>
+</div></li>
+<li class="step" value="6"><label class="num"><input type="checkbox" aria-label="Krok 6: Starter od prowadzącego: dns.bicep i peering.bicep do folder"> Krok 6</label>
+<div class="txt">Starter od prowadzącego: <a href="starter/modules/dns.bicep">dns.bicep</a> i <a href="starter/modules/peering.bicep">peering.bicep</a> do folderu <code>modules/</code>, przegląd wg <a href="starter/README.md">README startera</a>, <code>az bicep build</code> na obu<ul>
+<li class="done"><span class="kind">Ma wyjść</span> sześć modułów w <code>modules/</code>; wiesz, skąd <code>dns.bicep</code> weźmie adres dla rekordu <code>play</code> i dlaczego <code>peering.bicep</code> wywołasz dwa razy</li>
 </ul>
-</li>
-</ul>
+</div></li>
+</ol>
 <h2 id="blok-3-mainbicep-i-parametry-40-min">Blok 3: main.bicep i parametry (40 min)</h2>
-<ul>
-<li><input type="checkbox"> <strong>7.</strong> <code>main.bicep</code>: <code>targetScope = &#39;subscription&#39;</code>, parametry <code>location</code>, <code>project</code>, <code>owner</code>, <code>hubVnetAddressPrefix</code>, <code>prodVnetAddressPrefix</code>; zmienne z tagami (<code>Environment</code> inny dla huba i prod); dwie grupy zasobów <code>platform-skycraft-swc-rg</code> i <code>prod-skycraft-swc-rg</code> z tagami (policy ze spotkania 2 wymaga <code>Environment</code>) → <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-3-compute/3.1-infrastructure-as-code/lab-guide-3.1.md#step-3115-create-main-bicep-template">3.1.15</a><ul>
-<li>ma wyjść: <code>az bicep build --file main.bicep</code> przechodzi; dwie grupy, zero modułów</li>
+<ol class="steps">
+<li class="step" value="7"><label class="num"><input type="checkbox" aria-label="Krok 7: main.bicep: targetScope = &#39;subscription&#39;, parametry "> Krok 7</label>
+<div class="txt"><code>main.bicep</code>: <code>targetScope = &#39;subscription&#39;</code>, parametry <code>location</code>, <code>project</code>, <code>owner</code>, <code>hubVnetAddressPrefix</code>, <code>prodVnetAddressPrefix</code>; zmienne z tagami (<code>Environment</code> inny dla huba i prod); dwie grupy zasobów <code>platform-skycraft-swc-rg</code> i <code>prod-skycraft-swc-rg</code> z tagami (policy ze spotkania 2 wymaga <code>Environment</code>)<ul>
+<li class="done"><span class="kind">Ma wyjść</span> <code>az bicep build --file main.bicep</code> przechodzi; dwie grupy, zero modułów</li>
+<li class="ref"><span class="kind">Instrukcja</span> <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-3-compute/3.1-infrastructure-as-code/lab-guide-3.1.md#step-3115-create-main-bicep-template">3.1.15</a></li>
 </ul>
-</li>
-<li><input type="checkbox"> <strong>8.</strong> Moduły sieci i NSG: <code>hubVnet</code> ze <code>scope: platformRg</code>; <code>authNsg</code>, <code>worldNsg</code>, <code>dbNsg</code> z regułami z bloku 1 i <code>scope: prodRg</code>; <code>prodVnet</code> z czterema podsieciami, <code>nsgId</code> z wyjść trzech NSG na Auth, World i Database, AppService bez NSG, za to z delegacją ustawioną na spotkaniu 3 (w tablicy podsieci pole <code>delegation</code> z wartością <code>Microsoft.Web/serverFarms</code>; moduł z labu 3.1.11 je obsługuje, a jeśli Twój nie, dopisz; <code>- properties.delegations</code> w what-if to prawdziwa różnica, nie szum); sprawdź, że <code>modules/network.bicep</code> ma wyjście <code>vnetName</code> (moduł peeringu bierze z niego nazwę sieci), jeśli nie, dopisz; sprawdź, że ten sam moduł ma w podsieci <code>defaultOutboundAccess: false</code> (moduł z labu 3.1.11 już ją ma): portal tworzy podsieci prywatne, a bez tej linii load game postawi podsieci prod bez tej właściwości, czyli nieprywatne  → <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-3-compute/3.1-infrastructure-as-code/lab-guide-3.1.md#step-3115-create-main-bicep-template">3.1.15</a><ul>
-<li>ma wyjść: build przechodzi; w <code>prodVnet</code> nie ma <code>dependsOn</code>, zależność idzie przez <code>authNsg.outputs.nsgId</code></li>
+</div></li>
+<li class="step" value="8"><label class="num"><input type="checkbox" aria-label="Krok 8: Moduły sieci i NSG: hubVnet ze scope: platformRg; authNsg, w"> Krok 8</label>
+<div class="txt">Moduły sieci i NSG: <code>hubVnet</code> ze <code>scope: platformRg</code>; <code>authNsg</code>, <code>worldNsg</code>, <code>dbNsg</code> z regułami z bloku 1 i <code>scope: prodRg</code>; <code>prodVnet</code> z czterema podsieciami, <code>nsgId</code> z wyjść trzech NSG na Auth, World i Database, AppService bez NSG, za to z delegacją ustawioną na spotkaniu 3 (w tablicy podsieci pole <code>delegation</code> z wartością <code>Microsoft.Web/serverFarms</code>; moduł z labu 3.1.11 je obsługuje, a jeśli Twój nie, dopisz; <code>- properties.delegations</code> w what-if to prawdziwa różnica, nie szum); sprawdź, że <code>modules/network.bicep</code> ma wyjście <code>vnetName</code> (moduł peeringu bierze z niego nazwę sieci), jeśli nie, dopisz; sprawdź, że ten sam moduł ma w podsieci <code>defaultOutboundAccess: false</code> (moduł z labu 3.1.11 już ją ma): portal tworzy podsieci prywatne, a bez tej linii load game postawi podsieci prod bez tej właściwości, czyli nieprywatne <ul>
+<li class="done"><span class="kind">Ma wyjść</span> build przechodzi; w <code>prodVnet</code> nie ma <code>dependsOn</code>, zależność idzie przez <code>authNsg.outputs.nsgId</code></li>
+<li class="ref"><span class="kind">Instrukcja</span> <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-3-compute/3.1-infrastructure-as-code/lab-guide-3.1.md#step-3115-create-main-bicep-template">3.1.15</a></li>
 </ul>
-</li>
-<li><input type="checkbox"> <strong>9.</strong> Reszta modułów: <code>hubToProd</code> i <code>prodToHub</code> (peering, każdy w innym <code>scope:</code>; w <code>prodToHub</code> dopisz <code>dependsOn: [hubToProd]</code>, bo dwie strony peeringu zapisywane równolegle mogą się zderzyć), <code>lbPip</code>, <code>lb</code> z <code>lbPip.outputs.publicIpId</code>, pulami <code>-lb-be-world</code> i <code>-lb-be-outbound</code> i regułą wychodzącą <code>-lb-outbound</code> (wartości z kroku 12 spotkania 3), <code>dns</code> z <code>lbPip.outputs.ipAddress</code> i ID obu sieci; wyjścia szablonu: <code>playFqdn</code>, <code>publicIp</code>, <code>hubVnetId</code>, <code>prodVnetId</code> → <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-3-compute/3.1-infrastructure-as-code/lab-guide-3.1.md#step-3115-create-main-bicep-template">3.1.15</a><ul>
-<li>ma wyjść: build przechodzi; dziesięć wywołań modułów, każde z <code>name</code> i <code>scope:</code></li>
+</div></li>
+<li class="step" value="9"><label class="num"><input type="checkbox" aria-label="Krok 9: Reszta modułów: hubToProd i prodToHub (peering, każdy w inny"> Krok 9</label>
+<div class="txt">Reszta modułów: <code>hubToProd</code> i <code>prodToHub</code> (peering, każdy w innym <code>scope:</code>; w <code>prodToHub</code> dopisz <code>dependsOn: [hubToProd]</code>, bo dwie strony peeringu zapisywane równolegle mogą się zderzyć), <code>lbPip</code>, <code>lb</code> z <code>lbPip.outputs.publicIpId</code>, pulami <code>-lb-be-world</code> i <code>-lb-be-outbound</code> i regułą wychodzącą <code>-lb-outbound</code> (wartości z kroku 12 spotkania 3), <code>dns</code> z <code>lbPip.outputs.ipAddress</code> i ID obu sieci; wyjścia szablonu: <code>playFqdn</code>, <code>publicIp</code>, <code>hubVnetId</code>, <code>prodVnetId</code><ul>
+<li class="done"><span class="kind">Ma wyjść</span> build przechodzi; dziesięć wywołań modułów, każde z <code>name</code> i <code>scope:</code></li>
+<li class="ref"><span class="kind">Instrukcja</span> <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-3-compute/3.1-infrastructure-as-code/lab-guide-3.1.md#step-3115-create-main-bicep-template">3.1.15</a></li>
 </ul>
-</li>
-<li><input type="checkbox"> <strong>10.</strong> <code>prod.bicepparam</code> (<code>using &#39;./main.bicep&#39;</code>, <code>owner</code> = Twój login) i <code>az deployment sub validate --location swedencentral --template-file main.bicep --parameters prod.bicepparam</code> → <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-3-compute/3.1-infrastructure-as-code/lab-guide-3.1.md#step-3114-create-parameter-files">3.1.14</a> · <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-3-compute/3.1-infrastructure-as-code/lab-guide-3.1.md#step-3117-validate-bicep-template">3.1.17</a><ul>
-<li>ma wyjść: <code>provisioningState: Succeeded</code> w wyniku walidacji; nic jeszcze nie powstało</li>
+</div></li>
+<li class="step" value="10"><label class="num"><input type="checkbox" aria-label="Krok 10: prod.bicepparam (using &#39;./main.bicep&#39;, owner = Twój "> Krok 10</label>
+<div class="txt"><code>prod.bicepparam</code> (<code>using &#39;./main.bicep&#39;</code>, <code>owner</code> = Twój login) i <code>az deployment sub validate --location swedencentral --template-file main.bicep --parameters prod.bicepparam</code><ul>
+<li class="done"><span class="kind">Ma wyjść</span> <code>provisioningState: Succeeded</code> w wyniku walidacji; nic jeszcze nie powstało</li>
+<li class="ref"><span class="kind">Instrukcja</span> <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-3-compute/3.1-infrastructure-as-code/lab-guide-3.1.md#step-3114-create-parameter-files">3.1.14</a> · <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-3-compute/3.1-infrastructure-as-code/lab-guide-3.1.md#step-3117-validate-bicep-template">3.1.17</a></li>
 </ul>
-</li>
-</ul>
+</div></li>
+</ol>
 <h2 id="blok-4-prod-pod-kontrolą-kodu-przez-existing-35-min">Blok 4: prod pod kontrolą kodu przez existing (35 min)</h2>
-<ul>
-<li><input type="checkbox"> <strong>11.</strong> <code>az deployment sub what-if --location swedencentral --template-file main.bicep --parameters prod.bicepparam</code> na żywą subskrypcję; czytanie wyniku zasób po zasobie i poprawianie kodu (nazwy, tagi, TTL, nazwy linków), aż zostanie tylko szum → <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-3-compute/3.1-infrastructure-as-code/lab-guide-3.1.md#step-3118-preview-changes-with-what-if">3.1.18</a><ul>
-<li>ma wyjść: <em>Create</em> dla <code>prod-skycraft-swc-lb-pip</code> i <code>prod-skycraft-swc-lb</code>; <em>NoChange</em> dla grup, stref, linków i trzech NSG; <em>Modify</em> na rekordzie <code>play</code> z <code>[reference(...)]</code> po prawej (adres z wyjścia modułu) oraz na obu sieciach i obu peeringach wyłącznie liniami <code>-</code> z właściwościami, których nie pisałeś (<code>peeringSyncLevel</code>, <code>remoteAddressSpace</code>), a w podsieciach <code>- addressPrefixes</code> i <code>+ addressPrefix</code> z tym samym zakresem i <code>- encryption</code> na sieci, bo portal zapisuje zakres jako listę: to szum. Sprawdź też minusy na właściwościach zapisywalnych: <code>- properties.serviceEndpoints</code> oznacza rzeczywistą zmianę. Sam <code>-</code> ani <code>=&gt;</code> nie rozstrzyga, czy to szum</li>
+<ol class="steps">
+<li class="step" value="11"><label class="num"><input type="checkbox" aria-label="Krok 11: az deployment sub what-if --location swedencentral --templat"> Krok 11</label>
+<div class="txt"><code>az deployment sub what-if --location swedencentral --template-file main.bicep --parameters prod.bicepparam</code> na żywą subskrypcję; czytanie wyniku zasób po zasobie i poprawianie kodu (nazwy, tagi, TTL, nazwy linków), aż zostanie tylko szum<ul>
+<li class="done"><span class="kind">Ma wyjść</span> <em>Create</em> dla <code>prod-skycraft-swc-lb-pip</code> i <code>prod-skycraft-swc-lb</code>; <em>NoChange</em> dla grup, stref, linków i trzech NSG; <em>Modify</em> na rekordzie <code>play</code> z <code>[reference(...)]</code> po prawej (adres z wyjścia modułu) oraz na obu sieciach i obu peeringach wyłącznie liniami <code>-</code> z właściwościami, których nie pisałeś (<code>peeringSyncLevel</code>, <code>remoteAddressSpace</code>), a w podsieciach <code>- addressPrefixes</code> i <code>+ addressPrefix</code> z tym samym zakresem i <code>- encryption</code> na sieci, bo portal zapisuje zakres jako listę: to szum. Sprawdź też minusy na właściwościach zapisywalnych: <code>- properties.serviceEndpoints</code> oznacza rzeczywistą zmianę. Sam <code>-</code> ani <code>=&gt;</code> nie rozstrzyga, czy to szum</li>
+<li class="ref"><span class="kind">Instrukcja</span> <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-3-compute/3.1-infrastructure-as-code/lab-guide-3.1.md#step-3118-preview-changes-with-what-if">3.1.18</a></li>
 </ul>
-</li>
-<li><input type="checkbox"> <strong>12.</strong> <code>az deployment sub create --name skycraft-adopt-$(Get-Date -Format yyyyMMdd-HHmm) --location swedencentral --template-file main.bicep --parameters prod.bicepparam --confirm-with-what-if</code>; potwierdzenie <code>y</code>; postęp przez <code>az deployment sub show --name &lt;nazwa&gt; --query properties.provisioningState</code> → <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-3-compute/3.1-infrastructure-as-code/lab-guide-3.1.md#step-3119-deploy-bicep-template">3.1.19</a> · <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-3-compute/3.1-infrastructure-as-code/lab-guide-3.1.md#step-3120-monitor-deployment-progress">3.1.20</a><ul>
-<li>ma wyjść: <code>Succeeded</code> po 2-4 minutach</li>
+</div></li>
+<li class="step" value="12"><label class="num"><input type="checkbox" aria-label="Krok 12: az deployment sub create --name skycraft-adopt-$(Get-Date -F"> Krok 12</label>
+<div class="txt"><code>az deployment sub create --name skycraft-adopt-$(Get-Date -Format yyyyMMdd-HHmm) --location swedencentral --template-file main.bicep --parameters prod.bicepparam --confirm-with-what-if</code>; potwierdzenie <code>y</code>; postęp przez <code>az deployment sub show --name &lt;nazwa&gt; --query properties.provisioningState</code><ul>
+<li class="done"><span class="kind">Ma wyjść</span> <code>Succeeded</code> po 2-4 minutach</li>
+<li class="ref"><span class="kind">Instrukcja</span> <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-3-compute/3.1-infrastructure-as-code/lab-guide-3.1.md#step-3119-deploy-bicep-template">3.1.19</a> · <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-3-compute/3.1-infrastructure-as-code/lab-guide-3.1.md#step-3120-monitor-deployment-progress">3.1.20</a></li>
 </ul>
-</li>
-<li><input type="checkbox"> <strong>13.</strong> Weryfikacja: w portalu <code>prod-skycraft-swc-rg</code> ma znów publiczny adres IP i load balancer, rekord <code>play</code> w <code>skycraft.example.com</code> wskazuje na nowy adres; <code>az deployment sub show --name &lt;nazwa&gt; --query properties.outputs</code> → <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-3-compute/3.1-infrastructure-as-code/lab-guide-3.1.md#step-3121-verify-deployed-resources">3.1.21</a> · <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-3-compute/3.1-infrastructure-as-code/lab-guide-3.1.md#step-3122-view-deployment-outputs">3.1.22</a><ul>
-<li>ma wyjść: <code>playFqdn</code> i <code>publicIp</code> w wyjściach zgadzają się z portalem</li>
+</div></li>
+<li class="step" value="13"><label class="num"><input type="checkbox" aria-label="Krok 13: Weryfikacja: w portalu prod-skycraft-swc-rg ma znów publiczn"> Krok 13</label>
+<div class="txt">Weryfikacja: w portalu <code>prod-skycraft-swc-rg</code> ma znów publiczny adres IP i load balancer, rekord <code>play</code> w <code>skycraft.example.com</code> wskazuje na nowy adres; <code>az deployment sub show --name &lt;nazwa&gt; --query properties.outputs</code><ul>
+<li class="done"><span class="kind">Ma wyjść</span> <code>playFqdn</code> i <code>publicIp</code> w wyjściach zgadzają się z portalem</li>
+<li class="ref"><span class="kind">Instrukcja</span> <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-3-compute/3.1-infrastructure-as-code/lab-guide-3.1.md#step-3121-verify-deployed-resources">3.1.21</a> · <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-3-compute/3.1-infrastructure-as-code/lab-guide-3.1.md#step-3122-view-deployment-outputs">3.1.22</a></li>
 </ul>
-</li>
-</ul>
+</div></li>
+</ol>
 <h2 id="blok-5-pierwszy-save-game-35-min">Blok 5: pierwszy save game (35 min)</h2>
-<ul>
-<li><input type="checkbox"> <strong>14.</strong> <strong>Z kroku 3.1.24 labu nie uruchamiasz żadnego polecenia</strong>, ani <code>Remove-LabResource.ps1</code>, ani <code>Deploy-Bicep.ps1</code>: kasują i stawiają więcej niż <code>prod</code>. <code>save-game.ps1</code> wg wzorca z sekcji „Skrypty save game i load game” poniżej: kasuje link strefy prywatnej do prod, kasuje grupę prod, wypisuje, co zostało; w portalu grupa <code>prod-skycraft-swc-rg</code> w stanie <em>Deleting</em>, potem znika; hub i strefy zostają → <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-3-compute/3.1-infrastructure-as-code/lab-guide-3.1.md#step-3124-clean-up-optional">3.1.24</a> · <a href="https://learn.microsoft.com/en-us/cli/azure/network/private-dns/link/vnet">MS Learn: az network private-dns link vnet</a><ul>
-<li>ma wyjść: <code>az group list</code> nie pokazuje już <code>prod-skycraft-swc-rg</code> (zostają <code>platform-skycraft-swc-rg</code>, <code>dev-skycraft-swc-rg</code> ze spotkania 2, pusta albo z siecią dev z side questu 2 spotkania 3, i <code>NetworkWatcherRG</code>; alert Advisora i grupa akcji z side questu 3 spotkania 2 leżały w prod i zniknęły razem z nią); strefa <code>skycraft.internal</code> ma jeden link; blokady na sieci huba i strefie publicznej stoją nietknięte</li>
+<ol class="steps">
+<li class="step" value="14"><label class="num"><input type="checkbox" aria-label="Krok 14: Z kroku 3.1.24 labu nie uruchamiasz żadnego polecenia, ani R"> Krok 14</label>
+<div class="txt"><strong>Z kroku 3.1.24 labu nie uruchamiasz żadnego polecenia</strong>, ani <code>Remove-LabResource.ps1</code>, ani <code>Deploy-Bicep.ps1</code>: kasują i stawiają więcej niż <code>prod</code>. <code>save-game.ps1</code> wg wzorca z sekcji „Skrypty save game i load game” poniżej: kasuje link strefy prywatnej do prod, kasuje grupę prod, wypisuje, co zostało; w portalu grupa <code>prod-skycraft-swc-rg</code> w stanie <em>Deleting</em>, potem znika; hub i strefy zostają<ul>
+<li class="done"><span class="kind">Ma wyjść</span> <code>az group list</code> nie pokazuje już <code>prod-skycraft-swc-rg</code> (zostają <code>platform-skycraft-swc-rg</code>, <code>dev-skycraft-swc-rg</code> ze spotkania 2, pusta albo z siecią dev z side questu 2 spotkania 3, i <code>NetworkWatcherRG</code>; alert Advisora i grupa akcji z side questu 3 spotkania 2 leżały w prod i zniknęły razem z nią); strefa <code>skycraft.internal</code> ma jeden link; blokady na sieci huba i strefie publicznej stoją nietknięte</li>
+<li class="ref"><span class="kind">Instrukcja</span> <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-3-compute/3.1-infrastructure-as-code/lab-guide-3.1.md#step-3124-clean-up-optional">3.1.24</a> · <a href="https://learn.microsoft.com/en-us/cli/azure/network/private-dns/link/vnet">MS Learn: az network private-dns link vnet</a></li>
 </ul>
-</li>
-<li><input type="checkbox"> <strong>15.</strong> <code>load-game.ps1</code> wg wzorca; uruchomienie; porównanie listy zasobów prod ze zrzutem <em>Network Watcher → Topology</em> ze spotkania 3 → <a href="https://learn.microsoft.com/en-us/cli/azure/deployment/sub">MS Learn: az deployment sub</a><ul>
-<li>ma wyjść: prod wrócił z siecią, trzema NSG, publicznym adresem IP, load balancerem i peeringiem; publiczny adres jest inny niż przed save game, rekord <code>play</code> wskazuje na nowy; peering <code>hub-to-prod</code> w hubie znów <em>Connected</em></li>
+</div></li>
+<li class="step" value="15"><label class="num"><input type="checkbox" aria-label="Krok 15: load-game.ps1 wg wzorca; uruchomienie; porównanie listy zaso"> Krok 15</label>
+<div class="txt"><code>load-game.ps1</code> wg wzorca; uruchomienie; porównanie listy zasobów prod ze zrzutem <em>Network Watcher → Topology</em> ze spotkania 3<ul>
+<li class="done"><span class="kind">Ma wyjść</span> prod wrócił z siecią, trzema NSG, publicznym adresem IP, load balancerem i peeringiem; publiczny adres jest inny niż przed save game, rekord <code>play</code> wskazuje na nowy; peering <code>hub-to-prod</code> w hubie znów <em>Connected</em></li>
+<li class="ref"><span class="kind">Instrukcja</span> <a href="https://learn.microsoft.com/en-us/cli/azure/deployment/sub">MS Learn: az deployment sub</a></li>
 </ul>
-</li>
-<li><input type="checkbox"> <strong>16.</strong> <code>README.md</code> z sekcją „Save / load game” (dwa polecenia i co po nich zostaje), <code>git add -A</code>, commit, <code>git push</code><ul>
-<li>ma wyjść: repozytorium na GitHubie ma <code>main.bicep</code>, <code>prod.bicepparam</code>, sześć modułów i oba skrypty</li>
+</div></li>
+<li class="step" value="16"><label class="num"><input type="checkbox" aria-label="Krok 16: README.md z sekcją „Save / load game” (dwa polecenia i co po"> Krok 16</label>
+<div class="txt"><code>README.md</code> z sekcją „Save / load game” (dwa polecenia i co po nich zostaje), <code>git add -A</code>, commit, <code>git push</code><ul>
+<li class="done"><span class="kind">Ma wyjść</span> repozytorium na GitHubie ma <code>main.bicep</code>, <code>prod.bicepparam</code>, sześć modułów i oba skrypty</li>
 </ul>
-</li>
-</ul>
+</div></li>
+</ol>
 <h2 id="czego-z-labów-nie-robisz">Czego z labów nie robisz</h2>
 <p>Kroki poniżej mijasz świadomie. Jeśli lab guide każe Ci coś zrobić, a nie ma tego na liście wyżej, to jest to jeden z nich.</p>
 <ul>
@@ -988,7 +1158,7 @@ pre {
 <li><input type="checkbox"> Jeśli coś się wysypało: <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-3-compute/3.1-infrastructure-as-code/lab-guide-3.1.md#-troubleshooting">Troubleshooting labu 3.1</a></li>
 </ul>
 
-<nav class="pagenav bottom"><a href="../04/prolog.html">← Spotkanie 4: Warsztat rzemieślnika I</a><a href="../index.html">Strona główna</a><a href="../06/prolog.html">Spotkanie 6: Serwer gry →</a></nav>
+<nav class="pagenav bottom" aria-label="Sąsiednie spotkania"><a href="../04/prolog.html">← Spotkanie 4: Warsztat rzemieślnika I</a><a href="../index.html">Strona główna</a><a href="../06/prolog.html">Spotkanie 6: Serwer gry →</a></nav>
 <div class="sig"><div><div class="sig-name">Marcin Biszczanik</div><div class="sig-motto">Złożone systemy. Ludzki język.</div></div><a class="sig-url" href="https://www.linkedin.com/in/marcin-biszczanik">in/marcin-biszczanik</a></div>
 </main><script>(() => {
   const button = document.querySelector('.theme-toggle');
@@ -1022,4 +1192,58 @@ pre {
     }
     setTimeout(() => (button.textContent = 'Kopiuj'), 2000);
   });
-}</script></body></html>
+}</script><script>(function page() {
+  // Tabela, która się przewija, musi dać się przewinąć z klawiatury.
+  for (const table of document.querySelectorAll('table')) {
+    if (table.scrollWidth > table.clientWidth) table.tabIndex = 0;
+  }
+  const toc = document.querySelector('details.toc');
+  if (toc && matchMedia('(max-width: 600px)').matches) toc.open = false;
+
+  const boxes = [...document.querySelectorAll('main input[type="checkbox"]')];
+  if (!boxes.length) return;
+
+  // Kluczem jest treść pozycji bez numeru: nowy krok w środku trasy nie przenosi odhaczeń na inne.
+  const keys = boxes.map((box) => {
+    const li = box.closest('li');
+    const own = (li.querySelector(':scope > .txt') ?? li).cloneNode(true);
+    own.querySelectorAll('ul, ol').forEach((list) => list.remove());
+    const text = own.textContent.trim().replace(/\s+/g, ' ');
+    if (!box.closest('.num')) box.setAttribute('aria-label', text.slice(0, 80));
+    return text;
+  });
+  const store = `skycraft-done:${location.pathname}`;
+  let done = [];
+  try { done = JSON.parse(localStorage.getItem(store)) ?? []; } catch {}
+  boxes.forEach((box, i) => (box.checked = done.includes(keys[i])));
+
+  const steps = boxes.filter((box) => box.closest('.num'));
+  const headings = [...document.querySelectorAll('h2[id^="blok-"]')];
+  const bar = document.createElement('div');
+  bar.className = 'progress';
+  bar.innerHTML = '<span></span><button type="button">Spis treści</button><button type="button">Wyczyść</button>';
+  const [status, contents, clear] = bar.children;
+  const render = () => {
+    const current = headings.filter((h) => h.getBoundingClientRect().top < innerHeight / 3).pop();
+    const count = steps.length ? `Kroki: ${steps.filter((b) => b.checked).length}/${steps.length}` : 'Postęp';
+    status.textContent = current ? `${current.textContent.split(':')[0]} · ${count}` : count;
+  };
+  const save = () => {
+    try { localStorage.setItem(store, JSON.stringify(keys.filter((_, i) => boxes[i].checked))); } catch {}
+    render();
+  };
+  document.addEventListener('change', (e) => boxes.includes(e.target) && save());
+  contents.addEventListener('click', () => {
+    if (!toc) return scrollTo(0, 0);
+    toc.open = true;
+    toc.scrollIntoView();
+  });
+  clear.addEventListener('click', () => {
+    if (!confirm('Usunąć wszystkie odhaczenia na tej stronie?')) return;
+    boxes.forEach((box) => (box.checked = false));
+    save();
+  });
+  (headings[0] ?? boxes[0].closest('ul, ol')).before(bar);
+  addEventListener('scroll', render, { passive: true });
+  render();
+})();</script></body></html>

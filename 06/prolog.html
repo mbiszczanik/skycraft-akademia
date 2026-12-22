@@ -16,6 +16,7 @@
   --sc-paper: #f2efe9;
   --sc-sky: #dde6f2;
   --sc-accent: #1d4ed8;
+  --sc-ok: #0b6b45;
   /* Tylko diagramy: obrys węzła i tekst na wyróżnieniu w kolorze akcentu. */
   --sc-node-line: #b9b0a0;
   --sc-invert: #ffffff;
@@ -38,6 +39,7 @@
     --sc-paper: #0e0e0f;
     --sc-sky: #0d1426;
     --sc-accent: #60a5fa;
+    --sc-ok: #4ade80;
     --sc-node-line: rgba(255, 255, 255, 0.3);
     --sc-invert: #0e0e0f;
   }
@@ -58,6 +60,7 @@
     --sc-paper: #0e0e0f;
     --sc-sky: #0d1426;
     --sc-accent: #60a5fa;
+    --sc-ok: #4ade80;
     --sc-node-line: rgba(255, 255, 255, 0.3);
     --sc-invert: #0e0e0f;
   }
@@ -381,6 +384,8 @@ details[open] > summary {
 }
 
 .pagenav a {
+  display: inline-block;
+  min-height: 24px;
   color: var(--sc-meta);
   text-decoration-color: var(--sc-rule);
 }
@@ -426,6 +431,7 @@ details[open] > summary {
   background: none;
   border: 0;
   padding: 0;
+  min-height: 24px;
   cursor: pointer;
 }
 
@@ -452,6 +458,8 @@ details[open] > summary {
   text-transform: uppercase;
   color: var(--sc-meta);
   margin-bottom: 0.4em;
+  cursor: pointer;
+  min-height: 24px;
 }
 
 .toc ul {
@@ -460,6 +468,12 @@ details[open] > summary {
   list-style: none;
   columns: 2;
   column-gap: 2em;
+}
+
+@media (max-width: 600px) {
+  .toc ul {
+    columns: 1;
+  }
 }
 
 .toc li {
@@ -500,6 +514,128 @@ details[open] > summary {
   color: var(--sc-soft);
 }
 
+/* Karty kroków quest logu (scripts/lib/queststep.mjs). */
+ol.steps {
+  list-style: none;
+  padding: 0;
+}
+
+ol.steps > li.step {
+  border: 1px solid var(--sc-rule);
+  border-left: 3px solid var(--sc-accent);
+  padding: 18px 20px;
+  margin: 0 0 18px;
+}
+
+ol.steps > li.step:has(.num input:checked) {
+  border-left-color: var(--sc-ok);
+}
+
+.step .num {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-family: var(--sc-mono);
+  font-size: 15px;
+  color: var(--sc-accent);
+}
+
+.step .num input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--sc-ok);
+}
+
+.step table {
+  font-size: 16px;
+}
+
+.step li.done,
+.step li.ref,
+.step li.tip {
+  padding-left: 0;
+}
+
+.step li.done::before,
+.step li.ref::before,
+.step li.tip::before {
+  content: none;
+}
+
+.step .kind {
+  display: block;
+  font-family: var(--sc-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sc-meta);
+}
+
+.step li.done {
+  border-left: 3px solid var(--sc-ok);
+  background: color-mix(in srgb, var(--sc-ok) 9%, transparent);
+  padding: 10px 14px;
+  color: var(--sc-ink);
+  font-size: 16px;
+}
+
+.step li.done .kind {
+  color: var(--sc-ok);
+}
+
+.step li.ref {
+  font-size: 15px;
+  color: var(--sc-soft);
+}
+
+.step li.ref .kind {
+  display: inline;
+  margin-right: 8px;
+}
+
+.step :not(pre) > code {
+  background: color-mix(in srgb, var(--sc-accent) 12%, transparent);
+  color: var(--sc-ink);
+  padding: 1px 5px;
+}
+
+/* Pasek postępu (scripts/lib/pagescript.mjs). */
+.progress {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 0;
+  background: var(--sc-paper);
+  border-bottom: 1px solid var(--sc-rule);
+  font-family: var(--sc-mono);
+  font-size: 13px;
+  color: var(--sc-ink);
+}
+
+.progress span {
+  margin-right: auto;
+}
+
+.progress button {
+  font: inherit;
+  min-height: 28px;
+  color: var(--sc-accent);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+h2,
+ol.steps > li.step {
+  scroll-margin-top: 52px;
+}
+
 /* Druk (Ctrl+P): papier bez gradientu, pełna szerokość, bez podpisu; checkboxy zostają do odhaczania długopisem. */
 @page {
   margin: 18mm 16mm;
@@ -516,6 +652,7 @@ details[open] > summary {
 
   .pagenav,
   .toc,
+  .progress,
   .copy,
   .theme-toggle {
     display: none;
@@ -537,6 +674,10 @@ details[open] > summary {
 
   .sig {
     display: none;
+  }
+
+  ol.steps > li.step {
+    break-inside: auto;
   }
 
   h1 {
@@ -587,8 +728,8 @@ pre {
 </style></head>
 <body><main><div class="eyebrow"><a href="../index.html">SkyCraft: Akademia Chmury</a><button type="button" class="theme-toggle" hidden>Ciemny</button></div>
 <h1 id="prolog-spotkania-6-serwer-gry">Prolog spotkania 6: Serwer gry</h1>
-<nav class="pagenav"><a href="../index.html">Strona główna</a><span class="sep">›</span><span>Spotkanie 6: Serwer gry</span><span class="sep">›</span><span class="current">Prolog</span><span class="sep">·</span><a href="quest-log.html">Quest log</a></nav>
-<nav class="toc"><div class="toc-title">Na tej stronie</div><ul><li><a href="#1-maszyna-wirtualna-i-jej-części-co-kupujesz-gdy-klikasz-create">1. Maszyna wirtualna i jej części: co kupujesz, gdy klikasz Create</a></li><li><a href="#2-wejście-bez-otwartego-portu-run-command-i-klucz-w-azure">2. Wejście bez otwartego portu: Run Command i klucz w Azure</a></li><li><a href="#3-serwer-za-load-balancerem-droga-pakietu-gracza">3. Serwer za load balancerem: droga pakietu gracza</a></li><li><a href="#4-auto-shutdown-i-koszt-działającej-maszyny">4. Auto-shutdown i koszt działającej maszyny</a></li><li><a href="#5-serwer-w-kodzie-co-wraca-po-load-game">5. Serwer w kodzie: co wraca po load game</a></li><li><a href="#sprawdź-się">Sprawdź się</a></li><li><a href="#dalej-microsoft-learn">Dalej: Microsoft Learn</a></li></ul></nav>
+<nav class="pagenav" aria-label="Okruszki"><a href="../index.html">Strona główna</a><span class="sep">›</span><span>Spotkanie 6: Serwer gry</span><span class="sep">›</span><span class="current">Prolog</span><span class="sep">·</span><a href="quest-log.html">Quest log</a></nav>
+<details class="toc" open><summary class="toc-title">Na tej stronie</summary><nav aria-label="Na tej stronie"><ul><li><a href="#1-maszyna-wirtualna-i-jej-części-co-kupujesz-gdy-klikasz-create">1. Maszyna wirtualna i jej części: co kupujesz, gdy klikasz Create</a></li><li><a href="#2-wejście-bez-otwartego-portu-run-command-i-klucz-w-azure">2. Wejście bez otwartego portu: Run Command i klucz w Azure</a></li><li><a href="#3-serwer-za-load-balancerem-droga-pakietu-gracza">3. Serwer za load balancerem: droga pakietu gracza</a></li><li><a href="#4-auto-shutdown-i-koszt-działającej-maszyny">4. Auto-shutdown i koszt działającej maszyny</a></li><li><a href="#5-serwer-w-kodzie-co-wraca-po-load-game">5. Serwer w kodzie: co wraca po load game</a></li><li><a href="#sprawdź-się">Sprawdź się</a></li><li><a href="#dalej-microsoft-learn">Dalej: Microsoft Learn</a></li></ul></nav></details>
 <p>Lektura przed spotkaniem, ok. 20 minut. Czytasz przed zajęciami: quiz na początku zajęć sprawdza to, co tu przeczytasz, a slajdy na zajęciach tylko to porządkują. Wracasz tu po zajęciach, gdy coś w labie Cię zaskoczyło. Każdy koncept ma ten sam układ: co to jest, jaki problem rozwiązuje, jak działa, typowe błędy, jak sprawdza to egzamin AZ-104. Na końcu „Sprawdź się” jako próba przed quizem i linki do źródeł.</p>
 <p>Od spotkania 3 platforma ma bramę: load balancer z pustą pulą i rekord <code>play</code>, który na nic nie wskazywał. Od spotkania 5 ma ciało w kodzie. Dziś za bramą staje pierwszy serwer, a na koniec zajęć trafia do kodu razem z instalacją, żeby load game przynosił go z powrotem. Pięć konceptów tego spotkania:</p>
 <ol>
@@ -727,7 +868,7 @@ pre {
 <li>Koncept 5: <a href="https://learn.microsoft.com/en-us/azure/templates/microsoft.compute/virtualmachines">Bicep: virtualMachines</a>, <a href="https://learn.microsoft.com/en-us/azure/templates/microsoft.compute/virtualmachines/runcommands">Bicep: runCommands</a>, <a href="https://learn.microsoft.com/en-us/azure/templates/microsoft.devtestlab/schedules">Bicep: DevTestLab schedules</a>, <a href="https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/bicep-functions-files">loadTextContent</a></li>
 </ul>
 
-<nav class="pagenav bottom"><a href="../05/prolog.html">← Spotkanie 5: Warsztat rzemieślnika II</a><a href="../index.html">Strona główna</a><a href="../07/prolog.html">Spotkanie 7: Portal gracza →</a></nav>
+<nav class="pagenav bottom" aria-label="Sąsiednie spotkania"><a href="../05/prolog.html">← Spotkanie 5: Warsztat rzemieślnika II</a><a href="../index.html">Strona główna</a><a href="../07/prolog.html">Spotkanie 7: Portal gracza →</a></nav>
 <div class="sig"><div><div class="sig-name">Marcin Biszczanik</div><div class="sig-motto">Złożone systemy. Ludzki język.</div></div><a class="sig-url" href="https://www.linkedin.com/in/marcin-biszczanik">in/marcin-biszczanik</a></div>
 </main><script>(() => {
   const button = document.querySelector('.theme-toggle');
@@ -761,4 +902,58 @@ pre {
     }
     setTimeout(() => (button.textContent = 'Kopiuj'), 2000);
   });
-}</script></body></html>
+}</script><script>(function page() {
+  // Tabela, która się przewija, musi dać się przewinąć z klawiatury.
+  for (const table of document.querySelectorAll('table')) {
+    if (table.scrollWidth > table.clientWidth) table.tabIndex = 0;
+  }
+  const toc = document.querySelector('details.toc');
+  if (toc && matchMedia('(max-width: 600px)').matches) toc.open = false;
+
+  const boxes = [...document.querySelectorAll('main input[type="checkbox"]')];
+  if (!boxes.length) return;
+
+  // Kluczem jest treść pozycji bez numeru: nowy krok w środku trasy nie przenosi odhaczeń na inne.
+  const keys = boxes.map((box) => {
+    const li = box.closest('li');
+    const own = (li.querySelector(':scope > .txt') ?? li).cloneNode(true);
+    own.querySelectorAll('ul, ol').forEach((list) => list.remove());
+    const text = own.textContent.trim().replace(/\s+/g, ' ');
+    if (!box.closest('.num')) box.setAttribute('aria-label', text.slice(0, 80));
+    return text;
+  });
+  const store = `skycraft-done:${location.pathname}`;
+  let done = [];
+  try { done = JSON.parse(localStorage.getItem(store)) ?? []; } catch {}
+  boxes.forEach((box, i) => (box.checked = done.includes(keys[i])));
+
+  const steps = boxes.filter((box) => box.closest('.num'));
+  const headings = [...document.querySelectorAll('h2[id^="blok-"]')];
+  const bar = document.createElement('div');
+  bar.className = 'progress';
+  bar.innerHTML = '<span></span><button type="button">Spis treści</button><button type="button">Wyczyść</button>';
+  const [status, contents, clear] = bar.children;
+  const render = () => {
+    const current = headings.filter((h) => h.getBoundingClientRect().top < innerHeight / 3).pop();
+    const count = steps.length ? `Kroki: ${steps.filter((b) => b.checked).length}/${steps.length}` : 'Postęp';
+    status.textContent = current ? `${current.textContent.split(':')[0]} · ${count}` : count;
+  };
+  const save = () => {
+    try { localStorage.setItem(store, JSON.stringify(keys.filter((_, i) => boxes[i].checked))); } catch {}
+    render();
+  };
+  document.addEventListener('change', (e) => boxes.includes(e.target) && save());
+  contents.addEventListener('click', () => {
+    if (!toc) return scrollTo(0, 0);
+    toc.open = true;
+    toc.scrollIntoView();
+  });
+  clear.addEventListener('click', () => {
+    if (!confirm('Usunąć wszystkie odhaczenia na tej stronie?')) return;
+    boxes.forEach((box) => (box.checked = false));
+    save();
+  });
+  (headings[0] ?? boxes[0].closest('ul, ol')).before(bar);
+  addEventListener('scroll', render, { passive: true });
+  render();
+})();</script></body></html>

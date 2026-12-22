@@ -16,6 +16,7 @@
   --sc-paper: #f2efe9;
   --sc-sky: #dde6f2;
   --sc-accent: #1d4ed8;
+  --sc-ok: #0b6b45;
   /* Tylko diagramy: obrys węzła i tekst na wyróżnieniu w kolorze akcentu. */
   --sc-node-line: #b9b0a0;
   --sc-invert: #ffffff;
@@ -38,6 +39,7 @@
     --sc-paper: #0e0e0f;
     --sc-sky: #0d1426;
     --sc-accent: #60a5fa;
+    --sc-ok: #4ade80;
     --sc-node-line: rgba(255, 255, 255, 0.3);
     --sc-invert: #0e0e0f;
   }
@@ -58,6 +60,7 @@
     --sc-paper: #0e0e0f;
     --sc-sky: #0d1426;
     --sc-accent: #60a5fa;
+    --sc-ok: #4ade80;
     --sc-node-line: rgba(255, 255, 255, 0.3);
     --sc-invert: #0e0e0f;
   }
@@ -381,6 +384,8 @@ details[open] > summary {
 }
 
 .pagenav a {
+  display: inline-block;
+  min-height: 24px;
   color: var(--sc-meta);
   text-decoration-color: var(--sc-rule);
 }
@@ -426,6 +431,7 @@ details[open] > summary {
   background: none;
   border: 0;
   padding: 0;
+  min-height: 24px;
   cursor: pointer;
 }
 
@@ -452,6 +458,8 @@ details[open] > summary {
   text-transform: uppercase;
   color: var(--sc-meta);
   margin-bottom: 0.4em;
+  cursor: pointer;
+  min-height: 24px;
 }
 
 .toc ul {
@@ -460,6 +468,12 @@ details[open] > summary {
   list-style: none;
   columns: 2;
   column-gap: 2em;
+}
+
+@media (max-width: 600px) {
+  .toc ul {
+    columns: 1;
+  }
 }
 
 .toc li {
@@ -500,6 +514,128 @@ details[open] > summary {
   color: var(--sc-soft);
 }
 
+/* Karty kroków quest logu (scripts/lib/queststep.mjs). */
+ol.steps {
+  list-style: none;
+  padding: 0;
+}
+
+ol.steps > li.step {
+  border: 1px solid var(--sc-rule);
+  border-left: 3px solid var(--sc-accent);
+  padding: 18px 20px;
+  margin: 0 0 18px;
+}
+
+ol.steps > li.step:has(.num input:checked) {
+  border-left-color: var(--sc-ok);
+}
+
+.step .num {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-family: var(--sc-mono);
+  font-size: 15px;
+  color: var(--sc-accent);
+}
+
+.step .num input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--sc-ok);
+}
+
+.step table {
+  font-size: 16px;
+}
+
+.step li.done,
+.step li.ref,
+.step li.tip {
+  padding-left: 0;
+}
+
+.step li.done::before,
+.step li.ref::before,
+.step li.tip::before {
+  content: none;
+}
+
+.step .kind {
+  display: block;
+  font-family: var(--sc-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sc-meta);
+}
+
+.step li.done {
+  border-left: 3px solid var(--sc-ok);
+  background: color-mix(in srgb, var(--sc-ok) 9%, transparent);
+  padding: 10px 14px;
+  color: var(--sc-ink);
+  font-size: 16px;
+}
+
+.step li.done .kind {
+  color: var(--sc-ok);
+}
+
+.step li.ref {
+  font-size: 15px;
+  color: var(--sc-soft);
+}
+
+.step li.ref .kind {
+  display: inline;
+  margin-right: 8px;
+}
+
+.step :not(pre) > code {
+  background: color-mix(in srgb, var(--sc-accent) 12%, transparent);
+  color: var(--sc-ink);
+  padding: 1px 5px;
+}
+
+/* Pasek postępu (scripts/lib/pagescript.mjs). */
+.progress {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 0;
+  background: var(--sc-paper);
+  border-bottom: 1px solid var(--sc-rule);
+  font-family: var(--sc-mono);
+  font-size: 13px;
+  color: var(--sc-ink);
+}
+
+.progress span {
+  margin-right: auto;
+}
+
+.progress button {
+  font: inherit;
+  min-height: 28px;
+  color: var(--sc-accent);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+h2,
+ol.steps > li.step {
+  scroll-margin-top: 52px;
+}
+
 /* Druk (Ctrl+P): papier bez gradientu, pełna szerokość, bez podpisu; checkboxy zostają do odhaczania długopisem. */
 @page {
   margin: 18mm 16mm;
@@ -516,6 +652,7 @@ details[open] > summary {
 
   .pagenav,
   .toc,
+  .progress,
   .copy,
   .theme-toggle {
     display: none;
@@ -537,6 +674,10 @@ details[open] > summary {
 
   .sig {
     display: none;
+  }
+
+  ol.steps > li.step {
+    break-inside: auto;
   }
 
   h1 {
@@ -587,8 +728,8 @@ pre {
 </style></head>
 <body><main><div class="eyebrow"><a href="../index.html">SkyCraft: Akademia Chmury</a><button type="button" class="theme-toggle" hidden>Ciemny</button></div>
 <h1 id="prolog-spotkania-9-utrzymanie-świata">Prolog spotkania 9: Utrzymanie świata</h1>
-<nav class="pagenav"><a href="../index.html">Strona główna</a><span class="sep">›</span><span>Spotkanie 9: Utrzymanie świata + New Game+</span><span class="sep">›</span><span class="current">Prolog</span><span class="sep">·</span><a href="quest-log.html">Quest log</a></nav>
-<nav class="toc"><div class="toc-title">Na tej stronie</div><ul><li><a href="#1-metryki-i-logi-workspace-agent-i-reguła-zbierania-danych">1. Metryki i logi: workspace, agent i reguła zbierania danych</a></li><li><a href="#2-zapytania-kql-heartbeat-i-perf">2. Zapytania KQL: Heartbeat i Perf</a></li><li><a href="#3-alerty-grupy-akcji-i-reguły-przetwarzania-alertów">3. Alerty, grupy akcji i reguły przetwarzania alertów</a></li><li><a href="#4-network-watcher-dwa-narzędzia-jeden-odcinek-drogi">4. Network Watcher: dwa narzędzia, jeden odcinek drogi</a></li><li><a href="#5-azure-backup-sejf-polityka-i-przywracanie">5. Azure Backup: sejf, polityka i przywracanie</a></li><li><a href="#6-site-recovery-i-failover">6. Site Recovery i failover</a></li><li><a href="#sprawdź-się">Sprawdź się</a></li><li><a href="#dalej-microsoft-learn">Dalej: Microsoft Learn</a></li></ul></nav>
+<nav class="pagenav" aria-label="Okruszki"><a href="../index.html">Strona główna</a><span class="sep">›</span><span>Spotkanie 9: Utrzymanie świata + New Game+</span><span class="sep">›</span><span class="current">Prolog</span><span class="sep">·</span><a href="quest-log.html">Quest log</a></nav>
+<details class="toc" open><summary class="toc-title">Na tej stronie</summary><nav aria-label="Na tej stronie"><ul><li><a href="#1-metryki-i-logi-workspace-agent-i-reguła-zbierania-danych">1. Metryki i logi: workspace, agent i reguła zbierania danych</a></li><li><a href="#2-zapytania-kql-heartbeat-i-perf">2. Zapytania KQL: Heartbeat i Perf</a></li><li><a href="#3-alerty-grupy-akcji-i-reguły-przetwarzania-alertów">3. Alerty, grupy akcji i reguły przetwarzania alertów</a></li><li><a href="#4-network-watcher-dwa-narzędzia-jeden-odcinek-drogi">4. Network Watcher: dwa narzędzia, jeden odcinek drogi</a></li><li><a href="#5-azure-backup-sejf-polityka-i-przywracanie">5. Azure Backup: sejf, polityka i przywracanie</a></li><li><a href="#6-site-recovery-i-failover">6. Site Recovery i failover</a></li><li><a href="#sprawdź-się">Sprawdź się</a></li><li><a href="#dalej-microsoft-learn">Dalej: Microsoft Learn</a></li></ul></nav></details>
 <p>Lektura przed spotkaniem, ok. 30 minut. Czytasz przed zajęciami, a slajdy na zajęciach tylko to porządkują. Wracasz tu po zajęciach, gdy coś w labie Cię zaskoczyło. Każdy koncept ma ten sam układ: co to jest, jaki problem rozwiązuje, jak działa, typowe błędy, jak sprawdza to egzamin AZ-104. Na końcu „Sprawdź się” jako próba przed zajęciami i linki do źródeł.</p>
 <p>To ostatnie spotkanie. Zaczynasz od New Game+: jedno wdrożenie z Twojego repozytorium <code>skycraft-platform</code> odtwarza prod, tym razem z monitoringiem maszyny świata. Potem uczysz się utrzymywać to, co zbudowałeś: patrzeć, co się z serwerem dzieje (metryki, logi, alerty), sprawdzać drogę gracza do serwera (Network Watcher), chronić maszynę kopią zapasową i przywrócić z niej dysk. Na koniec patrzysz na koszty semestru i robisz ostatni save game, po którym w subskrypcji nie zostaje nic, o czym wiemy, że kosztuje. Sześć konceptów tego spotkania:</p>
 <p><figure class="diagram" role="img" aria-label="Mapa platformy: spotkanie 9, cała platforma z monitoringiem maszyny, sejfem i kopią"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 472" width="1120" height="472"><!-- svg-source:excalidraw --><metadata></metadata><defs></defs><g stroke-linecap="round"><g transform="translate(10 41) rotate(0 550 0)"><path d="M0 0 C270.64 0, 541.28 0, 1100 0 M0 0 C416.22 0, 832.44 0, 1100 0" stroke="#b9b0a0" stroke-width="1" fill="none"></path></g><g transform="translate(10 41) rotate(0 550 0)"><path d="M1076.51 8.55 C1082.29 6.45, 1088.07 4.34, 1100 0 M1076.51 8.55 C1085.4 5.32, 1094.29 2.08, 1100 0" stroke="#b9b0a0" stroke-width="1" fill="none"></path></g><g transform="translate(10 41) rotate(0 550 0)"><path d="M1076.51 -8.55 C1082.29 -6.45, 1088.07 -4.34, 1100 0 M1076.51 -8.55 C1085.4 -5.32, 1094.29 -2.08, 1100 0" stroke="#b9b0a0" stroke-width="1" fill="none"></path></g></g><mask></mask><g transform="translate(10 10) rotate(0 58.5 9.375)"><text x="0" y="14.5751953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#4a4635" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">SPOTKANIA 1–2</text></g><g stroke-linecap="round" transform="translate(108 35) rotate(0 6 6)"><path d="M12 6 C12 6.35, 11.97 6.7, 11.91 7.04 C11.85 7.38, 11.76 7.73, 11.64 8.05 C11.52 8.38, 11.37 8.7, 11.2 9 C11.02 9.3, 10.82 9.59, 10.6 9.86 C10.37 10.12, 10.12 10.37, 9.86 10.6 C9.59 10.82, 9.3 11.02, 9 11.2 C8.7 11.37, 8.38 11.52, 8.05 11.64 C7.73 11.76, 7.38 11.85, 7.04 11.91 C6.7 11.97, 6.35 12, 6 12 C5.65 12, 5.3 11.97, 4.96 11.91 C4.62 11.85, 4.27 11.76, 3.95 11.64 C3.62 11.52, 3.3 11.37, 3 11.2 C2.7 11.02, 2.41 10.82, 2.14 10.6 C1.88 10.37, 1.63 10.12, 1.4 9.86 C1.18 9.59, 0.98 9.3, 0.8 9 C0.63 8.7, 0.48 8.38, 0.36 8.05 C0.24 7.73, 0.15 7.38, 0.09 7.04 C0.03 6.7, 0 6.35, 0 6 C0 5.65, 0.03 5.3, 0.09 4.96 C0.15 4.62, 0.24 4.27, 0.36 3.95 C0.48 3.62, 0.63 3.3, 0.8 3 C0.98 2.7, 1.18 2.41, 1.4 2.14 C1.63 1.88, 1.88 1.63, 2.14 1.4 C2.41 1.18, 2.7 0.98, 3 0.8 C3.3 0.63, 3.62 0.48, 3.95 0.36 C4.27 0.24, 4.62 0.15, 4.96 0.09 C5.3 0.03, 5.65 0, 6 0 C6.35 0, 6.7 0.03, 7.04 0.09 C7.38 0.15, 7.73 0.24, 8.05 0.36 C8.38 0.48, 8.7 0.63, 9 0.8 C9.3 0.98, 9.59 1.18, 9.86 1.4 C10.12 1.63, 10.37 1.88, 10.6 2.14 C10.82 2.41, 11.02 2.7, 11.2 3 C11.37 3.3, 11.52 3.62, 11.64 3.95 C11.76 4.27, 11.85 4.62, 11.91 4.96 C11.97 5.3, 11.98 5.83, 12 6 C12.02 6.17, 12.02 5.83, 12 6" stroke="none" stroke-width="0" fill="#f2efe9"></path><path d="M12 6 C12 6.35, 11.97 6.7, 11.91 7.04 C11.85 7.38, 11.76 7.73, 11.64 8.05 C11.52 8.38, 11.37 8.7, 11.2 9 C11.02 9.3, 10.82 9.59, 10.6 9.86 C10.37 10.12, 10.12 10.37, 9.86 10.6 C9.59 10.82, 9.3 11.02, 9 11.2 C8.7 11.37, 8.38 11.52, 8.05 11.64 C7.73 11.76, 7.38 11.85, 7.04 11.91 C6.7 11.97, 6.35 12, 6 12 C5.65 12, 5.3 11.97, 4.96 11.91 C4.62 11.85, 4.27 11.76, 3.95 11.64 C3.62 11.52, 3.3 11.37, 3 11.2 C2.7 11.02, 2.41 10.82, 2.14 10.6 C1.88 10.37, 1.63 10.12, 1.4 9.86 C1.18 9.59, 0.98 9.3, 0.8 9 C0.63 8.7, 0.48 8.38, 0.36 8.05 C0.24 7.73, 0.15 7.38, 0.09 7.04 C0.03 6.7, 0 6.35, 0 6 C0 5.65, 0.03 5.3, 0.09 4.96 C0.15 4.62, 0.24 4.27, 0.36 3.95 C0.48 3.62, 0.63 3.3, 0.8 3 C0.98 2.7, 1.18 2.41, 1.4 2.14 C1.63 1.88, 1.88 1.63, 2.14 1.4 C2.41 1.18, 2.7 0.98, 3 0.8 C3.3 0.63, 3.62 0.48, 3.95 0.36 C4.27 0.24, 4.62 0.15, 4.96 0.09 C5.3 0.03, 5.65 0, 6 0 C6.35 0, 6.7 0.03, 7.04 0.09 C7.38 0.15, 7.73 0.24, 8.05 0.36 C8.38 0.48, 8.7 0.63, 9 0.8 C9.3 0.98, 9.59 1.18, 9.86 1.4 C10.12 1.63, 10.37 1.88, 10.6 2.14 C10.82 2.41, 11.02 2.7, 11.2 3 C11.37 3.3, 11.52 3.62, 11.64 3.95 C11.76 4.27, 11.85 4.62, 11.91 4.96 C11.97 5.3, 11.98 5.83, 12 6 C12.02 6.17, 12.02 5.83, 12 6" stroke="#656056" stroke-width="1" fill="none"></path></g><g stroke-linecap="round" transform="translate(10 54) rotate(0 104 45)"><path d="M0 0 L208 0 L208 90 L0 90" stroke="none" stroke-width="0" fill="#f2efe9"></path><path d="M0 0 C51.18 0, 102.36 0, 208 0 M0 0 C43.75 0, 87.5 0, 208 0 M208 0 C208 34.23, 208 68.47, 208 90 M208 0 C208 20.78, 208 41.55, 208 90 M208 90 C143.9 90, 79.8 90, 0 90 M208 90 C158.01 90, 108.01 90, 0 90 M0 90 C0 68.25, 0 46.5, 0 0 M0 90 C0 64.08, 0 38.16, 0 0" stroke="#b9b0a0" stroke-width="1" fill="none"></path></g><g transform="translate(18 60) rotate(0 53 21.25)"><text x="0" y="15.21533203125" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="17px" fill="#14130f" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Tożsamości</text><text x="0" y="36.46533203125" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="17px" fill="#14130f" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">i governance</text></g><g transform="translate(18 104) rotate(0 101.5 18.75)"><text x="0" y="13.42529296875" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="15px" fill="#4a4635" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Entra ID, persony, grupy</text><text x="0" y="32.17529296875" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="15px" fill="#4a4635" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">RBAC, tagi, policy, budżet</text></g><g transform="translate(233 10) rotate(0 49.5 9.375)"><text x="0" y="14.5751953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#4a4635" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">SPOTKANIE 3</text></g><g stroke-linecap="round" transform="translate(331 35) rotate(0 6 6)"><path d="M12 6 C12 6.35, 11.97 6.7, 11.91 7.04 C11.85 7.38, 11.76 7.73, 11.64 8.05 C11.52 8.38, 11.37 8.7, 11.2 9 C11.02 9.3, 10.82 9.59, 10.6 9.86 C10.37 10.12, 10.12 10.37, 9.86 10.6 C9.59 10.82, 9.3 11.02, 9 11.2 C8.7 11.37, 8.38 11.52, 8.05 11.64 C7.73 11.76, 7.38 11.85, 7.04 11.91 C6.7 11.97, 6.35 12, 6 12 C5.65 12, 5.3 11.97, 4.96 11.91 C4.62 11.85, 4.27 11.76, 3.95 11.64 C3.62 11.52, 3.3 11.37, 3 11.2 C2.7 11.02, 2.41 10.82, 2.14 10.6 C1.88 10.37, 1.63 10.12, 1.4 9.86 C1.18 9.59, 0.98 9.3, 0.8 9 C0.63 8.7, 0.48 8.38, 0.36 8.05 C0.24 7.73, 0.15 7.38, 0.09 7.04 C0.03 6.7, 0 6.35, 0 6 C0 5.65, 0.03 5.3, 0.09 4.96 C0.15 4.62, 0.24 4.27, 0.36 3.95 C0.48 3.62, 0.63 3.3, 0.8 3 C0.98 2.7, 1.18 2.41, 1.4 2.14 C1.63 1.88, 1.88 1.63, 2.14 1.4 C2.41 1.18, 2.7 0.98, 3 0.8 C3.3 0.63, 3.62 0.48, 3.95 0.36 C4.27 0.24, 4.62 0.15, 4.96 0.09 C5.3 0.03, 5.65 0, 6 0 C6.35 0, 6.7 0.03, 7.04 0.09 C7.38 0.15, 7.73 0.24, 8.05 0.36 C8.38 0.48, 8.7 0.63, 9 0.8 C9.3 0.98, 9.59 1.18, 9.86 1.4 C10.12 1.63, 10.37 1.88, 10.6 2.14 C10.82 2.41, 11.02 2.7, 11.2 3 C11.37 3.3, 11.52 3.62, 11.64 3.95 C11.76 4.27, 11.85 4.62, 11.91 4.96 C11.97 5.3, 11.98 5.83, 12 6 C12.02 6.17, 12.02 5.83, 12 6" stroke="none" stroke-width="0" fill="#f2efe9"></path><path d="M12 6 C12 6.35, 11.97 6.7, 11.91 7.04 C11.85 7.38, 11.76 7.73, 11.64 8.05 C11.52 8.38, 11.37 8.7, 11.2 9 C11.02 9.3, 10.82 9.59, 10.6 9.86 C10.37 10.12, 10.12 10.37, 9.86 10.6 C9.59 10.82, 9.3 11.02, 9 11.2 C8.7 11.37, 8.38 11.52, 8.05 11.64 C7.73 11.76, 7.38 11.85, 7.04 11.91 C6.7 11.97, 6.35 12, 6 12 C5.65 12, 5.3 11.97, 4.96 11.91 C4.62 11.85, 4.27 11.76, 3.95 11.64 C3.62 11.52, 3.3 11.37, 3 11.2 C2.7 11.02, 2.41 10.82, 2.14 10.6 C1.88 10.37, 1.63 10.12, 1.4 9.86 C1.18 9.59, 0.98 9.3, 0.8 9 C0.63 8.7, 0.48 8.38, 0.36 8.05 C0.24 7.73, 0.15 7.38, 0.09 7.04 C0.03 6.7, 0 6.35, 0 6 C0 5.65, 0.03 5.3, 0.09 4.96 C0.15 4.62, 0.24 4.27, 0.36 3.95 C0.48 3.62, 0.63 3.3, 0.8 3 C0.98 2.7, 1.18 2.41, 1.4 2.14 C1.63 1.88, 1.88 1.63, 2.14 1.4 C2.41 1.18, 2.7 0.98, 3 0.8 C3.3 0.63, 3.62 0.48, 3.95 0.36 C4.27 0.24, 4.62 0.15, 4.96 0.09 C5.3 0.03, 5.65 0, 6 0 C6.35 0, 6.7 0.03, 7.04 0.09 C7.38 0.15, 7.73 0.24, 8.05 0.36 C8.38 0.48, 8.7 0.63, 9 0.8 C9.3 0.98, 9.59 1.18, 9.86 1.4 C10.12 1.63, 10.37 1.88, 10.6 2.14 C10.82 2.41, 11.02 2.7, 11.2 3 C11.37 3.3, 11.52 3.62, 11.64 3.95 C11.76 4.27, 11.85 4.62, 11.91 4.96 C11.97 5.3, 11.98 5.83, 12 6 C12.02 6.17, 12.02 5.83, 12 6" stroke="#656056" stroke-width="1" fill="none"></path></g><g stroke-linecap="round" transform="translate(233 54) rotate(0 104 45)"><path d="M0 0 L208 0 L208 90 L0 90" stroke="none" stroke-width="0" fill="#f2efe9"></path><path d="M0 0 C51.19 0, 102.38 0, 208 0 M0 0 C68.7 0, 137.4 0, 208 0 M208 0 C208 29.85, 208 59.71, 208 90 M208 0 C208 34.53, 208 69.06, 208 90 M208 90 C140.75 90, 73.5 90, 0 90 M208 90 C156.11 90, 104.23 90, 0 90 M0 90 C0 67.63, 0 45.26, 0 0 M0 90 C0 71.71, 0 53.42, 0 0" stroke="#b9b0a0" stroke-width="1" fill="none"></path></g><g transform="translate(241 60) rotate(0 22 10.625)"><text x="0" y="15.21533203125" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="17px" fill="#14130f" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Sieci</text></g><g transform="translate(241 104) rotate(0 70 18.75)"><text x="0" y="13.42529296875" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="15px" fill="#4a4635" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Hub i spoke, NSG</text><text x="0" y="32.17529296875" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="15px" fill="#4a4635" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">DNS, load balancer</text></g><g transform="translate(456 10) rotate(0 58.5 9.375)"><text x="0" y="14.5751953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#4a4635" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">SPOTKANIA 4–5</text></g><g stroke-linecap="round" transform="translate(554 35) rotate(0 6 6)"><path d="M12 6 C12 6.35, 11.97 6.7, 11.91 7.04 C11.85 7.38, 11.76 7.73, 11.64 8.05 C11.52 8.38, 11.37 8.7, 11.2 9 C11.02 9.3, 10.82 9.59, 10.6 9.86 C10.37 10.12, 10.12 10.37, 9.86 10.6 C9.59 10.82, 9.3 11.02, 9 11.2 C8.7 11.37, 8.38 11.52, 8.05 11.64 C7.73 11.76, 7.38 11.85, 7.04 11.91 C6.7 11.97, 6.35 12, 6 12 C5.65 12, 5.3 11.97, 4.96 11.91 C4.62 11.85, 4.27 11.76, 3.95 11.64 C3.62 11.52, 3.3 11.37, 3 11.2 C2.7 11.02, 2.41 10.82, 2.14 10.6 C1.88 10.37, 1.63 10.12, 1.4 9.86 C1.18 9.59, 0.98 9.3, 0.8 9 C0.63 8.7, 0.48 8.38, 0.36 8.05 C0.24 7.73, 0.15 7.38, 0.09 7.04 C0.03 6.7, 0 6.35, 0 6 C0 5.65, 0.03 5.3, 0.09 4.96 C0.15 4.62, 0.24 4.27, 0.36 3.95 C0.48 3.62, 0.63 3.3, 0.8 3 C0.98 2.7, 1.18 2.41, 1.4 2.14 C1.63 1.88, 1.88 1.63, 2.14 1.4 C2.41 1.18, 2.7 0.98, 3 0.8 C3.3 0.63, 3.62 0.48, 3.95 0.36 C4.27 0.24, 4.62 0.15, 4.96 0.09 C5.3 0.03, 5.65 0, 6 0 C6.35 0, 6.7 0.03, 7.04 0.09 C7.38 0.15, 7.73 0.24, 8.05 0.36 C8.38 0.48, 8.7 0.63, 9 0.8 C9.3 0.98, 9.59 1.18, 9.86 1.4 C10.12 1.63, 10.37 1.88, 10.6 2.14 C10.82 2.41, 11.02 2.7, 11.2 3 C11.37 3.3, 11.52 3.62, 11.64 3.95 C11.76 4.27, 11.85 4.62, 11.91 4.96 C11.97 5.3, 11.98 5.83, 12 6 C12.02 6.17, 12.02 5.83, 12 6" stroke="none" stroke-width="0" fill="#f2efe9"></path><path d="M12 6 C12 6.35, 11.97 6.7, 11.91 7.04 C11.85 7.38, 11.76 7.73, 11.64 8.05 C11.52 8.38, 11.37 8.7, 11.2 9 C11.02 9.3, 10.82 9.59, 10.6 9.86 C10.37 10.12, 10.12 10.37, 9.86 10.6 C9.59 10.82, 9.3 11.02, 9 11.2 C8.7 11.37, 8.38 11.52, 8.05 11.64 C7.73 11.76, 7.38 11.85, 7.04 11.91 C6.7 11.97, 6.35 12, 6 12 C5.65 12, 5.3 11.97, 4.96 11.91 C4.62 11.85, 4.27 11.76, 3.95 11.64 C3.62 11.52, 3.3 11.37, 3 11.2 C2.7 11.02, 2.41 10.82, 2.14 10.6 C1.88 10.37, 1.63 10.12, 1.4 9.86 C1.18 9.59, 0.98 9.3, 0.8 9 C0.63 8.7, 0.48 8.38, 0.36 8.05 C0.24 7.73, 0.15 7.38, 0.09 7.04 C0.03 6.7, 0 6.35, 0 6 C0 5.65, 0.03 5.3, 0.09 4.96 C0.15 4.62, 0.24 4.27, 0.36 3.95 C0.48 3.62, 0.63 3.3, 0.8 3 C0.98 2.7, 1.18 2.41, 1.4 2.14 C1.63 1.88, 1.88 1.63, 2.14 1.4 C2.41 1.18, 2.7 0.98, 3 0.8 C3.3 0.63, 3.62 0.48, 3.95 0.36 C4.27 0.24, 4.62 0.15, 4.96 0.09 C5.3 0.03, 5.65 0, 6 0 C6.35 0, 6.7 0.03, 7.04 0.09 C7.38 0.15, 7.73 0.24, 8.05 0.36 C8.38 0.48, 8.7 0.63, 9 0.8 C9.3 0.98, 9.59 1.18, 9.86 1.4 C10.12 1.63, 10.37 1.88, 10.6 2.14 C10.82 2.41, 11.02 2.7, 11.2 3 C11.37 3.3, 11.52 3.62, 11.64 3.95 C11.76 4.27, 11.85 4.62, 11.91 4.96 C11.97 5.3, 11.98 5.83, 12 6 C12.02 6.17, 12.02 5.83, 12 6" stroke="#656056" stroke-width="1" fill="none"></path></g><g stroke-linecap="round" transform="translate(456 54) rotate(0 104 45)"><path d="M0 0 L208 0 L208 90 L0 90" stroke="none" stroke-width="0" fill="#f2efe9"></path><path d="M0 0 C51.2 0, 102.4 0, 208 0 M0 0 C52.05 0, 104.09 0, 208 0 M208 0 C208 25.47, 208 50.95, 208 90 M208 0 C208 30.28, 208 60.57, 208 90 M208 90 C137.6 90, 67.21 90, 0 90 M208 90 C154.22 90, 100.45 90, 0 90 M0 90 C0 67.01, 0 44.03, 0 0 M0 90 C0 61.34, 0 32.68, 0 0" stroke="#b9b0a0" stroke-width="1" fill="none"></path></g><g transform="translate(464 60) rotate(0 97 10.625)"><text x="0" y="15.21533203125" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="17px" fill="#14130f" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Infrastructure as Code</text></g><g transform="translate(464 104) rotate(0 78 18.75)"><text x="0" y="13.42529296875" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="15px" fill="#4a4635" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Moduły i parametry</text><text x="0" y="32.17529296875" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="15px" fill="#4a4635" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">save game, load game</text></g><g transform="translate(679 10) rotate(0 58.5 9.375)"><text x="0" y="14.5751953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#4a4635" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">SPOTKANIA 6–7</text></g><g stroke-linecap="round" transform="translate(777 35) rotate(0 6 6)"><path d="M12 6 C12 6.35, 11.97 6.7, 11.91 7.04 C11.85 7.38, 11.76 7.73, 11.64 8.05 C11.52 8.38, 11.37 8.7, 11.2 9 C11.02 9.3, 10.82 9.59, 10.6 9.86 C10.37 10.12, 10.12 10.37, 9.86 10.6 C9.59 10.82, 9.3 11.02, 9 11.2 C8.7 11.37, 8.38 11.52, 8.05 11.64 C7.73 11.76, 7.38 11.85, 7.04 11.91 C6.7 11.97, 6.35 12, 6 12 C5.65 12, 5.3 11.97, 4.96 11.91 C4.62 11.85, 4.27 11.76, 3.95 11.64 C3.62 11.52, 3.3 11.37, 3 11.2 C2.7 11.02, 2.41 10.82, 2.14 10.6 C1.88 10.37, 1.63 10.12, 1.4 9.86 C1.18 9.59, 0.98 9.3, 0.8 9 C0.63 8.7, 0.48 8.38, 0.36 8.05 C0.24 7.73, 0.15 7.38, 0.09 7.04 C0.03 6.7, 0 6.35, 0 6 C0 5.65, 0.03 5.3, 0.09 4.96 C0.15 4.62, 0.24 4.27, 0.36 3.95 C0.48 3.62, 0.63 3.3, 0.8 3 C0.98 2.7, 1.18 2.41, 1.4 2.14 C1.63 1.88, 1.88 1.63, 2.14 1.4 C2.41 1.18, 2.7 0.98, 3 0.8 C3.3 0.63, 3.62 0.48, 3.95 0.36 C4.27 0.24, 4.62 0.15, 4.96 0.09 C5.3 0.03, 5.65 0, 6 0 C6.35 0, 6.7 0.03, 7.04 0.09 C7.38 0.15, 7.73 0.24, 8.05 0.36 C8.38 0.48, 8.7 0.63, 9 0.8 C9.3 0.98, 9.59 1.18, 9.86 1.4 C10.12 1.63, 10.37 1.88, 10.6 2.14 C10.82 2.41, 11.02 2.7, 11.2 3 C11.37 3.3, 11.52 3.62, 11.64 3.95 C11.76 4.27, 11.85 4.62, 11.91 4.96 C11.97 5.3, 11.98 5.83, 12 6 C12.02 6.17, 12.02 5.83, 12 6" stroke="none" stroke-width="0" fill="#f2efe9"></path><path d="M12 6 C12 6.35, 11.97 6.7, 11.91 7.04 C11.85 7.38, 11.76 7.73, 11.64 8.05 C11.52 8.38, 11.37 8.7, 11.2 9 C11.02 9.3, 10.82 9.59, 10.6 9.86 C10.37 10.12, 10.12 10.37, 9.86 10.6 C9.59 10.82, 9.3 11.02, 9 11.2 C8.7 11.37, 8.38 11.52, 8.05 11.64 C7.73 11.76, 7.38 11.85, 7.04 11.91 C6.7 11.97, 6.35 12, 6 12 C5.65 12, 5.3 11.97, 4.96 11.91 C4.62 11.85, 4.27 11.76, 3.95 11.64 C3.62 11.52, 3.3 11.37, 3 11.2 C2.7 11.02, 2.41 10.82, 2.14 10.6 C1.88 10.37, 1.63 10.12, 1.4 9.86 C1.18 9.59, 0.98 9.3, 0.8 9 C0.63 8.7, 0.48 8.38, 0.36 8.05 C0.24 7.73, 0.15 7.38, 0.09 7.04 C0.03 6.7, 0 6.35, 0 6 C0 5.65, 0.03 5.3, 0.09 4.96 C0.15 4.62, 0.24 4.27, 0.36 3.95 C0.48 3.62, 0.63 3.3, 0.8 3 C0.98 2.7, 1.18 2.41, 1.4 2.14 C1.63 1.88, 1.88 1.63, 2.14 1.4 C2.41 1.18, 2.7 0.98, 3 0.8 C3.3 0.63, 3.62 0.48, 3.95 0.36 C4.27 0.24, 4.62 0.15, 4.96 0.09 C5.3 0.03, 5.65 0, 6 0 C6.35 0, 6.7 0.03, 7.04 0.09 C7.38 0.15, 7.73 0.24, 8.05 0.36 C8.38 0.48, 8.7 0.63, 9 0.8 C9.3 0.98, 9.59 1.18, 9.86 1.4 C10.12 1.63, 10.37 1.88, 10.6 2.14 C10.82 2.41, 11.02 2.7, 11.2 3 C11.37 3.3, 11.52 3.62, 11.64 3.95 C11.76 4.27, 11.85 4.62, 11.91 4.96 C11.97 5.3, 11.98 5.83, 12 6 C12.02 6.17, 12.02 5.83, 12 6" stroke="#656056" stroke-width="1" fill="none"></path></g><g stroke-linecap="round" transform="translate(679 54) rotate(0 104 45)"><path d="M0 0 L208 0 L208 90 L0 90" stroke="none" stroke-width="0" fill="#f2efe9"></path><path d="M0 0 C51.21 0, 102.42 0, 208 0 M0 0 C76.99 0, 153.99 0, 208 0 M208 0 C208 21.09, 208 42.19, 208 90 M208 0 C208 26.04, 208 52.07, 208 90 M208 90 C134.46 90, 60.91 90, 0 90 M208 90 C152.33 90, 96.66 90, 0 90 M0 90 C0 66.39, 0 42.79, 0 0 M0 90 C0 68.97, 0 47.94, 0 0" stroke="#b9b0a0" stroke-width="1" fill="none"></path></g><g transform="translate(687 60) rotate(0 31 10.625)"><text x="0" y="15.21533203125" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="17px" fill="#14130f" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Compute</text></g><g transform="translate(687 104) rotate(0 82 18.75)"><text x="0" y="13.42529296875" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="15px" fill="#4a4635" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Maszyna świata, panel</text><text x="0" y="32.17529296875" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="15px" fill="#4a4635" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">rejestr, tożsamość</text></g><g transform="translate(902 10) rotate(0 49.5 9.375)"><text x="0" y="14.5751953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#4a4635" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">SPOTKANIE 8</text></g><g stroke-linecap="round" transform="translate(1000 35) rotate(0 6 6)"><path d="M12 6 C12 6.35, 11.97 6.7, 11.91 7.04 C11.85 7.38, 11.76 7.73, 11.64 8.05 C11.52 8.38, 11.37 8.7, 11.2 9 C11.02 9.3, 10.82 9.59, 10.6 9.86 C10.37 10.12, 10.12 10.37, 9.86 10.6 C9.59 10.82, 9.3 11.02, 9 11.2 C8.7 11.37, 8.38 11.52, 8.05 11.64 C7.73 11.76, 7.38 11.85, 7.04 11.91 C6.7 11.97, 6.35 12, 6 12 C5.65 12, 5.3 11.97, 4.96 11.91 C4.62 11.85, 4.27 11.76, 3.95 11.64 C3.62 11.52, 3.3 11.37, 3 11.2 C2.7 11.02, 2.41 10.82, 2.14 10.6 C1.88 10.37, 1.63 10.12, 1.4 9.86 C1.18 9.59, 0.98 9.3, 0.8 9 C0.63 8.7, 0.48 8.38, 0.36 8.05 C0.24 7.73, 0.15 7.38, 0.09 7.04 C0.03 6.7, 0 6.35, 0 6 C0 5.65, 0.03 5.3, 0.09 4.96 C0.15 4.62, 0.24 4.27, 0.36 3.95 C0.48 3.62, 0.63 3.3, 0.8 3 C0.98 2.7, 1.18 2.41, 1.4 2.14 C1.63 1.88, 1.88 1.63, 2.14 1.4 C2.41 1.18, 2.7 0.98, 3 0.8 C3.3 0.63, 3.62 0.48, 3.95 0.36 C4.27 0.24, 4.62 0.15, 4.96 0.09 C5.3 0.03, 5.65 0, 6 0 C6.35 0, 6.7 0.03, 7.04 0.09 C7.38 0.15, 7.73 0.24, 8.05 0.36 C8.38 0.48, 8.7 0.63, 9 0.8 C9.3 0.98, 9.59 1.18, 9.86 1.4 C10.12 1.63, 10.37 1.88, 10.6 2.14 C10.82 2.41, 11.02 2.7, 11.2 3 C11.37 3.3, 11.52 3.62, 11.64 3.95 C11.76 4.27, 11.85 4.62, 11.91 4.96 C11.97 5.3, 11.98 5.83, 12 6 C12.02 6.17, 12.02 5.83, 12 6" stroke="none" stroke-width="0" fill="#f2efe9"></path><path d="M12 6 C12 6.35, 11.97 6.7, 11.91 7.04 C11.85 7.38, 11.76 7.73, 11.64 8.05 C11.52 8.38, 11.37 8.7, 11.2 9 C11.02 9.3, 10.82 9.59, 10.6 9.86 C10.37 10.12, 10.12 10.37, 9.86 10.6 C9.59 10.82, 9.3 11.02, 9 11.2 C8.7 11.37, 8.38 11.52, 8.05 11.64 C7.73 11.76, 7.38 11.85, 7.04 11.91 C6.7 11.97, 6.35 12, 6 12 C5.65 12, 5.3 11.97, 4.96 11.91 C4.62 11.85, 4.27 11.76, 3.95 11.64 C3.62 11.52, 3.3 11.37, 3 11.2 C2.7 11.02, 2.41 10.82, 2.14 10.6 C1.88 10.37, 1.63 10.12, 1.4 9.86 C1.18 9.59, 0.98 9.3, 0.8 9 C0.63 8.7, 0.48 8.38, 0.36 8.05 C0.24 7.73, 0.15 7.38, 0.09 7.04 C0.03 6.7, 0 6.35, 0 6 C0 5.65, 0.03 5.3, 0.09 4.96 C0.15 4.62, 0.24 4.27, 0.36 3.95 C0.48 3.62, 0.63 3.3, 0.8 3 C0.98 2.7, 1.18 2.41, 1.4 2.14 C1.63 1.88, 1.88 1.63, 2.14 1.4 C2.41 1.18, 2.7 0.98, 3 0.8 C3.3 0.63, 3.62 0.48, 3.95 0.36 C4.27 0.24, 4.62 0.15, 4.96 0.09 C5.3 0.03, 5.65 0, 6 0 C6.35 0, 6.7 0.03, 7.04 0.09 C7.38 0.15, 7.73 0.24, 8.05 0.36 C8.38 0.48, 8.7 0.63, 9 0.8 C9.3 0.98, 9.59 1.18, 9.86 1.4 C10.12 1.63, 10.37 1.88, 10.6 2.14 C10.82 2.41, 11.02 2.7, 11.2 3 C11.37 3.3, 11.52 3.62, 11.64 3.95 C11.76 4.27, 11.85 4.62, 11.91 4.96 C11.97 5.3, 11.98 5.83, 12 6 C12.02 6.17, 12.02 5.83, 12 6" stroke="#656056" stroke-width="1" fill="none"></path></g><g stroke-linecap="round" transform="translate(902 54) rotate(0 104 45)"><path d="M0 0 L208 0 L208 90 L0 90" stroke="none" stroke-width="0" fill="#f2efe9"></path><path d="M0 0 C51.22 0, 102.44 0, 208 0 M0 0 C60.34 0, 120.68 0, 208 0 M208 0 C208 34.71, 208 69.43, 208 90 M208 0 C208 21.79, 208 43.58, 208 90 M208 90 C131.31 90, 54.62 90, 0 90 M208 90 C150.44 90, 92.88 90, 0 90 M0 90 C0 65.77, 0 41.55, 0 0 M0 90 C0 58.6, 0 27.21, 0 0" stroke="#b9b0a0" stroke-width="1" fill="none"></path></g><g transform="translate(910 60) rotate(0 31 10.625)"><text x="0" y="15.21533203125" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="17px" fill="#14130f" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Storage</text></g><g transform="translate(910 104) rotate(0 89.5 18.75)"><text x="0" y="13.42529296875" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="15px" fill="#4a4635" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Konto, kontener, udział</text><text x="0" y="32.17529296875" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="15px" fill="#4a4635" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">zapora konta</text></g><g transform="translate(10 152) rotate(0 135 9.375)"><text x="0" y="14.5751953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#1d4ed8" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">SPOTKANIE 9: UTRZYMANIE ŚWIATA</text></g><g stroke-linecap="round" transform="translate(554 177) rotate(0 6 6)"><path d="M12 6 C12 6.35, 11.97 6.7, 11.91 7.04 C11.85 7.38, 11.76 7.73, 11.64 8.05 C11.52 8.38, 11.37 8.7, 11.2 9 C11.02 9.3, 10.82 9.59, 10.6 9.86 C10.37 10.12, 10.12 10.37, 9.86 10.6 C9.59 10.82, 9.3 11.02, 9 11.2 C8.7 11.37, 8.38 11.52, 8.05 11.64 C7.73 11.76, 7.38 11.85, 7.04 11.91 C6.7 11.97, 6.35 12, 6 12 C5.65 12, 5.3 11.97, 4.96 11.91 C4.62 11.85, 4.27 11.76, 3.95 11.64 C3.62 11.52, 3.3 11.37, 3 11.2 C2.7 11.02, 2.41 10.82, 2.14 10.6 C1.88 10.37, 1.63 10.12, 1.4 9.86 C1.18 9.59, 0.98 9.3, 0.8 9 C0.63 8.7, 0.48 8.38, 0.36 8.05 C0.24 7.73, 0.15 7.38, 0.09 7.04 C0.03 6.7, 0 6.35, 0 6 C0 5.65, 0.03 5.3, 0.09 4.96 C0.15 4.62, 0.24 4.27, 0.36 3.95 C0.48 3.62, 0.63 3.3, 0.8 3 C0.98 2.7, 1.18 2.41, 1.4 2.14 C1.63 1.88, 1.88 1.63, 2.14 1.4 C2.41 1.18, 2.7 0.98, 3 0.8 C3.3 0.63, 3.62 0.48, 3.95 0.36 C4.27 0.24, 4.62 0.15, 4.96 0.09 C5.3 0.03, 5.65 0, 6 0 C6.35 0, 6.7 0.03, 7.04 0.09 C7.38 0.15, 7.73 0.24, 8.05 0.36 C8.38 0.48, 8.7 0.63, 9 0.8 C9.3 0.98, 9.59 1.18, 9.86 1.4 C10.12 1.63, 10.37 1.88, 10.6 2.14 C10.82 2.41, 11.02 2.7, 11.2 3 C11.37 3.3, 11.52 3.62, 11.64 3.95 C11.76 4.27, 11.85 4.62, 11.91 4.96 C11.97 5.3, 11.98 5.83, 12 6 C12.02 6.17, 12.02 5.83, 12 6" stroke="none" stroke-width="0" fill="#1d4ed8"></path><path d="M12 6 C12 6.35, 11.97 6.7, 11.91 7.04 C11.85 7.38, 11.76 7.73, 11.64 8.05 C11.52 8.38, 11.37 8.7, 11.2 9 C11.02 9.3, 10.82 9.59, 10.6 9.86 C10.37 10.12, 10.12 10.37, 9.86 10.6 C9.59 10.82, 9.3 11.02, 9 11.2 C8.7 11.37, 8.38 11.52, 8.05 11.64 C7.73 11.76, 7.38 11.85, 7.04 11.91 C6.7 11.97, 6.35 12, 6 12 C5.65 12, 5.3 11.97, 4.96 11.91 C4.62 11.85, 4.27 11.76, 3.95 11.64 C3.62 11.52, 3.3 11.37, 3 11.2 C2.7 11.02, 2.41 10.82, 2.14 10.6 C1.88 10.37, 1.63 10.12, 1.4 9.86 C1.18 9.59, 0.98 9.3, 0.8 9 C0.63 8.7, 0.48 8.38, 0.36 8.05 C0.24 7.73, 0.15 7.38, 0.09 7.04 C0.03 6.7, 0 6.35, 0 6 C0 5.65, 0.03 5.3, 0.09 4.96 C0.15 4.62, 0.24 4.27, 0.36 3.95 C0.48 3.62, 0.63 3.3, 0.8 3 C0.98 2.7, 1.18 2.41, 1.4 2.14 C1.63 1.88, 1.88 1.63, 2.14 1.4 C2.41 1.18, 2.7 0.98, 3 0.8 C3.3 0.63, 3.62 0.48, 3.95 0.36 C4.27 0.24, 4.62 0.15, 4.96 0.09 C5.3 0.03, 5.65 0, 6 0 C6.35 0, 6.7 0.03, 7.04 0.09 C7.38 0.15, 7.73 0.24, 8.05 0.36 C8.38 0.48, 8.7 0.63, 9 0.8 C9.3 0.98, 9.59 1.18, 9.86 1.4 C10.12 1.63, 10.37 1.88, 10.6 2.14 C10.82 2.41, 11.02 2.7, 11.2 3 C11.37 3.3, 11.52 3.62, 11.64 3.95 C11.76 4.27, 11.85 4.62, 11.91 4.96 C11.97 5.3, 11.98 5.83, 12 6 C12.02 6.17, 12.02 5.83, 12 6" stroke="#1d4ed8" stroke-width="1" fill="none"></path></g><g stroke-linecap="round" transform="translate(10 192) rotate(0 550 135)"><path d="M0 0 L1100 0 L1100 270 L0 270" stroke="none" stroke-width="0" fill="#dde6f2"></path><path d="M0 0 C270.92 0, 541.84 0, 1100 0 M0 0 C231.04 0, 462.08 0, 1100 0 M1100 0 C1100 91, 1100 182.01, 1100 270 M1100 0 C1100 106.63, 1100 213.26, 1100 270 M1100 270 C677.79 270, 255.58 270, 0 270 M1100 270 C785.6 270, 471.19 270, 0 270 M0 270 C0 195.47, 0 120.94, 0 0 M0 270 C0 198.7, 0 127.4, 0 0" stroke="#1d4ed8" stroke-width="1" fill="none"></path></g><g transform="translate(22 200) rotate(0 133.5 11.875)"><text x="0" y="17.00537109375" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="19px" fill="#14130f" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Monitoring i kopie zapasowe</text></g><g transform="translate(22 226) rotate(0 157.5 9.375)"><text x="0" y="14.5751953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#1d4ed8" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">grupa prod (New Game+ ze starterem)</text></g><g stroke-linecap="round" transform="translate(22 246) rotate(0 135 20.5)"><path d="M0 0 L270 0 L270 41 L0 41" stroke="none" stroke-width="0" fill="#f2efe9"></path><path d="M0 0 C66.51 0, 133.01 0, 270 0 M0 0 C65.34 0, 130.68 0, 270 0 M270 0 C270 14.26, 270 28.52, 270 41 M270 0 C270 10.11, 270 20.22, 270 41 M270 41 C174.72 41, 79.43 41, 0 41 M270 41 C180.56 41, 91.11 41, 0 41 M0 41 C0 27.87, 0 14.75, 0 0 M0 41 C0 25.7, 0 10.4, 0 0" stroke="#b9b0a0" stroke-width="1" fill="none"></path></g><g transform="translate(30 249) rotate(0 117 9.375)"><text x="0" y="14.5751953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#14130f" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">prod-skycraft-swc-world-vm</text></g><g transform="translate(30 268) rotate(0 121.5 9.375)"><text x="0" y="14.5751953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#656056" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">tożsamość systemowa + agent</text></g><g stroke-linecap="round" transform="translate(22 302) rotate(0 135 20.5)"><path d="M0 0 L270 0 L270 41 L0 41" stroke="none" stroke-width="0" fill="#f2efe9"></path><path d="M0 0 C66.51 0, 133.03 0, 270 0 M0 0 C73.97 0, 147.94 0, 270 0 M270 0 C270 14.7, 270 29.41, 270 41 M270 0 C270 12.23, 270 24.46, 270 41 M270 41 C183.06 41, 96.13 41, 0 41 M270 41 C168.28 41, 66.56 41, 0 41 M0 41 C0 26.06, 0 11.13, 0 0 M0 41 C0 29.42, 0 17.85, 0 0" stroke="#1d4ed8" stroke-width="2" fill="none"></path></g><g transform="translate(30 305) rotate(0 103.5 9.375)"><text x="0" y="14.5751953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#14130f" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">reguła zbierania danych</text></g><g transform="translate(30 324) rotate(0 112.5 9.375)"><text x="0" y="14.5751953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#656056" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">liczniki Perf → workspace</text></g><g stroke-linecap="round" transform="translate(22 358) rotate(0 135 20.5)"><path d="M0 0 L270 0 L270 41 L0 41" stroke="none" stroke-width="0" fill="#f2efe9"></path><path d="M0 0 C66.52 0, 133.04 0, 270 0 M0 0 C82.6 0, 165.2 0, 270 0 M270 0 C270 15.15, 270 30.3, 270 41 M270 0 C270 14.35, 270 28.7, 270 41 M270 41 C191.41 41, 112.83 41, 0 41 M270 41 C210.01 41, 150.02 41, 0 41 M0 41 C0 32.45, 0 23.91, 0 0 M0 41 C0 24.95, 0 8.9, 0 0" stroke="#1d4ed8" stroke-width="2" fill="none"></path></g><g transform="translate(30 361) rotate(0 94.5 9.375)"><text x="0" y="14.5751953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#14130f" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">prod-skycraft-swc-law</text></g><g transform="translate(30 380) rotate(0 108 9.375)"><text x="0" y="14.5751953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#656056" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Heartbeat, Perf · 30 dni</text></g><g stroke-linecap="round" transform="translate(22 414) rotate(0 135 20.5)"><path d="M0 0 L270 0 L270 41 L0 41" stroke="none" stroke-width="0" fill="#f2efe9"></path><path d="M0 0 C66.53 0, 133.05 0, 270 0 M0 0 C91.23 0, 182.46 0, 270 0 M270 0 C270 15.59, 270 31.18, 270 41 M270 0 C270 8.27, 270 16.54, 270 41 M270 41 C199.76 41, 129.52 41, 0 41 M270 41 C197.74 41, 125.47 41, 0 41 M0 41 C0 30.65, 0 20.29, 0 0 M0 41 C0 28.68, 0 16.35, 0 0" stroke="#b9b0a0" stroke-width="1" fill="none"></path></g><g transform="translate(30 417) rotate(0 126 9.375)"><text x="0" y="14.5751953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#14130f" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">alert CPU &gt; 80 + grupa akcji</text></g><g transform="translate(30 436) rotate(0 94.5 9.375)"><text x="0" y="14.5751953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#656056" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">z Portalu, nie z kodu</text></g><g stroke-linecap="round"><g transform="translate(157 287) rotate(0 0 7)"><path d="M0 0 C0 3.45, 0 6.9, 0 14 M0 0 C0 5.18, 0 10.36, 0 14" stroke="#1d4ed8" stroke-width="2" fill="none"></path></g><g transform="translate(157 287) rotate(0 0 7)"><path d="M-2.39 7.42 C-1.8 9.04, -1.21 10.66, 0 14 M-2.39 7.42 C-1.51 9.85, -0.62 12.29, 0 14" stroke="#1d4ed8" stroke-width="2" fill="none"></path></g><g transform="translate(157 287) rotate(0 0 7)"><path d="M2.39 7.42 C1.8 9.04, 1.21 10.66, 0 14 M2.39 7.42 C1.51 9.85, 0.62 12.29, 0 14" stroke="#1d4ed8" stroke-width="2" fill="none"></path></g></g><mask></mask><g stroke-linecap="round"><g transform="translate(157 343) rotate(0 0 7)"><path d="M0 0 C0 3.45, 0 6.9, 0 14 M0 0 C0 4.39, 0 8.79, 0 14" stroke="#1d4ed8" stroke-width="2" fill="none"></path></g><g transform="translate(157 343) rotate(0 0 7)"><path d="M-2.39 7.42 C-1.8 9.04, -1.21 10.66, 0 14 M-2.39 7.42 C-1.64 9.49, -0.89 11.55, 0 14" stroke="#1d4ed8" stroke-width="2" fill="none"></path></g><g transform="translate(157 343) rotate(0 0 7)"><path d="M2.39 7.42 C1.8 9.04, 1.21 10.66, 0 14 M2.39 7.42 C1.64 9.49, 0.89 11.55, 0 14" stroke="#1d4ed8" stroke-width="2" fill="none"></path></g></g><mask></mask><g stroke-linecap="round"><g transform="translate(157 399) rotate(0 0 7)"><path d="M0 0 C0 3.45, 0 6.9, 0 14 M0 0 C0 3.61, 0 7.22, 0 14" stroke="#656056" stroke-width="1" fill="none"></path></g><g transform="translate(157 399) rotate(0 0 7)"><path d="M-2.39 7.42 C-1.8 9.04, -1.21 10.66, 0 14 M-2.39 7.42 C-1.78 9.12, -1.16 10.81, 0 14" stroke="#656056" stroke-width="1" fill="none"></path></g><g transform="translate(157 399) rotate(0 0 7)"><path d="M2.39 7.42 C1.8 9.04, 1.21 10.66, 0 14 M2.39 7.42 C1.78 9.12, 1.16 10.81, 0 14" stroke="#656056" stroke-width="1" fill="none"></path></g></g><mask></mask><g transform="translate(370 226) rotate(0 112.5 9.375)"><text x="0" y="14.5751953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#4a4635" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Backup (Portal, bez kodu)</text></g><g stroke-linecap="round" transform="translate(370 248) rotate(0 177.5 20.5)"><path d="M0 0 L355 0 L355 41 L0 41" stroke="none" stroke-width="0" fill="#f2efe9"></path><path d="M0 0 C87.49 0, 174.99 0, 355 0 M0 0 C122.76 0, 245.52 0, 355 0 M355 0 C355 11.16, 355 22.31, 355 41 M355 0 C355 10.48, 355 20.96, 355 41 M355 41 C240.93 41, 126.86 41, 0 41 M355 41 C269.67 41, 184.34 41, 0 41 M0 41 C0 31.89, 0 22.78, 0 0 M0 41 C0 31.9, 0 22.81, 0 0" stroke="#1d4ed8" stroke-width="2" fill="none"></path></g><g transform="translate(378 251) rotate(0 130.5 9.375)"><text x="0" y="14.5751953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#14130f" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">sejf Recovery Services (prod)</text></g><g transform="translate(378 270) rotate(0 148.5 9.375)"><text x="0" y="14.5751953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#656056" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">polityka Enhanced · kopia maszyny</text></g><g stroke-linecap="round" transform="translate(370 323) rotate(0 177.5 20.5)"><path d="M0 0 L355 0 L355 41 L0 41" stroke="none" stroke-width="0" fill="#f2efe9"></path><path d="M0 0 C87.5 0, 175.01 0, 355 0 M0 0 C134.11 0, 268.21 0, 355 0 M355 0 C355 11.6, 355 23.2, 355 41 M355 0 C355 12.6, 355 25.2, 355 41 M355 41 C251.91 41, 148.82 41, 0 41 M355 41 C253.53 41, 152.06 41, 0 41 M0 41 C0 30.08, 0 19.16, 0 0 M0 41 C0 27.43, 0 13.86, 0 0" stroke="#b9b0a0" stroke-width="1" fill="none"></path></g><g transform="translate(378 326) rotate(0 130.5 9.375)"><text x="0" y="14.5751953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#14130f" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">platform-skycraft-swc-rpc1-rg</text></g><g transform="translate(378 345) rotate(0 166.5 9.375)"><text x="0" y="14.5751953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#656056" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">migawki, poza prod, z czterema tagami</text></g><g stroke-linecap="round" transform="translate(370 398) rotate(0 177.5 20.5)"><path d="M0 0 L355 0 L355 41 L0 41" stroke="none" stroke-width="0" fill="#f2efe9"></path><path d="M0 0 C87.51 0, 175.02 0, 355 0 M0 0 C74.45 0, 148.9 0, 355 0 M355 0 C355 12.04, 355 24.09, 355 41 M355 0 C355 14.72, 355 29.44, 355 41 M355 41 C262.89 41, 170.77 41, 0 41 M355 41 C237.39 41, 119.79 41, 0 41 M0 41 C0 28.27, 0 15.54, 0 0 M0 41 C0 31.15, 0 21.31, 0 0" stroke="#b9b0a0" stroke-width="1" fill="none"></path></g><g transform="translate(378 401) rotate(0 90 9.375)"><text x="0" y="14.5751953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#14130f" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">dysk z Restore disks</text></g><g transform="translate(378 420) rotate(0 108 9.375)"><text x="0" y="14.5751953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#656056" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">odczyt, potem skasowanie</text></g><g stroke-linecap="round"><g transform="translate(510 292) rotate(0 0 14.5)"><path d="M0 0 C0 7.15, 0 14.3, 0 29 M0 0 C0 7.01, 0 14.02, 0 29" stroke="#656056" stroke-width="1" fill="none"></path></g><g transform="translate(510 292) rotate(0 0 14.5)"><path d="M-4.96 15.37 C-3.74 18.73, -2.51 22.09, 0 29 M-4.96 15.37 C-3.76 18.67, -2.56 21.96, 0 29" stroke="#656056" stroke-width="1" fill="none"></path></g><g transform="translate(510 292) rotate(0 0 14.5)"><path d="M4.96 15.37 C3.74 18.73, 2.51 22.09, 0 29 M4.96 15.37 C3.76 18.67, 2.56 21.96, 0 29" stroke="#656056" stroke-width="1" fill="none"></path></g></g><mask></mask><g transform="translate(522 296) rotate(0 31.5 9.375)"><text x="0" y="14.5751953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#656056" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">migawka</text></g><g stroke-linecap="round"><g transform="translate(510 367) rotate(0 0 14.5)"><path d="M0 0 C0 7.15, 0 14.3, 0 29 M0 0 C0 9.56, 0 19.12, 0 29" stroke="#656056" stroke-width="1" fill="none"></path></g><g transform="translate(510 367) rotate(0 0 14.5)"><path d="M-4.96 15.37 C-3.74 18.73, -2.51 22.09, 0 29 M-4.96 15.37 C-3.32 19.87, -1.69 24.36, 0 29" stroke="#656056" stroke-width="1" fill="none"></path></g><g transform="translate(510 367) rotate(0 0 14.5)"><path d="M4.96 15.37 C3.74 18.73, 2.51 22.09, 0 29 M4.96 15.37 C3.32 19.87, 1.69 24.36, 0 29" stroke="#656056" stroke-width="1" fill="none"></path></g></g><mask></mask><g transform="translate(522 371) rotate(0 54 9.375)"><text x="0" y="14.5751953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#656056" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">przywrócenie</text></g><g stroke-linecap="round"><g transform="translate(294 269) rotate(0 37 0)"><path d="M0 0 C18.25 0, 36.49 0, 74 0 M0 0 C16.11 0, 32.21 0, 74 0" stroke="#656056" stroke-width="1" fill="none"></path></g><g transform="translate(294 269) rotate(0 37 0)"><path d="M50.51 8.55 C56.3 6.44, 62.09 4.33, 74 0 M50.51 8.55 C55.62 6.69, 60.73 4.83, 74 0" stroke="#656056" stroke-width="1" fill="none"></path></g><g transform="translate(294 269) rotate(0 37 0)"><path d="M50.51 -8.55 C56.3 -6.44, 62.09 -4.33, 74 0 M50.51 -8.55 C55.62 -6.69, 60.73 -4.83, 74 0" stroke="#656056" stroke-width="1" fill="none"></path></g></g><mask></mask><g transform="translate(745 226) rotate(0 130.5 46.875)"><text x="0" y="14.5751953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#4a4635" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">koniec kursu: najpierw sejf,</text><text x="0" y="33.3251953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#4a4635" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">kopia i grupa migawek</text><text x="0" y="52.0751953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#4a4635" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">(poza kodem), potem save game</text><text x="0" y="70.8251953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#4a4635" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">kasuje prod, platform</text><text x="0" y="89.5751953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#4a4635" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">kasujesz ręcznie</text></g><g stroke-linecap="round" transform="translate(737 328) rotate(0 181.5 55)"><path d="M0 0 C89.51 0, 179.03 0, 363 0 M0 0 C110.94 0, 221.88 0, 363 0 M363 0 C363 35.87, 363 71.75, 363 110 M363 0 C363 34.55, 363 69.1, 363 110 M363 110 C229.89 110, 96.77 110, 0 110 M363 110 C265.84 110, 168.69 110, 0 110 M0 110 C0 83.29, 0 56.58, 0 0 M0 110 C0 69.57, 0 29.14, 0 0" stroke="#1d4ed8" stroke-width="1" fill="none"></path></g><g transform="translate(745 336) rotate(0 148.5 46.875)"><text x="0" y="14.5751953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#1d4ed8" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">main.bicep +</text><text x="0" y="33.3251953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#1d4ed8" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">starter/modules/monitoring.bicep:</text><text x="0" y="52.0751953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#1d4ed8" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">New Game+ buduje platformę,</text><text x="0" y="70.8251953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#1d4ed8" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">serwer, panel, storage i</text><text x="0" y="89.5751953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#1d4ed8" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">monitoring jednym wdrożeniem</text></g><g transform="translate(340 202) rotate(0 369 9.375)"><text x="0" y="14.5751953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#656056" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">sejf, kopia, alert i dysk z przywrócenia powstają w Portalu i znikają w sprzątaniu</text></g><g stroke-linecap="round"><g transform="translate(10 183) rotate(0 550 0)"><path d="M0 0 C270.64 0, 541.28 0, 1100 0 M0 0 C416.22 0, 832.44 0, 1100 0" stroke="#b9b0a0" stroke-width="1" fill="none"></path></g><g transform="translate(10 183) rotate(0 550 0)"><path d="M1076.51 8.55 C1082.29 6.45, 1088.07 4.34, 1100 0 M1076.51 8.55 C1085.4 5.32, 1094.29 2.08, 1100 0" stroke="#b9b0a0" stroke-width="1" fill="none"></path></g><g transform="translate(10 183) rotate(0 550 0)"><path d="M1076.51 -8.55 C1082.29 -6.45, 1088.07 -4.34, 1100 0 M1076.51 -8.55 C1085.4 -5.32, 1094.29 -2.08, 1100 0" stroke="#b9b0a0" stroke-width="1" fill="none"></path></g></g><mask></mask></svg></figure></p>
@@ -737,7 +878,7 @@ pre {
 <li>Po kursie: <a href="https://learn.microsoft.com/en-us/credentials/certifications/practice-assessments-for-microsoft-certifications">Practice assessments for Microsoft certifications</a> i <a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104">AZ-104 study guide</a></li>
 </ul>
 
-<nav class="pagenav bottom"><a href="../08/prolog.html">← Spotkanie 8: Skarbiec</a><a href="../index.html">Strona główna</a><span></span></nav>
+<nav class="pagenav bottom" aria-label="Sąsiednie spotkania"><a href="../08/prolog.html">← Spotkanie 8: Skarbiec</a><a href="../index.html">Strona główna</a><span></span></nav>
 <div class="sig"><div><div class="sig-name">Marcin Biszczanik</div><div class="sig-motto">Złożone systemy. Ludzki język.</div></div><a class="sig-url" href="https://www.linkedin.com/in/marcin-biszczanik">in/marcin-biszczanik</a></div>
 </main><script>(() => {
   const button = document.querySelector('.theme-toggle');
@@ -771,4 +912,58 @@ pre {
     }
     setTimeout(() => (button.textContent = 'Kopiuj'), 2000);
   });
-}</script></body></html>
+}</script><script>(function page() {
+  // Tabela, która się przewija, musi dać się przewinąć z klawiatury.
+  for (const table of document.querySelectorAll('table')) {
+    if (table.scrollWidth > table.clientWidth) table.tabIndex = 0;
+  }
+  const toc = document.querySelector('details.toc');
+  if (toc && matchMedia('(max-width: 600px)').matches) toc.open = false;
+
+  const boxes = [...document.querySelectorAll('main input[type="checkbox"]')];
+  if (!boxes.length) return;
+
+  // Kluczem jest treść pozycji bez numeru: nowy krok w środku trasy nie przenosi odhaczeń na inne.
+  const keys = boxes.map((box) => {
+    const li = box.closest('li');
+    const own = (li.querySelector(':scope > .txt') ?? li).cloneNode(true);
+    own.querySelectorAll('ul, ol').forEach((list) => list.remove());
+    const text = own.textContent.trim().replace(/\s+/g, ' ');
+    if (!box.closest('.num')) box.setAttribute('aria-label', text.slice(0, 80));
+    return text;
+  });
+  const store = `skycraft-done:${location.pathname}`;
+  let done = [];
+  try { done = JSON.parse(localStorage.getItem(store)) ?? []; } catch {}
+  boxes.forEach((box, i) => (box.checked = done.includes(keys[i])));
+
+  const steps = boxes.filter((box) => box.closest('.num'));
+  const headings = [...document.querySelectorAll('h2[id^="blok-"]')];
+  const bar = document.createElement('div');
+  bar.className = 'progress';
+  bar.innerHTML = '<span></span><button type="button">Spis treści</button><button type="button">Wyczyść</button>';
+  const [status, contents, clear] = bar.children;
+  const render = () => {
+    const current = headings.filter((h) => h.getBoundingClientRect().top < innerHeight / 3).pop();
+    const count = steps.length ? `Kroki: ${steps.filter((b) => b.checked).length}/${steps.length}` : 'Postęp';
+    status.textContent = current ? `${current.textContent.split(':')[0]} · ${count}` : count;
+  };
+  const save = () => {
+    try { localStorage.setItem(store, JSON.stringify(keys.filter((_, i) => boxes[i].checked))); } catch {}
+    render();
+  };
+  document.addEventListener('change', (e) => boxes.includes(e.target) && save());
+  contents.addEventListener('click', () => {
+    if (!toc) return scrollTo(0, 0);
+    toc.open = true;
+    toc.scrollIntoView();
+  });
+  clear.addEventListener('click', () => {
+    if (!confirm('Usunąć wszystkie odhaczenia na tej stronie?')) return;
+    boxes.forEach((box) => (box.checked = false));
+    save();
+  });
+  (headings[0] ?? boxes[0].closest('ul, ol')).before(bar);
+  addEventListener('scroll', render, { passive: true });
+  render();
+})();</script></body></html>

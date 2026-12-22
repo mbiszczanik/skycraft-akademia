@@ -16,6 +16,7 @@
   --sc-paper: #f2efe9;
   --sc-sky: #dde6f2;
   --sc-accent: #1d4ed8;
+  --sc-ok: #0b6b45;
   /* Tylko diagramy: obrys węzła i tekst na wyróżnieniu w kolorze akcentu. */
   --sc-node-line: #b9b0a0;
   --sc-invert: #ffffff;
@@ -38,6 +39,7 @@
     --sc-paper: #0e0e0f;
     --sc-sky: #0d1426;
     --sc-accent: #60a5fa;
+    --sc-ok: #4ade80;
     --sc-node-line: rgba(255, 255, 255, 0.3);
     --sc-invert: #0e0e0f;
   }
@@ -58,6 +60,7 @@
     --sc-paper: #0e0e0f;
     --sc-sky: #0d1426;
     --sc-accent: #60a5fa;
+    --sc-ok: #4ade80;
     --sc-node-line: rgba(255, 255, 255, 0.3);
     --sc-invert: #0e0e0f;
   }
@@ -381,6 +384,8 @@ details[open] > summary {
 }
 
 .pagenav a {
+  display: inline-block;
+  min-height: 24px;
   color: var(--sc-meta);
   text-decoration-color: var(--sc-rule);
 }
@@ -426,6 +431,7 @@ details[open] > summary {
   background: none;
   border: 0;
   padding: 0;
+  min-height: 24px;
   cursor: pointer;
 }
 
@@ -452,6 +458,8 @@ details[open] > summary {
   text-transform: uppercase;
   color: var(--sc-meta);
   margin-bottom: 0.4em;
+  cursor: pointer;
+  min-height: 24px;
 }
 
 .toc ul {
@@ -460,6 +468,12 @@ details[open] > summary {
   list-style: none;
   columns: 2;
   column-gap: 2em;
+}
+
+@media (max-width: 600px) {
+  .toc ul {
+    columns: 1;
+  }
 }
 
 .toc li {
@@ -500,6 +514,128 @@ details[open] > summary {
   color: var(--sc-soft);
 }
 
+/* Karty kroków quest logu (scripts/lib/queststep.mjs). */
+ol.steps {
+  list-style: none;
+  padding: 0;
+}
+
+ol.steps > li.step {
+  border: 1px solid var(--sc-rule);
+  border-left: 3px solid var(--sc-accent);
+  padding: 18px 20px;
+  margin: 0 0 18px;
+}
+
+ol.steps > li.step:has(.num input:checked) {
+  border-left-color: var(--sc-ok);
+}
+
+.step .num {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-family: var(--sc-mono);
+  font-size: 15px;
+  color: var(--sc-accent);
+}
+
+.step .num input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--sc-ok);
+}
+
+.step table {
+  font-size: 16px;
+}
+
+.step li.done,
+.step li.ref,
+.step li.tip {
+  padding-left: 0;
+}
+
+.step li.done::before,
+.step li.ref::before,
+.step li.tip::before {
+  content: none;
+}
+
+.step .kind {
+  display: block;
+  font-family: var(--sc-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sc-meta);
+}
+
+.step li.done {
+  border-left: 3px solid var(--sc-ok);
+  background: color-mix(in srgb, var(--sc-ok) 9%, transparent);
+  padding: 10px 14px;
+  color: var(--sc-ink);
+  font-size: 16px;
+}
+
+.step li.done .kind {
+  color: var(--sc-ok);
+}
+
+.step li.ref {
+  font-size: 15px;
+  color: var(--sc-soft);
+}
+
+.step li.ref .kind {
+  display: inline;
+  margin-right: 8px;
+}
+
+.step :not(pre) > code {
+  background: color-mix(in srgb, var(--sc-accent) 12%, transparent);
+  color: var(--sc-ink);
+  padding: 1px 5px;
+}
+
+/* Pasek postępu (scripts/lib/pagescript.mjs). */
+.progress {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 0;
+  background: var(--sc-paper);
+  border-bottom: 1px solid var(--sc-rule);
+  font-family: var(--sc-mono);
+  font-size: 13px;
+  color: var(--sc-ink);
+}
+
+.progress span {
+  margin-right: auto;
+}
+
+.progress button {
+  font: inherit;
+  min-height: 28px;
+  color: var(--sc-accent);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+h2,
+ol.steps > li.step {
+  scroll-margin-top: 52px;
+}
+
 /* Druk (Ctrl+P): papier bez gradientu, pełna szerokość, bez podpisu; checkboxy zostają do odhaczania długopisem. */
 @page {
   margin: 18mm 16mm;
@@ -516,6 +652,7 @@ details[open] > summary {
 
   .pagenav,
   .toc,
+  .progress,
   .copy,
   .theme-toggle {
     display: none;
@@ -537,6 +674,10 @@ details[open] > summary {
 
   .sig {
     display: none;
+  }
+
+  ol.steps > li.step {
+    break-inside: auto;
   }
 
   h1 {
@@ -587,8 +728,8 @@ pre {
 </style></head>
 <body><main><div class="eyebrow"><a href="../index.html">SkyCraft: Akademia Chmury</a><button type="button" class="theme-toggle" hidden>Ciemny</button></div>
 <h1 id="quest-log-spotkanie-2-zasady-studia">Quest log: Spotkanie 2: Zasady studia</h1>
-<nav class="pagenav"><a href="../index.html">Strona główna</a><span class="sep">›</span><span>Spotkanie 2: Zasady studia</span><span class="sep">›</span><a href="prolog.html">Prolog</a><span class="sep">·</span><span class="current">Quest log</span></nav>
-<nav class="toc"><div class="toc-title">Na tej stronie</div><ul><li><a href="#blok-1-grupy-zasobów-i-tagi-40-min">Blok 1: grupy zasobów i tagi (40 min)</a></li><li><a href="#blok-2-role-50-min">Blok 2: role (50 min)</a></li><li><a href="#blok-3-policy-blokada-budżet-45-min">Blok 3: policy, blokada, budżet (45 min)</a></li><li><a href="#czego-z-labów-nie-robisz">Czego z labów nie robisz</a></li><li><a href="#cloud-shell-pierwsze-uruchomienie">Cloud Shell: pierwsze uruchomienie</a></li><li><a href="#gdy-coś-nie-działa">Gdy coś nie działa</a></li><li><a href="#sprzątanie-dziś-nic">Sprzątanie: dziś nic</a></li><li><a href="#side-questy">Side questy</a></li><li><a href="#na-koniec-mikroankieta">Na koniec: mikroankieta</a></li><li><a href="#zgłoś-błąd-w-labie">Zgłoś błąd w labie</a></li><li><a href="#przed-spotkaniem-3">Przed spotkaniem 3</a></li></ul></nav>
+<nav class="pagenav" aria-label="Okruszki"><a href="../index.html">Strona główna</a><span class="sep">›</span><span>Spotkanie 2: Zasady studia</span><span class="sep">›</span><a href="prolog.html">Prolog</a><span class="sep">·</span><span class="current">Quest log</span></nav>
+<details class="toc" open><summary class="toc-title">Na tej stronie</summary><nav aria-label="Na tej stronie"><ul><li><a href="#blok-1-grupy-zasobów-i-tagi-40-min">Blok 1: grupy zasobów i tagi (40 min)</a></li><li><a href="#blok-2-role-50-min">Blok 2: role (50 min)</a></li><li><a href="#blok-3-policy-blokada-budżet-45-min">Blok 3: policy, blokada, budżet (45 min)</a></li><li><a href="#czego-z-labów-nie-robisz">Czego z labów nie robisz</a></li><li><a href="#cloud-shell-pierwsze-uruchomienie">Cloud Shell: pierwsze uruchomienie</a></li><li><a href="#gdy-coś-nie-działa">Gdy coś nie działa</a></li><li><a href="#sprzątanie-dziś-nic">Sprzątanie: dziś nic</a></li><li><a href="#side-questy">Side questy</a></li><li><a href="#na-koniec-mikroankieta">Na koniec: mikroankieta</a></li><li><a href="#zgłoś-błąd-w-labie">Zgłoś błąd w labie</a></li><li><a href="#przed-spotkaniem-3">Przed spotkaniem 3</a></li></ul></nav></details>
 <p>Lab guide to mapa, ta strona to quest log. Nie czytasz labu od góry do dołu: skaczesz do kroków z listy poniżej, w tej kolejności, i odhaczasz po drodze. Każdy numer kroku jest linkiem prosto w to miejsce lab guide&#39;a. Kto skończy blok przed czasem, przechodzi do sekcji „Side questy”. Na końcu strony: lista rzeczy do zrobienia przed następnym spotkaniem.</p>
 <p><figure class="diagram" role="img" aria-label="Mapa platformy: spotkanie 2, governance"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 318" width="1120" height="318"><!-- svg-source:excalidraw --><metadata></metadata><defs></defs><g stroke-linecap="round"><g transform="translate(10 41) rotate(0 550 0)"><path d="M0 0 C274.51 0, 549.03 0, 1100 0 M0 0 C419.76 0, 839.52 0, 1100 0" stroke="#b9b0a0" stroke-width="2" fill="none"></path></g><g transform="translate(10 41) rotate(0 550 0)"><path d="M1076.51 8.55 C1082.37 6.42, 1088.23 4.28, 1100 0 M1076.51 8.55 C1085.47 5.29, 1094.44 2.02, 1100 0" stroke="#b9b0a0" stroke-width="2" fill="none"></path></g><g transform="translate(10 41) rotate(0 550 0)"><path d="M1076.51 -8.55 C1082.37 -6.42, 1088.23 -4.28, 1100 0 M1076.51 -8.55 C1085.47 -5.29, 1094.44 -2.02, 1100 0" stroke="#b9b0a0" stroke-width="2" fill="none"></path></g></g><mask></mask><g transform="translate(10 10) rotate(0 90 9.375)"><text x="0" y="14.5751953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#1d4ed8" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">SPOTKANIA 1–2 · DZIŚ</text></g><g stroke-linecap="round" transform="translate(182 35) rotate(0 6 6)"><path d="M12 6 C12 6.35, 11.97 6.7, 11.91 7.04 C11.85 7.38, 11.76 7.73, 11.64 8.05 C11.52 8.38, 11.37 8.7, 11.2 9 C11.02 9.3, 10.82 9.59, 10.6 9.86 C10.37 10.12, 10.12 10.37, 9.86 10.6 C9.59 10.82, 9.3 11.02, 9 11.2 C8.7 11.37, 8.38 11.52, 8.05 11.64 C7.73 11.76, 7.38 11.85, 7.04 11.91 C6.7 11.97, 6.35 12, 6 12 C5.65 12, 5.3 11.97, 4.96 11.91 C4.62 11.85, 4.27 11.76, 3.95 11.64 C3.62 11.52, 3.3 11.37, 3 11.2 C2.7 11.02, 2.41 10.82, 2.14 10.6 C1.88 10.37, 1.63 10.12, 1.4 9.86 C1.18 9.59, 0.98 9.3, 0.8 9 C0.63 8.7, 0.48 8.38, 0.36 8.05 C0.24 7.73, 0.15 7.38, 0.09 7.04 C0.03 6.7, 0 6.35, 0 6 C0 5.65, 0.03 5.3, 0.09 4.96 C0.15 4.62, 0.24 4.27, 0.36 3.95 C0.48 3.62, 0.63 3.3, 0.8 3 C0.98 2.7, 1.18 2.41, 1.4 2.14 C1.63 1.88, 1.88 1.63, 2.14 1.4 C2.41 1.18, 2.7 0.98, 3 0.8 C3.3 0.63, 3.62 0.48, 3.95 0.36 C4.27 0.24, 4.62 0.15, 4.96 0.09 C5.3 0.03, 5.65 0, 6 0 C6.35 0, 6.7 0.03, 7.04 0.09 C7.38 0.15, 7.73 0.24, 8.05 0.36 C8.38 0.48, 8.7 0.63, 9 0.8 C9.3 0.98, 9.59 1.18, 9.86 1.4 C10.12 1.63, 10.37 1.88, 10.6 2.14 C10.82 2.41, 11.02 2.7, 11.2 3 C11.37 3.3, 11.52 3.62, 11.64 3.95 C11.76 4.27, 11.85 4.62, 11.91 4.96 C11.97 5.3, 11.98 5.83, 12 6 C12.02 6.17, 12.02 5.83, 12 6" stroke="none" stroke-width="0" fill="#1d4ed8"></path><path d="M12 6 C12 6.35, 11.97 6.7, 11.91 7.04 C11.85 7.38, 11.76 7.73, 11.64 8.05 C11.52 8.38, 11.37 8.7, 11.2 9 C11.02 9.3, 10.82 9.59, 10.6 9.86 C10.37 10.12, 10.12 10.37, 9.86 10.6 C9.59 10.82, 9.3 11.02, 9 11.2 C8.7 11.37, 8.38 11.52, 8.05 11.64 C7.73 11.76, 7.38 11.85, 7.04 11.91 C6.7 11.97, 6.35 12, 6 12 C5.65 12, 5.3 11.97, 4.96 11.91 C4.62 11.85, 4.27 11.76, 3.95 11.64 C3.62 11.52, 3.3 11.37, 3 11.2 C2.7 11.02, 2.41 10.82, 2.14 10.6 C1.88 10.37, 1.63 10.12, 1.4 9.86 C1.18 9.59, 0.98 9.3, 0.8 9 C0.63 8.7, 0.48 8.38, 0.36 8.05 C0.24 7.73, 0.15 7.38, 0.09 7.04 C0.03 6.7, 0 6.35, 0 6 C0 5.65, 0.03 5.3, 0.09 4.96 C0.15 4.62, 0.24 4.27, 0.36 3.95 C0.48 3.62, 0.63 3.3, 0.8 3 C0.98 2.7, 1.18 2.41, 1.4 2.14 C1.63 1.88, 1.88 1.63, 2.14 1.4 C2.41 1.18, 2.7 0.98, 3 0.8 C3.3 0.63, 3.62 0.48, 3.95 0.36 C4.27 0.24, 4.62 0.15, 4.96 0.09 C5.3 0.03, 5.65 0, 6 0 C6.35 0, 6.7 0.03, 7.04 0.09 C7.38 0.15, 7.73 0.24, 8.05 0.36 C8.38 0.48, 8.7 0.63, 9 0.8 C9.3 0.98, 9.59 1.18, 9.86 1.4 C10.12 1.63, 10.37 1.88, 10.6 2.14 C10.82 2.41, 11.02 2.7, 11.2 3 C11.37 3.3, 11.52 3.62, 11.64 3.95 C11.76 4.27, 11.85 4.62, 11.91 4.96 C11.97 5.3, 11.98 5.83, 12 6 C12.02 6.17, 12.02 5.83, 12 6" stroke="#1d4ed8" stroke-width="1" fill="none"></path></g><g stroke-linecap="round" transform="translate(10 54) rotate(0 178 42)"><path d="M0 0 L356 0 L356 84 L0 84" stroke="none" stroke-width="0" fill="#dde6f2"></path><path d="M0 0 C88.85 0, 177.71 0, 356 0 M0 0 C76.03 0, 152.06 0, 356 0 M356 0 C356 29.83, 356 59.67, 356 84 M356 0 C356 17.68, 356 35.35, 356 84 M356 84 C263.53 84, 171.06 84, 0 84 M356 84 C224.59 84, 93.18 84, 0 84 M0 84 C0 66.14, 0 48.29, 0 0 M0 84 C0 62.93, 0 41.85, 0 0" stroke="#1d4ed8" stroke-width="1" fill="none"></path></g><g transform="translate(22 64) rotate(0 113.5 11.875)"><text x="0" y="17.00537109375" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="19px" fill="#14130f" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Tożsamości i governance</text></g><g transform="translate(22 94) rotate(0 108 20)"><text x="0" y="14.3203125" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="16px" fill="#4a4635" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Entra ID, persony, grupy</text><text x="0" y="34.3203125" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="16px" fill="#4a4635" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">RBAC, tagi, policy, budżet</text></g><g transform="translate(382 10) rotate(0 49.5 9.375)"><text x="0" y="14.5751953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#4a4635" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">SPOTKANIE 3</text></g><g stroke-linecap="round" transform="translate(554 35) rotate(0 6 6)"><path d="M12 6 C12 6.35, 11.97 6.7, 11.91 7.04 C11.85 7.38, 11.76 7.73, 11.64 8.05 C11.52 8.38, 11.37 8.7, 11.2 9 C11.02 9.3, 10.82 9.59, 10.6 9.86 C10.37 10.12, 10.12 10.37, 9.86 10.6 C9.59 10.82, 9.3 11.02, 9 11.2 C8.7 11.37, 8.38 11.52, 8.05 11.64 C7.73 11.76, 7.38 11.85, 7.04 11.91 C6.7 11.97, 6.35 12, 6 12 C5.65 12, 5.3 11.97, 4.96 11.91 C4.62 11.85, 4.27 11.76, 3.95 11.64 C3.62 11.52, 3.3 11.37, 3 11.2 C2.7 11.02, 2.41 10.82, 2.14 10.6 C1.88 10.37, 1.63 10.12, 1.4 9.86 C1.18 9.59, 0.98 9.3, 0.8 9 C0.63 8.7, 0.48 8.38, 0.36 8.05 C0.24 7.73, 0.15 7.38, 0.09 7.04 C0.03 6.7, 0 6.35, 0 6 C0 5.65, 0.03 5.3, 0.09 4.96 C0.15 4.62, 0.24 4.27, 0.36 3.95 C0.48 3.62, 0.63 3.3, 0.8 3 C0.98 2.7, 1.18 2.41, 1.4 2.14 C1.63 1.88, 1.88 1.63, 2.14 1.4 C2.41 1.18, 2.7 0.98, 3 0.8 C3.3 0.63, 3.62 0.48, 3.95 0.36 C4.27 0.24, 4.62 0.15, 4.96 0.09 C5.3 0.03, 5.65 0, 6 0 C6.35 0, 6.7 0.03, 7.04 0.09 C7.38 0.15, 7.73 0.24, 8.05 0.36 C8.38 0.48, 8.7 0.63, 9 0.8 C9.3 0.98, 9.59 1.18, 9.86 1.4 C10.12 1.63, 10.37 1.88, 10.6 2.14 C10.82 2.41, 11.02 2.7, 11.2 3 C11.37 3.3, 11.52 3.62, 11.64 3.95 C11.76 4.27, 11.85 4.62, 11.91 4.96 C11.97 5.3, 11.98 5.83, 12 6 C12.02 6.17, 12.02 5.83, 12 6" stroke="none" stroke-width="0" fill="#f2efe9"></path><path d="M12 6 C12 6.35, 11.97 6.7, 11.91 7.04 C11.85 7.38, 11.76 7.73, 11.64 8.05 C11.52 8.38, 11.37 8.7, 11.2 9 C11.02 9.3, 10.82 9.59, 10.6 9.86 C10.37 10.12, 10.12 10.37, 9.86 10.6 C9.59 10.82, 9.3 11.02, 9 11.2 C8.7 11.37, 8.38 11.52, 8.05 11.64 C7.73 11.76, 7.38 11.85, 7.04 11.91 C6.7 11.97, 6.35 12, 6 12 C5.65 12, 5.3 11.97, 4.96 11.91 C4.62 11.85, 4.27 11.76, 3.95 11.64 C3.62 11.52, 3.3 11.37, 3 11.2 C2.7 11.02, 2.41 10.82, 2.14 10.6 C1.88 10.37, 1.63 10.12, 1.4 9.86 C1.18 9.59, 0.98 9.3, 0.8 9 C0.63 8.7, 0.48 8.38, 0.36 8.05 C0.24 7.73, 0.15 7.38, 0.09 7.04 C0.03 6.7, 0 6.35, 0 6 C0 5.65, 0.03 5.3, 0.09 4.96 C0.15 4.62, 0.24 4.27, 0.36 3.95 C0.48 3.62, 0.63 3.3, 0.8 3 C0.98 2.7, 1.18 2.41, 1.4 2.14 C1.63 1.88, 1.88 1.63, 2.14 1.4 C2.41 1.18, 2.7 0.98, 3 0.8 C3.3 0.63, 3.62 0.48, 3.95 0.36 C4.27 0.24, 4.62 0.15, 4.96 0.09 C5.3 0.03, 5.65 0, 6 0 C6.35 0, 6.7 0.03, 7.04 0.09 C7.38 0.15, 7.73 0.24, 8.05 0.36 C8.38 0.48, 8.7 0.63, 9 0.8 C9.3 0.98, 9.59 1.18, 9.86 1.4 C10.12 1.63, 10.37 1.88, 10.6 2.14 C10.82 2.41, 11.02 2.7, 11.2 3 C11.37 3.3, 11.52 3.62, 11.64 3.95 C11.76 4.27, 11.85 4.62, 11.91 4.96 C11.97 5.3, 11.98 5.83, 12 6 C12.02 6.17, 12.02 5.83, 12 6" stroke="#656056" stroke-width="1" fill="none"></path></g><g stroke-linecap="round" transform="translate(382 54) rotate(0 178 42)"><path d="M0 0 L356 0 L356 84 L0 84" stroke="none" stroke-width="0" fill="#f2efe9"></path><path d="M0 0 C88.87 0, 177.74 0, 356 0 M0 0 C118.73 0, 237.45 0, 356 0 M356 0 C356 25.75, 356 51.49, 356 84 M356 0 C356 30.51, 356 61.02, 356 84 M356 84 C258.14 84, 160.28 84, 0 84 M356 84 C221.35 84, 86.7 84, 0 84 M0 84 C0 65.56, 0 47.13, 0 0 M0 84 C0 53.25, 0 22.49, 0 0" stroke="#b9b0a0" stroke-width="1" fill="none"></path></g><g transform="translate(394 64) rotate(0 24.5 11.875)"><text x="0" y="17.00537109375" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="19px" fill="#14130f" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Sieci</text></g><g transform="translate(394 94) rotate(0 75 20)"><text x="0" y="14.3203125" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="16px" fill="#4a4635" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Hub i spoke, NSG</text><text x="0" y="34.3203125" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="16px" fill="#4a4635" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">DNS, load balancer</text></g><g transform="translate(754 10) rotate(0 58.5 9.375)"><text x="0" y="14.5751953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#4a4635" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">SPOTKANIA 4–5</text></g><g stroke-linecap="round" transform="translate(926 35) rotate(0 6 6)"><path d="M12 6 C12 6.35, 11.97 6.7, 11.91 7.04 C11.85 7.38, 11.76 7.73, 11.64 8.05 C11.52 8.38, 11.37 8.7, 11.2 9 C11.02 9.3, 10.82 9.59, 10.6 9.86 C10.37 10.12, 10.12 10.37, 9.86 10.6 C9.59 10.82, 9.3 11.02, 9 11.2 C8.7 11.37, 8.38 11.52, 8.05 11.64 C7.73 11.76, 7.38 11.85, 7.04 11.91 C6.7 11.97, 6.35 12, 6 12 C5.65 12, 5.3 11.97, 4.96 11.91 C4.62 11.85, 4.27 11.76, 3.95 11.64 C3.62 11.52, 3.3 11.37, 3 11.2 C2.7 11.02, 2.41 10.82, 2.14 10.6 C1.88 10.37, 1.63 10.12, 1.4 9.86 C1.18 9.59, 0.98 9.3, 0.8 9 C0.63 8.7, 0.48 8.38, 0.36 8.05 C0.24 7.73, 0.15 7.38, 0.09 7.04 C0.03 6.7, 0 6.35, 0 6 C0 5.65, 0.03 5.3, 0.09 4.96 C0.15 4.62, 0.24 4.27, 0.36 3.95 C0.48 3.62, 0.63 3.3, 0.8 3 C0.98 2.7, 1.18 2.41, 1.4 2.14 C1.63 1.88, 1.88 1.63, 2.14 1.4 C2.41 1.18, 2.7 0.98, 3 0.8 C3.3 0.63, 3.62 0.48, 3.95 0.36 C4.27 0.24, 4.62 0.15, 4.96 0.09 C5.3 0.03, 5.65 0, 6 0 C6.35 0, 6.7 0.03, 7.04 0.09 C7.38 0.15, 7.73 0.24, 8.05 0.36 C8.38 0.48, 8.7 0.63, 9 0.8 C9.3 0.98, 9.59 1.18, 9.86 1.4 C10.12 1.63, 10.37 1.88, 10.6 2.14 C10.82 2.41, 11.02 2.7, 11.2 3 C11.37 3.3, 11.52 3.62, 11.64 3.95 C11.76 4.27, 11.85 4.62, 11.91 4.96 C11.97 5.3, 11.98 5.83, 12 6 C12.02 6.17, 12.02 5.83, 12 6" stroke="none" stroke-width="0" fill="#f2efe9"></path><path d="M12 6 C12 6.35, 11.97 6.7, 11.91 7.04 C11.85 7.38, 11.76 7.73, 11.64 8.05 C11.52 8.38, 11.37 8.7, 11.2 9 C11.02 9.3, 10.82 9.59, 10.6 9.86 C10.37 10.12, 10.12 10.37, 9.86 10.6 C9.59 10.82, 9.3 11.02, 9 11.2 C8.7 11.37, 8.38 11.52, 8.05 11.64 C7.73 11.76, 7.38 11.85, 7.04 11.91 C6.7 11.97, 6.35 12, 6 12 C5.65 12, 5.3 11.97, 4.96 11.91 C4.62 11.85, 4.27 11.76, 3.95 11.64 C3.62 11.52, 3.3 11.37, 3 11.2 C2.7 11.02, 2.41 10.82, 2.14 10.6 C1.88 10.37, 1.63 10.12, 1.4 9.86 C1.18 9.59, 0.98 9.3, 0.8 9 C0.63 8.7, 0.48 8.38, 0.36 8.05 C0.24 7.73, 0.15 7.38, 0.09 7.04 C0.03 6.7, 0 6.35, 0 6 C0 5.65, 0.03 5.3, 0.09 4.96 C0.15 4.62, 0.24 4.27, 0.36 3.95 C0.48 3.62, 0.63 3.3, 0.8 3 C0.98 2.7, 1.18 2.41, 1.4 2.14 C1.63 1.88, 1.88 1.63, 2.14 1.4 C2.41 1.18, 2.7 0.98, 3 0.8 C3.3 0.63, 3.62 0.48, 3.95 0.36 C4.27 0.24, 4.62 0.15, 4.96 0.09 C5.3 0.03, 5.65 0, 6 0 C6.35 0, 6.7 0.03, 7.04 0.09 C7.38 0.15, 7.73 0.24, 8.05 0.36 C8.38 0.48, 8.7 0.63, 9 0.8 C9.3 0.98, 9.59 1.18, 9.86 1.4 C10.12 1.63, 10.37 1.88, 10.6 2.14 C10.82 2.41, 11.02 2.7, 11.2 3 C11.37 3.3, 11.52 3.62, 11.64 3.95 C11.76 4.27, 11.85 4.62, 11.91 4.96 C11.97 5.3, 11.98 5.83, 12 6 C12.02 6.17, 12.02 5.83, 12 6" stroke="#656056" stroke-width="1" fill="none"></path></g><g stroke-linecap="round" transform="translate(754 54) rotate(0 178 42)"><path d="M0 0 L356 0 L356 84 L0 84" stroke="none" stroke-width="0" fill="#f2efe9"></path><path d="M0 0 C88.88 0, 177.77 0, 356 0 M0 0 C90.22 0, 180.45 0, 356 0 M356 0 C356 21.66, 356 43.32, 356 84 M356 0 C356 26.55, 356 53.1, 356 84 M356 84 C252.76 84, 149.51 84, 0 84 M356 84 C218.12 84, 80.23 84, 0 84 M0 84 C0 64.99, 0 45.97, 0 0 M0 84 C0 60.37, 0 36.74, 0 0" stroke="#b9b0a0" stroke-width="1" fill="none"></path></g><g transform="translate(766 64) rotate(0 108.5 11.875)"><text x="0" y="17.00537109375" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="19px" fill="#14130f" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Infrastructure as Code</text></g><g transform="translate(766 94) rotate(0 54 20)"><text x="0" y="14.3203125" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="16px" fill="#4a4635" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Bicep, GitHub</text><text x="0" y="34.3203125" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="16px" fill="#4a4635" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Copilot</text></g><g transform="translate(10 180) rotate(0 58.5 9.375)"><text x="0" y="14.5751953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#4a4635" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">SPOTKANIA 6–7</text></g><g stroke-linecap="round" transform="translate(182 205) rotate(0 6 6)"><path d="M12 6 C12 6.35, 11.97 6.7, 11.91 7.04 C11.85 7.38, 11.76 7.73, 11.64 8.05 C11.52 8.38, 11.37 8.7, 11.2 9 C11.02 9.3, 10.82 9.59, 10.6 9.86 C10.37 10.12, 10.12 10.37, 9.86 10.6 C9.59 10.82, 9.3 11.02, 9 11.2 C8.7 11.37, 8.38 11.52, 8.05 11.64 C7.73 11.76, 7.38 11.85, 7.04 11.91 C6.7 11.97, 6.35 12, 6 12 C5.65 12, 5.3 11.97, 4.96 11.91 C4.62 11.85, 4.27 11.76, 3.95 11.64 C3.62 11.52, 3.3 11.37, 3 11.2 C2.7 11.02, 2.41 10.82, 2.14 10.6 C1.88 10.37, 1.63 10.12, 1.4 9.86 C1.18 9.59, 0.98 9.3, 0.8 9 C0.63 8.7, 0.48 8.38, 0.36 8.05 C0.24 7.73, 0.15 7.38, 0.09 7.04 C0.03 6.7, 0 6.35, 0 6 C0 5.65, 0.03 5.3, 0.09 4.96 C0.15 4.62, 0.24 4.27, 0.36 3.95 C0.48 3.62, 0.63 3.3, 0.8 3 C0.98 2.7, 1.18 2.41, 1.4 2.14 C1.63 1.88, 1.88 1.63, 2.14 1.4 C2.41 1.18, 2.7 0.98, 3 0.8 C3.3 0.63, 3.62 0.48, 3.95 0.36 C4.27 0.24, 4.62 0.15, 4.96 0.09 C5.3 0.03, 5.65 0, 6 0 C6.35 0, 6.7 0.03, 7.04 0.09 C7.38 0.15, 7.73 0.24, 8.05 0.36 C8.38 0.48, 8.7 0.63, 9 0.8 C9.3 0.98, 9.59 1.18, 9.86 1.4 C10.12 1.63, 10.37 1.88, 10.6 2.14 C10.82 2.41, 11.02 2.7, 11.2 3 C11.37 3.3, 11.52 3.62, 11.64 3.95 C11.76 4.27, 11.85 4.62, 11.91 4.96 C11.97 5.3, 11.98 5.83, 12 6 C12.02 6.17, 12.02 5.83, 12 6" stroke="none" stroke-width="0" fill="#f2efe9"></path><path d="M12 6 C12 6.35, 11.97 6.7, 11.91 7.04 C11.85 7.38, 11.76 7.73, 11.64 8.05 C11.52 8.38, 11.37 8.7, 11.2 9 C11.02 9.3, 10.82 9.59, 10.6 9.86 C10.37 10.12, 10.12 10.37, 9.86 10.6 C9.59 10.82, 9.3 11.02, 9 11.2 C8.7 11.37, 8.38 11.52, 8.05 11.64 C7.73 11.76, 7.38 11.85, 7.04 11.91 C6.7 11.97, 6.35 12, 6 12 C5.65 12, 5.3 11.97, 4.96 11.91 C4.62 11.85, 4.27 11.76, 3.95 11.64 C3.62 11.52, 3.3 11.37, 3 11.2 C2.7 11.02, 2.41 10.82, 2.14 10.6 C1.88 10.37, 1.63 10.12, 1.4 9.86 C1.18 9.59, 0.98 9.3, 0.8 9 C0.63 8.7, 0.48 8.38, 0.36 8.05 C0.24 7.73, 0.15 7.38, 0.09 7.04 C0.03 6.7, 0 6.35, 0 6 C0 5.65, 0.03 5.3, 0.09 4.96 C0.15 4.62, 0.24 4.27, 0.36 3.95 C0.48 3.62, 0.63 3.3, 0.8 3 C0.98 2.7, 1.18 2.41, 1.4 2.14 C1.63 1.88, 1.88 1.63, 2.14 1.4 C2.41 1.18, 2.7 0.98, 3 0.8 C3.3 0.63, 3.62 0.48, 3.95 0.36 C4.27 0.24, 4.62 0.15, 4.96 0.09 C5.3 0.03, 5.65 0, 6 0 C6.35 0, 6.7 0.03, 7.04 0.09 C7.38 0.15, 7.73 0.24, 8.05 0.36 C8.38 0.48, 8.7 0.63, 9 0.8 C9.3 0.98, 9.59 1.18, 9.86 1.4 C10.12 1.63, 10.37 1.88, 10.6 2.14 C10.82 2.41, 11.02 2.7, 11.2 3 C11.37 3.3, 11.52 3.62, 11.64 3.95 C11.76 4.27, 11.85 4.62, 11.91 4.96 C11.97 5.3, 11.98 5.83, 12 6 C12.02 6.17, 12.02 5.83, 12 6" stroke="#656056" stroke-width="1" fill="none"></path></g><g stroke-linecap="round" transform="translate(10 224) rotate(0 178 42)"><path d="M0 0 L356 0 L356 84 L0 84" stroke="none" stroke-width="0" fill="#f2efe9"></path><path d="M0 0 C88.9 0, 177.8 0, 356 0 M0 0 C132.92 0, 265.84 0, 356 0 M356 0 C356 17.57, 356 35.14, 356 84 M356 0 C356 22.59, 356 45.17, 356 84 M356 84 C247.37 84, 138.74 84, 0 84 M356 84 C214.88 84, 73.76 84, 0 84 M0 84 C0 64.41, 0 44.82, 0 0 M0 84 C0 50.69, 0 17.38, 0 0" stroke="#b9b0a0" stroke-width="1" fill="none"></path></g><g transform="translate(22 234) rotate(0 34.5 11.875)"><text x="0" y="17.00537109375" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="19px" fill="#14130f" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Compute</text></g><g transform="translate(22 264) rotate(0 87.5 20)"><text x="0" y="14.3203125" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="16px" fill="#4a4635" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">VM serwera gry</text><text x="0" y="34.3203125" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="16px" fill="#4a4635" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">ACR, ACI, App Service</text></g><g transform="translate(382 180) rotate(0 49.5 9.375)"><text x="0" y="14.5751953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#4a4635" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">SPOTKANIE 8</text></g><g stroke-linecap="round" transform="translate(554 205) rotate(0 6 6)"><path d="M12 6 C12 6.35, 11.97 6.7, 11.91 7.04 C11.85 7.38, 11.76 7.73, 11.64 8.05 C11.52 8.38, 11.37 8.7, 11.2 9 C11.02 9.3, 10.82 9.59, 10.6 9.86 C10.37 10.12, 10.12 10.37, 9.86 10.6 C9.59 10.82, 9.3 11.02, 9 11.2 C8.7 11.37, 8.38 11.52, 8.05 11.64 C7.73 11.76, 7.38 11.85, 7.04 11.91 C6.7 11.97, 6.35 12, 6 12 C5.65 12, 5.3 11.97, 4.96 11.91 C4.62 11.85, 4.27 11.76, 3.95 11.64 C3.62 11.52, 3.3 11.37, 3 11.2 C2.7 11.02, 2.41 10.82, 2.14 10.6 C1.88 10.37, 1.63 10.12, 1.4 9.86 C1.18 9.59, 0.98 9.3, 0.8 9 C0.63 8.7, 0.48 8.38, 0.36 8.05 C0.24 7.73, 0.15 7.38, 0.09 7.04 C0.03 6.7, 0 6.35, 0 6 C0 5.65, 0.03 5.3, 0.09 4.96 C0.15 4.62, 0.24 4.27, 0.36 3.95 C0.48 3.62, 0.63 3.3, 0.8 3 C0.98 2.7, 1.18 2.41, 1.4 2.14 C1.63 1.88, 1.88 1.63, 2.14 1.4 C2.41 1.18, 2.7 0.98, 3 0.8 C3.3 0.63, 3.62 0.48, 3.95 0.36 C4.27 0.24, 4.62 0.15, 4.96 0.09 C5.3 0.03, 5.65 0, 6 0 C6.35 0, 6.7 0.03, 7.04 0.09 C7.38 0.15, 7.73 0.24, 8.05 0.36 C8.38 0.48, 8.7 0.63, 9 0.8 C9.3 0.98, 9.59 1.18, 9.86 1.4 C10.12 1.63, 10.37 1.88, 10.6 2.14 C10.82 2.41, 11.02 2.7, 11.2 3 C11.37 3.3, 11.52 3.62, 11.64 3.95 C11.76 4.27, 11.85 4.62, 11.91 4.96 C11.97 5.3, 11.98 5.83, 12 6 C12.02 6.17, 12.02 5.83, 12 6" stroke="none" stroke-width="0" fill="#f2efe9"></path><path d="M12 6 C12 6.35, 11.97 6.7, 11.91 7.04 C11.85 7.38, 11.76 7.73, 11.64 8.05 C11.52 8.38, 11.37 8.7, 11.2 9 C11.02 9.3, 10.82 9.59, 10.6 9.86 C10.37 10.12, 10.12 10.37, 9.86 10.6 C9.59 10.82, 9.3 11.02, 9 11.2 C8.7 11.37, 8.38 11.52, 8.05 11.64 C7.73 11.76, 7.38 11.85, 7.04 11.91 C6.7 11.97, 6.35 12, 6 12 C5.65 12, 5.3 11.97, 4.96 11.91 C4.62 11.85, 4.27 11.76, 3.95 11.64 C3.62 11.52, 3.3 11.37, 3 11.2 C2.7 11.02, 2.41 10.82, 2.14 10.6 C1.88 10.37, 1.63 10.12, 1.4 9.86 C1.18 9.59, 0.98 9.3, 0.8 9 C0.63 8.7, 0.48 8.38, 0.36 8.05 C0.24 7.73, 0.15 7.38, 0.09 7.04 C0.03 6.7, 0 6.35, 0 6 C0 5.65, 0.03 5.3, 0.09 4.96 C0.15 4.62, 0.24 4.27, 0.36 3.95 C0.48 3.62, 0.63 3.3, 0.8 3 C0.98 2.7, 1.18 2.41, 1.4 2.14 C1.63 1.88, 1.88 1.63, 2.14 1.4 C2.41 1.18, 2.7 0.98, 3 0.8 C3.3 0.63, 3.62 0.48, 3.95 0.36 C4.27 0.24, 4.62 0.15, 4.96 0.09 C5.3 0.03, 5.65 0, 6 0 C6.35 0, 6.7 0.03, 7.04 0.09 C7.38 0.15, 7.73 0.24, 8.05 0.36 C8.38 0.48, 8.7 0.63, 9 0.8 C9.3 0.98, 9.59 1.18, 9.86 1.4 C10.12 1.63, 10.37 1.88, 10.6 2.14 C10.82 2.41, 11.02 2.7, 11.2 3 C11.37 3.3, 11.52 3.62, 11.64 3.95 C11.76 4.27, 11.85 4.62, 11.91 4.96 C11.97 5.3, 11.98 5.83, 12 6 C12.02 6.17, 12.02 5.83, 12 6" stroke="#656056" stroke-width="1" fill="none"></path></g><g stroke-linecap="round" transform="translate(382 224) rotate(0 178 42)"><path d="M0 0 L356 0 L356 84 L0 84" stroke="none" stroke-width="0" fill="#f2efe9"></path><path d="M0 0 C88.92 0, 177.83 0, 356 0 M0 0 C104.42 0, 208.84 0, 356 0 M356 0 C356 30.28, 356 60.57, 356 84 M356 0 C356 18.62, 356 37.24, 356 84 M356 84 C241.98 84, 127.97 84, 0 84 M356 84 C282.84 84, 209.68 84, 0 84 M0 84 C0 63.83, 0 43.66, 0 0 M0 84 C0 57.81, 0 31.63, 0 0" stroke="#b9b0a0" stroke-width="1" fill="none"></path></g><g transform="translate(394 234) rotate(0 34.5 11.875)"><text x="0" y="17.00537109375" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="19px" fill="#14130f" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Storage</text></g><g transform="translate(394 264) rotate(0 46 20)"><text x="0" y="14.3203125" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="16px" fill="#4a4635" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Blob, Files</text><text x="0" y="34.3203125" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="16px" fill="#4a4635" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">SAS</text></g><g transform="translate(754 180) rotate(0 49.5 9.375)"><text x="0" y="14.5751953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#4a4635" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">SPOTKANIE 9</text></g><g stroke-linecap="round" transform="translate(926 205) rotate(0 6 6)"><path d="M12 6 C12 6.35, 11.97 6.7, 11.91 7.04 C11.85 7.38, 11.76 7.73, 11.64 8.05 C11.52 8.38, 11.37 8.7, 11.2 9 C11.02 9.3, 10.82 9.59, 10.6 9.86 C10.37 10.12, 10.12 10.37, 9.86 10.6 C9.59 10.82, 9.3 11.02, 9 11.2 C8.7 11.37, 8.38 11.52, 8.05 11.64 C7.73 11.76, 7.38 11.85, 7.04 11.91 C6.7 11.97, 6.35 12, 6 12 C5.65 12, 5.3 11.97, 4.96 11.91 C4.62 11.85, 4.27 11.76, 3.95 11.64 C3.62 11.52, 3.3 11.37, 3 11.2 C2.7 11.02, 2.41 10.82, 2.14 10.6 C1.88 10.37, 1.63 10.12, 1.4 9.86 C1.18 9.59, 0.98 9.3, 0.8 9 C0.63 8.7, 0.48 8.38, 0.36 8.05 C0.24 7.73, 0.15 7.38, 0.09 7.04 C0.03 6.7, 0 6.35, 0 6 C0 5.65, 0.03 5.3, 0.09 4.96 C0.15 4.62, 0.24 4.27, 0.36 3.95 C0.48 3.62, 0.63 3.3, 0.8 3 C0.98 2.7, 1.18 2.41, 1.4 2.14 C1.63 1.88, 1.88 1.63, 2.14 1.4 C2.41 1.18, 2.7 0.98, 3 0.8 C3.3 0.63, 3.62 0.48, 3.95 0.36 C4.27 0.24, 4.62 0.15, 4.96 0.09 C5.3 0.03, 5.65 0, 6 0 C6.35 0, 6.7 0.03, 7.04 0.09 C7.38 0.15, 7.73 0.24, 8.05 0.36 C8.38 0.48, 8.7 0.63, 9 0.8 C9.3 0.98, 9.59 1.18, 9.86 1.4 C10.12 1.63, 10.37 1.88, 10.6 2.14 C10.82 2.41, 11.02 2.7, 11.2 3 C11.37 3.3, 11.52 3.62, 11.64 3.95 C11.76 4.27, 11.85 4.62, 11.91 4.96 C11.97 5.3, 11.98 5.83, 12 6 C12.02 6.17, 12.02 5.83, 12 6" stroke="none" stroke-width="0" fill="#f2efe9"></path><path d="M12 6 C12 6.35, 11.97 6.7, 11.91 7.04 C11.85 7.38, 11.76 7.73, 11.64 8.05 C11.52 8.38, 11.37 8.7, 11.2 9 C11.02 9.3, 10.82 9.59, 10.6 9.86 C10.37 10.12, 10.12 10.37, 9.86 10.6 C9.59 10.82, 9.3 11.02, 9 11.2 C8.7 11.37, 8.38 11.52, 8.05 11.64 C7.73 11.76, 7.38 11.85, 7.04 11.91 C6.7 11.97, 6.35 12, 6 12 C5.65 12, 5.3 11.97, 4.96 11.91 C4.62 11.85, 4.27 11.76, 3.95 11.64 C3.62 11.52, 3.3 11.37, 3 11.2 C2.7 11.02, 2.41 10.82, 2.14 10.6 C1.88 10.37, 1.63 10.12, 1.4 9.86 C1.18 9.59, 0.98 9.3, 0.8 9 C0.63 8.7, 0.48 8.38, 0.36 8.05 C0.24 7.73, 0.15 7.38, 0.09 7.04 C0.03 6.7, 0 6.35, 0 6 C0 5.65, 0.03 5.3, 0.09 4.96 C0.15 4.62, 0.24 4.27, 0.36 3.95 C0.48 3.62, 0.63 3.3, 0.8 3 C0.98 2.7, 1.18 2.41, 1.4 2.14 C1.63 1.88, 1.88 1.63, 2.14 1.4 C2.41 1.18, 2.7 0.98, 3 0.8 C3.3 0.63, 3.62 0.48, 3.95 0.36 C4.27 0.24, 4.62 0.15, 4.96 0.09 C5.3 0.03, 5.65 0, 6 0 C6.35 0, 6.7 0.03, 7.04 0.09 C7.38 0.15, 7.73 0.24, 8.05 0.36 C8.38 0.48, 8.7 0.63, 9 0.8 C9.3 0.98, 9.59 1.18, 9.86 1.4 C10.12 1.63, 10.37 1.88, 10.6 2.14 C10.82 2.41, 11.02 2.7, 11.2 3 C11.37 3.3, 11.52 3.62, 11.64 3.95 C11.76 4.27, 11.85 4.62, 11.91 4.96 C11.97 5.3, 11.98 5.83, 12 6 C12.02 6.17, 12.02 5.83, 12 6" stroke="#656056" stroke-width="1" fill="none"></path></g><g stroke-linecap="round" transform="translate(754 224) rotate(0 178 42)"><path d="M0 0 L356 0 L356 84 L0 84" stroke="none" stroke-width="0" fill="#f2efe9"></path><path d="M0 0 C88.93 0, 177.87 0, 356 0 M0 0 C75.92 0, 151.84 0, 356 0 M356 0 C356 26.19, 356 52.39, 356 84 M356 0 C356 31.46, 356 62.92, 356 84 M356 84 C236.6 84, 117.2 84, 0 84 M356 84 C279.6 84, 203.21 84, 0 84 M0 84 C0 63.25, 0 42.51, 0 0 M0 84 C0 64.94, 0 45.87, 0 0" stroke="#b9b0a0" stroke-width="1" fill="none"></path></g><g transform="translate(766 234) rotate(0 49.5 11.875)"><text x="0" y="17.00537109375" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="19px" fill="#14130f" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Monitoring</text></g><g transform="translate(766 264) rotate(0 87.5 20)"><text x="0" y="14.3203125" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="16px" fill="#4a4635" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Log Analytics, alerty</text><text x="0" y="34.3203125" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="16px" fill="#4a4635" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Network Watcher</text></g><g stroke-linecap="round"><g transform="translate(10 211) rotate(0 550 0)"><path d="M0 0 C274.51 0, 549.03 0, 1100 0 M0 0 C419.76 0, 839.52 0, 1100 0" stroke="#b9b0a0" stroke-width="2" fill="none"></path></g><g transform="translate(10 211) rotate(0 550 0)"><path d="M1076.51 8.55 C1082.37 6.42, 1088.23 4.28, 1100 0 M1076.51 8.55 C1085.47 5.29, 1094.44 2.02, 1100 0" stroke="#b9b0a0" stroke-width="2" fill="none"></path></g><g transform="translate(10 211) rotate(0 550 0)"><path d="M1076.51 -8.55 C1082.37 -6.42, 1088.23 -4.28, 1100 0 M1076.51 -8.55 C1085.47 -5.29, 1094.44 -2.02, 1100 0" stroke="#b9b0a0" stroke-width="2" fill="none"></path></g></g><mask></mask></svg></figure></p>
 <p>Po dzisiejszych zajęciach potrafisz:</p>
@@ -604,58 +745,80 @@ pre {
 <!-- quest-log:start -->
 <p>Laby: <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-1-identities-governance/1.2-rbac/lab-guide-1.2.md">Lab 1.2: RBAC</a> · <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-1-identities-governance/1.3-governance/lab-guide-1.3.md">Lab 1.3: governance</a></p>
 <h2 id="blok-1-grupy-zasobów-i-tagi-40-min">Blok 1: grupy zasobów i tagi (40 min)</h2>
-<ul>
-<li><input type="checkbox"> <strong>1.</strong> Trzy grupy zasobów wg konwencji: <code>dev-skycraft-swc-rg</code>, <code>prod-skycraft-swc-rg</code>, <code>platform-skycraft-swc-rg</code>, wszystkie w Twoim regionie ze spotkania 1 (lab podaje Sweden Central). Nazwy wpisujesz bez zmian, z <code>swc</code>, jak w prologu spotkania 1. Na karcie <em>Tags</em> lab każe od razu dodać cztery tagi: <code>Environment</code> (Development, Production albo Platform), <code>Project</code> = <code>SkyCraft</code>, <code>CostCenter</code> = <code>MSDN</code> i <code>Owner</code>. W <code>Owner</code> wpisz swój login, nie wartość z labu → <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-1-identities-governance/1.2-rbac/lab-guide-1.2.md#step-121-create-development-resource-group">1.2.1</a> · <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-1-identities-governance/1.2-rbac/lab-guide-1.2.md#step-122-create-production-resource-group">1.2.2</a> · <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-1-identities-governance/1.2-rbac/lab-guide-1.2.md#step-123-create-shared-services-resource-group">1.2.3</a><ul>
-<li>ma wyjść: trzy grupy zasobów widoczne na liście Resource groups</li>
+<ol class="steps">
+<li class="step" value="1"><label class="num"><input type="checkbox" aria-label="Krok 1: Trzy grupy zasobów wg konwencji: dev-skycraft-swc-rg, prod-s"> Krok 1</label>
+<div class="txt">Trzy grupy zasobów wg konwencji: <code>dev-skycraft-swc-rg</code>, <code>prod-skycraft-swc-rg</code>, <code>platform-skycraft-swc-rg</code>, wszystkie w Twoim regionie ze spotkania 1 (lab podaje Sweden Central). Nazwy wpisujesz bez zmian, z <code>swc</code>, jak w prologu spotkania 1. Na karcie <em>Tags</em> lab każe od razu dodać cztery tagi: <code>Environment</code> (Development, Production albo Platform), <code>Project</code> = <code>SkyCraft</code>, <code>CostCenter</code> = <code>MSDN</code> i <code>Owner</code>. W <code>Owner</code> wpisz swój login, nie wartość z labu<ul>
+<li class="done"><span class="kind">Ma wyjść</span> trzy grupy zasobów widoczne na liście Resource groups</li>
+<li class="ref"><span class="kind">Instrukcja</span> <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-1-identities-governance/1.2-rbac/lab-guide-1.2.md#step-121-create-development-resource-group">1.2.1</a> · <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-1-identities-governance/1.2-rbac/lab-guide-1.2.md#step-122-create-production-resource-group">1.2.2</a> · <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-1-identities-governance/1.2-rbac/lab-guide-1.2.md#step-123-create-shared-services-resource-group">1.2.3</a></li>
 </ul>
-</li>
-<li><input type="checkbox"> <strong>2.</strong> Sprawdzasz cztery tagi na każdej grupie zasobów: <code>Project</code>, <code>Environment</code>, <code>CostCenter</code>, <code>Owner</code>. Jeśli dodałeś je w kroku 1, przycisk <em>Apply</em> jest wyszarzony i tak ma być; brakujące tagi dodajesz tutaj → <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-1-identities-governance/1.3-governance/lab-guide-1.3.md#step-131-apply-tags-to-resource-groups">1.3.1</a> · <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-1-identities-governance/1.3-governance/lab-guide-1.3.md#step-132-tag-production-resource-group">1.3.2</a> · <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-1-identities-governance/1.3-governance/lab-guide-1.3.md#step-133-tag-platform-services-resource-group">1.3.3</a><ul>
-<li>ma wyjść: każda z trzech grup ma cztery tagi</li>
+</div></li>
+<li class="step" value="2"><label class="num"><input type="checkbox" aria-label="Krok 2: Sprawdzasz cztery tagi na każdej grupie zasobów: Project, En"> Krok 2</label>
+<div class="txt">Sprawdzasz cztery tagi na każdej grupie zasobów: <code>Project</code>, <code>Environment</code>, <code>CostCenter</code>, <code>Owner</code>. Jeśli dodałeś je w kroku 1, przycisk <em>Apply</em> jest wyszarzony i tak ma być; brakujące tagi dodajesz tutaj<ul>
+<li class="done"><span class="kind">Ma wyjść</span> każda z trzech grup ma cztery tagi</li>
+<li class="ref"><span class="kind">Instrukcja</span> <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-1-identities-governance/1.3-governance/lab-guide-1.3.md#step-131-apply-tags-to-resource-groups">1.3.1</a> · <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-1-identities-governance/1.3-governance/lab-guide-1.3.md#step-132-tag-production-resource-group">1.3.2</a> · <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-1-identities-governance/1.3-governance/lab-guide-1.3.md#step-133-tag-platform-services-resource-group">1.3.3</a></li>
 </ul>
-</li>
-<li><input type="checkbox"> <strong>3.</strong> Przegląd zasobów po tagu w usłudze Tags (<code>Project</code> = <code>SkyCraft</code>) → <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-1-identities-governance/1.3-governance/lab-guide-1.3.md#step-134-view-resources-by-tag">1.3.4</a><ul>
-<li>ma wyjść: usługa Tags pokazuje trzy grupy zasobów pod tagiem SkyCraft</li>
+</div></li>
+<li class="step" value="3"><label class="num"><input type="checkbox" aria-label="Krok 3: Przegląd zasobów po tagu w usłudze Tags (Project = SkyCraft)"> Krok 3</label>
+<div class="txt">Przegląd zasobów po tagu w usłudze Tags (<code>Project</code> = <code>SkyCraft</code>)<ul>
+<li class="done"><span class="kind">Ma wyjść</span> usługa Tags pokazuje trzy grupy zasobów pod tagiem SkyCraft</li>
+<li class="ref"><span class="kind">Instrukcja</span> <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-1-identities-governance/1.3-governance/lab-guide-1.3.md#step-134-view-resources-by-tag">1.3.4</a></li>
 </ul>
-</li>
-</ul>
+</div></li>
+</ol>
 <h2 id="blok-2-role-50-min">Blok 2: role (50 min)</h2>
-<ul>
-<li><input type="checkbox"> <strong>4.</strong> Rola Owner na subskrypcji dla Malfuriona, czyli dla użytkownika, nie dla grupy (tak jak w labie), i weryfikacja przypisania. Zanim ją nadasz, upewnij się, że Malfurion nie ma hasła z labu 1.1, bo jest publiczne; jeśli je ma, zresetuj hasło. Tę rolę znajdziesz w zakładce <em>Privileged administrator roles</em>. Po wyborze Malfuriona kreator otwiera zakładkę <em>Conditions</em> z zaznaczoną najwęższą opcją: wybierz <em>Allow user to assign all roles (highly privileged)</em>.  Dodatek tylko z licencją Entra ID P2 albo Entra ID Governance: w krokach 4-6 kreator ma zakładkę <em>Assignment type</em>, w której wybierasz <em>Active</em> i <em>Permanent</em>; bez tej licencji zakładki nie ma. → <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-1-identities-governance/1.2-rbac/lab-guide-1.2.md#step-124-assign-owner-role-to-admin-user">1.2.4</a> · <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-1-identities-governance/1.2-rbac/lab-guide-1.2.md#step-125-verify-role-assignment">1.2.5</a><ul>
-<li>ma wyjść: Malfurion ma rolę Owner na subskrypcji</li>
+<ol class="steps">
+<li class="step" value="4"><label class="num"><input type="checkbox" aria-label="Krok 4: Rola Owner na subskrypcji dla Malfuriona, czyli dla użytkown"> Krok 4</label>
+<div class="txt">Rola Owner na subskrypcji dla Malfuriona, czyli dla użytkownika, nie dla grupy (tak jak w labie), i weryfikacja przypisania. Zanim ją nadasz, upewnij się, że Malfurion nie ma hasła z labu 1.1, bo jest publiczne; jeśli je ma, zresetuj hasło. Tę rolę znajdziesz w zakładce <em>Privileged administrator roles</em>. Po wyborze Malfuriona kreator otwiera zakładkę <em>Conditions</em> z zaznaczoną najwęższą opcją: wybierz <em>Allow user to assign all roles (highly privileged)</em>.  Dodatek tylko z licencją Entra ID P2 albo Entra ID Governance: w krokach 4-6 kreator ma zakładkę <em>Assignment type</em>, w której wybierasz <em>Active</em> i <em>Permanent</em>; bez tej licencji zakładki nie ma.<ul>
+<li class="done"><span class="kind">Ma wyjść</span> Malfurion ma rolę Owner na subskrypcji</li>
+<li class="ref"><span class="kind">Instrukcja</span> <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-1-identities-governance/1.2-rbac/lab-guide-1.2.md#step-124-assign-owner-role-to-admin-user">1.2.4</a> · <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-1-identities-governance/1.2-rbac/lab-guide-1.2.md#step-125-verify-role-assignment">1.2.5</a></li>
 </ul>
-</li>
-<li><input type="checkbox"> <strong>5.</strong> Contributor dla <code>SkyCraft-Developers</code> na <code>dev-skycraft-swc-rg</code>, Reader dla <code>SkyCraft-Testers</code> na <code>dev-skycraft-swc-rg</code> i <code>prod-skycraft-swc-rg</code> → <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-1-identities-governance/1.2-rbac/lab-guide-1.2.md#step-126-assign-contributor-role-to-developers-group-dev-environment">1.2.6</a> · <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-1-identities-governance/1.2-rbac/lab-guide-1.2.md#step-127-assign-reader-role-to-testers-group-dev-environment">1.2.7</a> · <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-1-identities-governance/1.2-rbac/lab-guide-1.2.md#step-128-assign-reader-role-to-testers-production-environment">1.2.8</a><ul>
-<li>ma wyjść: Developers mają Contributor na dev, Testers Reader na dev i prod</li>
+</div></li>
+<li class="step" value="5"><label class="num"><input type="checkbox" aria-label="Krok 5: Contributor dla SkyCraft-Developers na dev-skycraft-swc-rg, "> Krok 5</label>
+<div class="txt">Contributor dla <code>SkyCraft-Developers</code> na <code>dev-skycraft-swc-rg</code>, Reader dla <code>SkyCraft-Testers</code> na <code>dev-skycraft-swc-rg</code> i <code>prod-skycraft-swc-rg</code><ul>
+<li class="done"><span class="kind">Ma wyjść</span> Developers mają Contributor na dev, Testers Reader na dev i prod</li>
+<li class="ref"><span class="kind">Instrukcja</span> <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-1-identities-governance/1.2-rbac/lab-guide-1.2.md#step-126-assign-contributor-role-to-developers-group-dev-environment">1.2.6</a> · <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-1-identities-governance/1.2-rbac/lab-guide-1.2.md#step-127-assign-reader-role-to-testers-group-dev-environment">1.2.7</a> · <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-1-identities-governance/1.2-rbac/lab-guide-1.2.md#step-128-assign-reader-role-to-testers-production-environment">1.2.8</a></li>
 </ul>
-</li>
-<li><input type="checkbox"> <strong>6.</strong> Illidan: Reader wyłącznie na <code>platform-skycraft-swc-rg</code> (domknięcie gościa ze spotkania 1) → <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-1-identities-governance/1.2-rbac/lab-guide-1.2.md#step-129-assign-limited-access-to-external-partner">1.2.9</a><ul>
-<li>ma wyjść: <em>Check access</em> dla Illidana pokazuje <em>Reader</em> na <code>platform-skycraft-swc-rg</code>, a na dev i prod żadnej roli</li>
+</div></li>
+<li class="step" value="6"><label class="num"><input type="checkbox" aria-label="Krok 6: Illidan: Reader wyłącznie na platform-skycraft-swc-rg (domkn"> Krok 6</label>
+<div class="txt">Illidan: Reader wyłącznie na <code>platform-skycraft-swc-rg</code> (domknięcie gościa ze spotkania 1)<ul>
+<li class="done"><span class="kind">Ma wyjść</span> <em>Check access</em> dla Illidana pokazuje <em>Reader</em> na <code>platform-skycraft-swc-rg</code>, a na dev i prod żadnej roli</li>
+<li class="ref"><span class="kind">Instrukcja</span> <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-1-identities-governance/1.2-rbac/lab-guide-1.2.md#step-129-assign-limited-access-to-external-partner">1.2.9</a></li>
 </ul>
-</li>
-<li><input type="checkbox"> <strong>7.</strong> Check access dla Khadgara i Chromie, przegląd przypisań na <code>dev-skycraft-swc-rg</code>, razem z odziedziczonymi z subskrypcji → <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-1-identities-governance/1.2-rbac/lab-guide-1.2.md#step-1210-check-access-for-developer">1.2.10</a> · <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-1-identities-governance/1.2-rbac/lab-guide-1.2.md#step-1211-check-access-for-tester">1.2.11</a> · <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-1-identities-governance/1.2-rbac/lab-guide-1.2.md#step-1212-view-all-role-assignments">1.2.12</a><ul>
-<li>ma wyjść: Check access pokazuje role odziedziczone z grup, nie nadane bezpośrednio</li>
+</div></li>
+<li class="step" value="7"><label class="num"><input type="checkbox" aria-label="Krok 7: Check access dla Khadgara i Chromie, przegląd przypisań na d"> Krok 7</label>
+<div class="txt">Check access dla Khadgara i Chromie, przegląd przypisań na <code>dev-skycraft-swc-rg</code>, razem z odziedziczonymi z subskrypcji<ul>
+<li class="done"><span class="kind">Ma wyjść</span> Check access pokazuje role odziedziczone z grup, nie nadane bezpośrednio</li>
+<li class="ref"><span class="kind">Instrukcja</span> <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-1-identities-governance/1.2-rbac/lab-guide-1.2.md#step-1210-check-access-for-developer">1.2.10</a> · <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-1-identities-governance/1.2-rbac/lab-guide-1.2.md#step-1211-check-access-for-tester">1.2.11</a> · <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-1-identities-governance/1.2-rbac/lab-guide-1.2.md#step-1212-view-all-role-assignments">1.2.12</a></li>
 </ul>
-</li>
-</ul>
+</div></li>
+</ol>
 <h2 id="blok-3-policy-blokada-budżet-45-min">Blok 3: policy, blokada, budżet (45 min)</h2>
-<ul>
-<li><input type="checkbox"> <strong>8.</strong> Policy „Require a tag on resource groups” z parametrem <code>Environment</code>, efekt Deny, zakres subskrypcji → <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-1-identities-governance/1.3-governance/lab-guide-1.3.md#step-135-assign-a-built-in-policy-require-tag-on-resource-groups">1.3.5</a><ul>
-<li>ma wyjść: policy przypisana na subskrypcji</li>
+<ol class="steps">
+<li class="step" value="8"><label class="num"><input type="checkbox" aria-label="Krok 8: Policy „Require a tag on resource groups” z parametrem Envir"> Krok 8</label>
+<div class="txt">Policy „Require a tag on resource groups” z parametrem <code>Environment</code>, efekt Deny, zakres subskrypcji<ul>
+<li class="done"><span class="kind">Ma wyjść</span> policy przypisana na subskrypcji</li>
+<li class="ref"><span class="kind">Instrukcja</span> <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-1-identities-governance/1.3-governance/lab-guide-1.3.md#step-135-assign-a-built-in-policy-require-tag-on-resource-groups">1.3.5</a></li>
 </ul>
-</li>
-<li><input type="checkbox"> <strong>9.</strong> Test policy: próba utworzenia grupy zasobów bez tagu i z tagiem, odczytanie komunikatu odmowy → <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-1-identities-governance/1.3-governance/lab-guide-1.3.md#step-136-test-the-policy">1.3.6</a><ul>
-<li>ma wyjść: grupa bez tagu odrzucona, z tagiem <code>Environment</code> przechodzi</li>
+</div></li>
+<li class="step" value="9"><label class="num"><input type="checkbox" aria-label="Krok 9: Test policy: próba utworzenia grupy zasobów bez tagu i z tag"> Krok 9</label>
+<div class="txt">Test policy: próba utworzenia grupy zasobów bez tagu i z tagiem, odczytanie komunikatu odmowy<ul>
+<li class="done"><span class="kind">Ma wyjść</span> grupa bez tagu odrzucona, z tagiem <code>Environment</code> przechodzi</li>
+<li class="ref"><span class="kind">Instrukcja</span> <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-1-identities-governance/1.3-governance/lab-guide-1.3.md#step-136-test-the-policy">1.3.6</a></li>
 </ul>
-</li>
-<li><input type="checkbox"> <strong>10.</strong> Blokada <code>CanNotDelete</code> na <code>platform-skycraft-swc-rg</code> i próba usunięcia grupy. <strong>Uwaga: kroki 1.3.12 i 1.3.14 labu mówią o <code>prod</code>.</strong> Najpierw zrób 1.3.13, a potem wszędzie zamiast <code>prod</code> czytaj <code>platform-skycraft-swc-rg</code> i <code>lock-no-delete-platform</code>. Nie usuwaj grupy <code>prod</code>: nie ma blokady, więc naprawdę by zniknęła. W oknie <em>Add lock</em> typ blokady startuje od <em>Read-only</em>, więc przestaw go na <em>Delete</em>. Odmowę usunięcia grupy zobaczysz w powiadomieniach (ikona dzwonka), nie na stronie grupy.  Na koniec zdejmij blokadę (<em>Locks</em>, <code>lock-no-delete-platform</code>, <em>Delete</em>): od spotkania 3 w tej grupie stają zasoby, a laby po drodze je sprzątają. → <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-1-identities-governance/1.3-governance/lab-guide-1.3.md#step-1313-apply-cannotdelete-lock-to-platform-resource-group">1.3.13</a> · <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-1-identities-governance/1.3-governance/lab-guide-1.3.md#step-1312-test-the-lock">1.3.12</a> · <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-1-identities-governance/1.3-governance/lab-guide-1.3.md#step-1314-understand-lock-hierarchy-and-remove-the-two-locks">1.3.14</a>, wg <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-1-identities-governance/1.3-governance/lab-guide-1.3.md#step-1311-apply-cannotdelete-lock-to-production-resource-group">1.3.11</a><ul>
-<li>ma wyjść: usunięcie <code>platform-skycraft-swc-rg</code> zablokowane komunikatem o blokadzie; po zdjęciu <code>lock-no-delete-platform</code> lista <em>Locks</em> jest pusta; <code>prod</code> bez blokady, bo od spotkania 3 sprzątamy w nim zasoby; na spotkaniu 3 założysz blokady na sieć huba i strefę publiczną</li>
+</div></li>
+<li class="step" value="10"><label class="num"><input type="checkbox" aria-label="Krok 10: Blokada CanNotDelete na platform-skycraft-swc-rg i próba usu"> Krok 10</label>
+<div class="txt">Blokada <code>CanNotDelete</code> na <code>platform-skycraft-swc-rg</code> i próba usunięcia grupy. <strong>Uwaga: kroki 1.3.12 i 1.3.14 labu mówią o <code>prod</code>.</strong> Najpierw zrób 1.3.13, a potem wszędzie zamiast <code>prod</code> czytaj <code>platform-skycraft-swc-rg</code> i <code>lock-no-delete-platform</code>. Nie usuwaj grupy <code>prod</code>: nie ma blokady, więc naprawdę by zniknęła. W oknie <em>Add lock</em> typ blokady startuje od <em>Read-only</em>, więc przestaw go na <em>Delete</em>. Odmowę usunięcia grupy zobaczysz w powiadomieniach (ikona dzwonka), nie na stronie grupy.  Na koniec zdejmij blokadę (<em>Locks</em>, <code>lock-no-delete-platform</code>, <em>Delete</em>): od spotkania 3 w tej grupie stają zasoby, a laby po drodze je sprzątają.<ul>
+<li class="done"><span class="kind">Ma wyjść</span> usunięcie <code>platform-skycraft-swc-rg</code> zablokowane komunikatem o blokadzie; po zdjęciu <code>lock-no-delete-platform</code> lista <em>Locks</em> jest pusta; <code>prod</code> bez blokady, bo od spotkania 3 sprzątamy w nim zasoby; na spotkaniu 3 założysz blokady na sieć huba i strefę publiczną</li>
+<li class="ref"><span class="kind">Instrukcja</span> <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-1-identities-governance/1.3-governance/lab-guide-1.3.md#step-1313-apply-cannotdelete-lock-to-platform-resource-group">1.3.13</a> · <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-1-identities-governance/1.3-governance/lab-guide-1.3.md#step-1312-test-the-lock">1.3.12</a> · <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-1-identities-governance/1.3-governance/lab-guide-1.3.md#step-1314-understand-lock-hierarchy-and-remove-the-two-locks">1.3.14</a> · opis pól: <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-1-identities-governance/1.3-governance/lab-guide-1.3.md#step-1311-apply-cannotdelete-lock-to-production-resource-group">1.3.11</a></li>
 </ul>
-</li>
-<li><input type="checkbox"> <strong>11.</strong> Budżet <code>SkyCraft-Prod-Monthly</code> (50 USD) na <code>prod-skycraft-swc-rg</code> z alertami 50/80/100 procent na Twój e-mail; lab w kroku 1.3.17 podaje progi 60/85/100. Jeśli na spotkaniu 1 portal odrzucił budżet subskrypcji, załóż go najpierw według kroków 1.3.15 i 1.3.16, z wartościami ze spotkania 1: kwota 50 USD zamiast 100 USD z labu, progi 50/80/100 procent jak w labie, a wszystkie alerty tylko na Twój e-mail. Budżet powstaje dopiero na końcu kroku 1.3.16, więc nie przerywaj po 1.3.15. Od budżetu nie zależy żaden dalszy krok: jeśli portal go nie przyjmie, skopiuj albo przepisz dokładny komunikat i idź dalej, a prowadzący pokaże budżet na swojej subskrypcji → <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-1-identities-governance/1.3-governance/lab-guide-1.3.md#step-1317-create-resource-group-budget">1.3.17</a> · <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-1-identities-governance/1.3-governance/lab-guide-1.3.md#step-1315-create-a-subscription-budget">1.3.15</a> · <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-1-identities-governance/1.3-governance/lab-guide-1.3.md#step-1316-configure-budget-alerts">1.3.16</a><ul>
-<li>ma wyjść: budżet grupy zasobów z trzema progami alertów (i budżet subskrypcji, jeśli nie powstał na spotkaniu 1) albo zapisany komunikat, którym portal go odrzucił</li>
+</div></li>
+<li class="step" value="11"><label class="num"><input type="checkbox" aria-label="Krok 11: Budżet SkyCraft-Prod-Monthly (50 USD) na prod-skycraft-swc-r"> Krok 11</label>
+<div class="txt">Budżet <code>SkyCraft-Prod-Monthly</code> (50 USD) na <code>prod-skycraft-swc-rg</code> z alertami 50/80/100 procent na Twój e-mail; lab w kroku 1.3.17 podaje progi 60/85/100. Jeśli na spotkaniu 1 portal odrzucił budżet subskrypcji, załóż go najpierw według kroków 1.3.15 i 1.3.16, z wartościami ze spotkania 1: kwota 50 USD zamiast 100 USD z labu, progi 50/80/100 procent jak w labie, a wszystkie alerty tylko na Twój e-mail. Budżet powstaje dopiero na końcu kroku 1.3.16, więc nie przerywaj po 1.3.15. Od budżetu nie zależy żaden dalszy krok: jeśli portal go nie przyjmie, skopiuj albo przepisz dokładny komunikat i idź dalej, a prowadzący pokaże budżet na swojej subskrypcji<ul>
+<li class="done"><span class="kind">Ma wyjść</span> budżet grupy zasobów z trzema progami alertów (i budżet subskrypcji, jeśli nie powstał na spotkaniu 1) albo zapisany komunikat, którym portal go odrzucił</li>
+<li class="ref"><span class="kind">Instrukcja</span> <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-1-identities-governance/1.3-governance/lab-guide-1.3.md#step-1317-create-resource-group-budget">1.3.17</a> · <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-1-identities-governance/1.3-governance/lab-guide-1.3.md#step-1315-create-a-subscription-budget">1.3.15</a> · <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-1-identities-governance/1.3-governance/lab-guide-1.3.md#step-1316-configure-budget-alerts">1.3.16</a></li>
 </ul>
-</li>
-</ul>
+</div></li>
+</ol>
 <h2 id="czego-z-labów-nie-robisz">Czego z labów nie robisz</h2>
 <p>Kroki poniżej mijasz świadomie. Jeśli lab guide każe Ci coś zrobić, a nie ma tego na liście wyżej, to jest to jeden z nich.</p>
 <ul>
@@ -846,7 +1009,7 @@ pre {
 <li><input type="checkbox"> Jeśli coś się wysypało: <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-1-identities-governance/1.2-rbac/lab-guide-1.2.md#-troubleshooting">Troubleshooting labu 1.2</a></li>
 </ul>
 
-<nav class="pagenav bottom"><a href="../01/prolog.html">← Spotkanie 1: Założenie studia</a><a href="../index.html">Strona główna</a><a href="../03/prolog.html">Spotkanie 3: Fundamenty i mury świata →</a></nav>
+<nav class="pagenav bottom" aria-label="Sąsiednie spotkania"><a href="../01/prolog.html">← Spotkanie 1: Założenie studia</a><a href="../index.html">Strona główna</a><a href="../03/prolog.html">Spotkanie 3: Fundamenty i mury świata →</a></nav>
 <div class="sig"><div><div class="sig-name">Marcin Biszczanik</div><div class="sig-motto">Złożone systemy. Ludzki język.</div></div><a class="sig-url" href="https://www.linkedin.com/in/marcin-biszczanik">in/marcin-biszczanik</a></div>
 </main><script>(() => {
   const button = document.querySelector('.theme-toggle');
@@ -880,4 +1043,58 @@ pre {
     }
     setTimeout(() => (button.textContent = 'Kopiuj'), 2000);
   });
-}</script></body></html>
+}</script><script>(function page() {
+  // Tabela, która się przewija, musi dać się przewinąć z klawiatury.
+  for (const table of document.querySelectorAll('table')) {
+    if (table.scrollWidth > table.clientWidth) table.tabIndex = 0;
+  }
+  const toc = document.querySelector('details.toc');
+  if (toc && matchMedia('(max-width: 600px)').matches) toc.open = false;
+
+  const boxes = [...document.querySelectorAll('main input[type="checkbox"]')];
+  if (!boxes.length) return;
+
+  // Kluczem jest treść pozycji bez numeru: nowy krok w środku trasy nie przenosi odhaczeń na inne.
+  const keys = boxes.map((box) => {
+    const li = box.closest('li');
+    const own = (li.querySelector(':scope > .txt') ?? li).cloneNode(true);
+    own.querySelectorAll('ul, ol').forEach((list) => list.remove());
+    const text = own.textContent.trim().replace(/\s+/g, ' ');
+    if (!box.closest('.num')) box.setAttribute('aria-label', text.slice(0, 80));
+    return text;
+  });
+  const store = `skycraft-done:${location.pathname}`;
+  let done = [];
+  try { done = JSON.parse(localStorage.getItem(store)) ?? []; } catch {}
+  boxes.forEach((box, i) => (box.checked = done.includes(keys[i])));
+
+  const steps = boxes.filter((box) => box.closest('.num'));
+  const headings = [...document.querySelectorAll('h2[id^="blok-"]')];
+  const bar = document.createElement('div');
+  bar.className = 'progress';
+  bar.innerHTML = '<span></span><button type="button">Spis treści</button><button type="button">Wyczyść</button>';
+  const [status, contents, clear] = bar.children;
+  const render = () => {
+    const current = headings.filter((h) => h.getBoundingClientRect().top < innerHeight / 3).pop();
+    const count = steps.length ? `Kroki: ${steps.filter((b) => b.checked).length}/${steps.length}` : 'Postęp';
+    status.textContent = current ? `${current.textContent.split(':')[0]} · ${count}` : count;
+  };
+  const save = () => {
+    try { localStorage.setItem(store, JSON.stringify(keys.filter((_, i) => boxes[i].checked))); } catch {}
+    render();
+  };
+  document.addEventListener('change', (e) => boxes.includes(e.target) && save());
+  contents.addEventListener('click', () => {
+    if (!toc) return scrollTo(0, 0);
+    toc.open = true;
+    toc.scrollIntoView();
+  });
+  clear.addEventListener('click', () => {
+    if (!confirm('Usunąć wszystkie odhaczenia na tej stronie?')) return;
+    boxes.forEach((box) => (box.checked = false));
+    save();
+  });
+  (headings[0] ?? boxes[0].closest('ul, ol')).before(bar);
+  addEventListener('scroll', render, { passive: true });
+  render();
+})();</script></body></html>

@@ -16,6 +16,7 @@
   --sc-paper: #f2efe9;
   --sc-sky: #dde6f2;
   --sc-accent: #1d4ed8;
+  --sc-ok: #0b6b45;
   /* Tylko diagramy: obrys węzła i tekst na wyróżnieniu w kolorze akcentu. */
   --sc-node-line: #b9b0a0;
   --sc-invert: #ffffff;
@@ -38,6 +39,7 @@
     --sc-paper: #0e0e0f;
     --sc-sky: #0d1426;
     --sc-accent: #60a5fa;
+    --sc-ok: #4ade80;
     --sc-node-line: rgba(255, 255, 255, 0.3);
     --sc-invert: #0e0e0f;
   }
@@ -58,6 +60,7 @@
     --sc-paper: #0e0e0f;
     --sc-sky: #0d1426;
     --sc-accent: #60a5fa;
+    --sc-ok: #4ade80;
     --sc-node-line: rgba(255, 255, 255, 0.3);
     --sc-invert: #0e0e0f;
   }
@@ -381,6 +384,8 @@ details[open] > summary {
 }
 
 .pagenav a {
+  display: inline-block;
+  min-height: 24px;
   color: var(--sc-meta);
   text-decoration-color: var(--sc-rule);
 }
@@ -426,6 +431,7 @@ details[open] > summary {
   background: none;
   border: 0;
   padding: 0;
+  min-height: 24px;
   cursor: pointer;
 }
 
@@ -452,6 +458,8 @@ details[open] > summary {
   text-transform: uppercase;
   color: var(--sc-meta);
   margin-bottom: 0.4em;
+  cursor: pointer;
+  min-height: 24px;
 }
 
 .toc ul {
@@ -460,6 +468,12 @@ details[open] > summary {
   list-style: none;
   columns: 2;
   column-gap: 2em;
+}
+
+@media (max-width: 600px) {
+  .toc ul {
+    columns: 1;
+  }
 }
 
 .toc li {
@@ -500,6 +514,128 @@ details[open] > summary {
   color: var(--sc-soft);
 }
 
+/* Karty kroków quest logu (scripts/lib/queststep.mjs). */
+ol.steps {
+  list-style: none;
+  padding: 0;
+}
+
+ol.steps > li.step {
+  border: 1px solid var(--sc-rule);
+  border-left: 3px solid var(--sc-accent);
+  padding: 18px 20px;
+  margin: 0 0 18px;
+}
+
+ol.steps > li.step:has(.num input:checked) {
+  border-left-color: var(--sc-ok);
+}
+
+.step .num {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-family: var(--sc-mono);
+  font-size: 15px;
+  color: var(--sc-accent);
+}
+
+.step .num input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--sc-ok);
+}
+
+.step table {
+  font-size: 16px;
+}
+
+.step li.done,
+.step li.ref,
+.step li.tip {
+  padding-left: 0;
+}
+
+.step li.done::before,
+.step li.ref::before,
+.step li.tip::before {
+  content: none;
+}
+
+.step .kind {
+  display: block;
+  font-family: var(--sc-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sc-meta);
+}
+
+.step li.done {
+  border-left: 3px solid var(--sc-ok);
+  background: color-mix(in srgb, var(--sc-ok) 9%, transparent);
+  padding: 10px 14px;
+  color: var(--sc-ink);
+  font-size: 16px;
+}
+
+.step li.done .kind {
+  color: var(--sc-ok);
+}
+
+.step li.ref {
+  font-size: 15px;
+  color: var(--sc-soft);
+}
+
+.step li.ref .kind {
+  display: inline;
+  margin-right: 8px;
+}
+
+.step :not(pre) > code {
+  background: color-mix(in srgb, var(--sc-accent) 12%, transparent);
+  color: var(--sc-ink);
+  padding: 1px 5px;
+}
+
+/* Pasek postępu (scripts/lib/pagescript.mjs). */
+.progress {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 0;
+  background: var(--sc-paper);
+  border-bottom: 1px solid var(--sc-rule);
+  font-family: var(--sc-mono);
+  font-size: 13px;
+  color: var(--sc-ink);
+}
+
+.progress span {
+  margin-right: auto;
+}
+
+.progress button {
+  font: inherit;
+  min-height: 28px;
+  color: var(--sc-accent);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+h2,
+ol.steps > li.step {
+  scroll-margin-top: 52px;
+}
+
 /* Druk (Ctrl+P): papier bez gradientu, pełna szerokość, bez podpisu; checkboxy zostają do odhaczania długopisem. */
 @page {
   margin: 18mm 16mm;
@@ -516,6 +652,7 @@ details[open] > summary {
 
   .pagenav,
   .toc,
+  .progress,
   .copy,
   .theme-toggle {
     display: none;
@@ -537,6 +674,10 @@ details[open] > summary {
 
   .sig {
     display: none;
+  }
+
+  ol.steps > li.step {
+    break-inside: auto;
   }
 
   h1 {
@@ -587,8 +728,8 @@ pre {
 </style></head>
 <body><main><div class="eyebrow"><a href="../index.html">SkyCraft: Akademia Chmury</a><button type="button" class="theme-toggle" hidden>Ciemny</button></div>
 <h1 id="quest-log-spotkanie-9-utrzymanie-świata">Quest log: Spotkanie 9: Utrzymanie świata</h1>
-<nav class="pagenav"><a href="../index.html">Strona główna</a><span class="sep">›</span><span>Spotkanie 9: Utrzymanie świata + New Game+</span><span class="sep">›</span><a href="prolog.html">Prolog</a><span class="sep">·</span><span class="current">Quest log</span></nav>
-<nav class="toc"><div class="toc-title">Na tej stronie</div><ul><li><a href="#blok-1-new-game-i-monitoring-w-kodzie-25-min">Blok 1: New Game+ i monitoring w kodzie (25 min)</a></li><li><a href="#blok-2-reguła-zbierania-danych-i-metryki-10-min">Blok 2: reguła zbierania danych i metryki (10 min)</a></li><li><a href="#blok-3-network-watcher-na-jednej-maszynie-30-min">Blok 3: Network Watcher na jednej maszynie (30 min)</a></li><li><a href="#blok-4-sejf-polityka-i-kopia-maszyny-świata-35-min">Blok 4: sejf, polityka i kopia maszyny świata (35 min)</a></li><li><a href="#blok-5-alert-metryczny-z-grupą-akcji-12-min">Blok 5: alert metryczny z grupą akcji (12 min)</a></li><li><a href="#blok-6-zapytania-kql-15-min">Blok 6: zapytania KQL (15 min)</a></li><li><a href="#blok-7-przywrócenie-dysku-z-kopii-15-min">Blok 7: przywrócenie dysku z kopii (15 min)</a></li><li><a href="#blok-8-koszt-semestru-w-cost-analysis-5-min">Blok 8: koszt semestru w Cost analysis (5 min)</a></li><li><a href="#czego-z-labów-nie-robisz">Czego z labów nie robisz</a></li><li><a href="#starter-monitoringu">Starter monitoringu</a></li><li><a href="#gdy-coś-nie-działa">Gdy coś nie działa</a></li><li><a href="#sprzątanie-15-min-wszyscy">Sprzątanie (15 min, wszyscy)</a></li><li><a href="#podsumowanie-kursu-12-min">Podsumowanie kursu (12 min)</a></li><li><a href="#side-questy">Side questy</a></li><li><a href="#na-koniec-mikroankieta">Na koniec: mikroankieta</a></li><li><a href="#zgłoś-błąd-w-labie">Zgłoś błąd w labie</a></li><li><a href="#ankieta-końcowa-kursu">Ankieta końcowa kursu</a></li><li><a href="#po-zajęciach">Po zajęciach</a></li></ul></nav>
+<nav class="pagenav" aria-label="Okruszki"><a href="../index.html">Strona główna</a><span class="sep">›</span><span>Spotkanie 9: Utrzymanie świata + New Game+</span><span class="sep">›</span><a href="prolog.html">Prolog</a><span class="sep">·</span><span class="current">Quest log</span></nav>
+<details class="toc" open><summary class="toc-title">Na tej stronie</summary><nav aria-label="Na tej stronie"><ul><li><a href="#blok-1-new-game-i-monitoring-w-kodzie-25-min">Blok 1: New Game+ i monitoring w kodzie (25 min)</a></li><li><a href="#blok-2-reguła-zbierania-danych-i-metryki-10-min">Blok 2: reguła zbierania danych i metryki (10 min)</a></li><li><a href="#blok-3-network-watcher-na-jednej-maszynie-30-min">Blok 3: Network Watcher na jednej maszynie (30 min)</a></li><li><a href="#blok-4-sejf-polityka-i-kopia-maszyny-świata-35-min">Blok 4: sejf, polityka i kopia maszyny świata (35 min)</a></li><li><a href="#blok-5-alert-metryczny-z-grupą-akcji-12-min">Blok 5: alert metryczny z grupą akcji (12 min)</a></li><li><a href="#blok-6-zapytania-kql-15-min">Blok 6: zapytania KQL (15 min)</a></li><li><a href="#blok-7-przywrócenie-dysku-z-kopii-15-min">Blok 7: przywrócenie dysku z kopii (15 min)</a></li><li><a href="#blok-8-koszt-semestru-w-cost-analysis-5-min">Blok 8: koszt semestru w Cost analysis (5 min)</a></li><li><a href="#czego-z-labów-nie-robisz">Czego z labów nie robisz</a></li><li><a href="#starter-monitoringu">Starter monitoringu</a></li><li><a href="#gdy-coś-nie-działa">Gdy coś nie działa</a></li><li><a href="#sprzątanie-15-min-wszyscy">Sprzątanie (15 min, wszyscy)</a></li><li><a href="#podsumowanie-kursu-12-min">Podsumowanie kursu (12 min)</a></li><li><a href="#side-questy">Side questy</a></li><li><a href="#na-koniec-mikroankieta">Na koniec: mikroankieta</a></li><li><a href="#zgłoś-błąd-w-labie">Zgłoś błąd w labie</a></li><li><a href="#ankieta-końcowa-kursu">Ankieta końcowa kursu</a></li><li><a href="#po-zajęciach">Po zajęciach</a></li></ul></nav></details>
 <p>Lab guide to mapa, ta strona to quest log. Nie czytasz labu od góry do dołu: skaczesz do kroków z listy poniżej, w tej kolejności, i odhaczasz po drodze. Każdy numer kroku jest linkiem prosto w to miejsce lab guide&#39;a. Kto skończy blok przed czasem, przechodzi do sekcji „Side questy”. Na końcu strony: sprzątanie na koniec kursu, podsumowanie i przepis na odbudowę całej platformy od zera.</p>
 <p><figure class="diagram" role="img" aria-label="Mapa platformy: spotkanie 9, cała platforma z monitoringiem i kopią"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 472" width="1120" height="472"><!-- svg-source:excalidraw --><metadata></metadata><defs></defs><g stroke-linecap="round"><g transform="translate(10 41) rotate(0 550 0)"><path d="M0 0 C270.64 0, 541.28 0, 1100 0 M0 0 C416.22 0, 832.44 0, 1100 0" stroke="#b9b0a0" stroke-width="1" fill="none"></path></g><g transform="translate(10 41) rotate(0 550 0)"><path d="M1076.51 8.55 C1082.29 6.45, 1088.07 4.34, 1100 0 M1076.51 8.55 C1085.4 5.32, 1094.29 2.08, 1100 0" stroke="#b9b0a0" stroke-width="1" fill="none"></path></g><g transform="translate(10 41) rotate(0 550 0)"><path d="M1076.51 -8.55 C1082.29 -6.45, 1088.07 -4.34, 1100 0 M1076.51 -8.55 C1085.4 -5.32, 1094.29 -2.08, 1100 0" stroke="#b9b0a0" stroke-width="1" fill="none"></path></g></g><mask></mask><g transform="translate(10 10) rotate(0 58.5 9.375)"><text x="0" y="14.5751953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#4a4635" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">SPOTKANIA 1–2</text></g><g stroke-linecap="round" transform="translate(108 35) rotate(0 6 6)"><path d="M12 6 C12 6.35, 11.97 6.7, 11.91 7.04 C11.85 7.38, 11.76 7.73, 11.64 8.05 C11.52 8.38, 11.37 8.7, 11.2 9 C11.02 9.3, 10.82 9.59, 10.6 9.86 C10.37 10.12, 10.12 10.37, 9.86 10.6 C9.59 10.82, 9.3 11.02, 9 11.2 C8.7 11.37, 8.38 11.52, 8.05 11.64 C7.73 11.76, 7.38 11.85, 7.04 11.91 C6.7 11.97, 6.35 12, 6 12 C5.65 12, 5.3 11.97, 4.96 11.91 C4.62 11.85, 4.27 11.76, 3.95 11.64 C3.62 11.52, 3.3 11.37, 3 11.2 C2.7 11.02, 2.41 10.82, 2.14 10.6 C1.88 10.37, 1.63 10.12, 1.4 9.86 C1.18 9.59, 0.98 9.3, 0.8 9 C0.63 8.7, 0.48 8.38, 0.36 8.05 C0.24 7.73, 0.15 7.38, 0.09 7.04 C0.03 6.7, 0 6.35, 0 6 C0 5.65, 0.03 5.3, 0.09 4.96 C0.15 4.62, 0.24 4.27, 0.36 3.95 C0.48 3.62, 0.63 3.3, 0.8 3 C0.98 2.7, 1.18 2.41, 1.4 2.14 C1.63 1.88, 1.88 1.63, 2.14 1.4 C2.41 1.18, 2.7 0.98, 3 0.8 C3.3 0.63, 3.62 0.48, 3.95 0.36 C4.27 0.24, 4.62 0.15, 4.96 0.09 C5.3 0.03, 5.65 0, 6 0 C6.35 0, 6.7 0.03, 7.04 0.09 C7.38 0.15, 7.73 0.24, 8.05 0.36 C8.38 0.48, 8.7 0.63, 9 0.8 C9.3 0.98, 9.59 1.18, 9.86 1.4 C10.12 1.63, 10.37 1.88, 10.6 2.14 C10.82 2.41, 11.02 2.7, 11.2 3 C11.37 3.3, 11.52 3.62, 11.64 3.95 C11.76 4.27, 11.85 4.62, 11.91 4.96 C11.97 5.3, 11.98 5.83, 12 6 C12.02 6.17, 12.02 5.83, 12 6" stroke="none" stroke-width="0" fill="#f2efe9"></path><path d="M12 6 C12 6.35, 11.97 6.7, 11.91 7.04 C11.85 7.38, 11.76 7.73, 11.64 8.05 C11.52 8.38, 11.37 8.7, 11.2 9 C11.02 9.3, 10.82 9.59, 10.6 9.86 C10.37 10.12, 10.12 10.37, 9.86 10.6 C9.59 10.82, 9.3 11.02, 9 11.2 C8.7 11.37, 8.38 11.52, 8.05 11.64 C7.73 11.76, 7.38 11.85, 7.04 11.91 C6.7 11.97, 6.35 12, 6 12 C5.65 12, 5.3 11.97, 4.96 11.91 C4.62 11.85, 4.27 11.76, 3.95 11.64 C3.62 11.52, 3.3 11.37, 3 11.2 C2.7 11.02, 2.41 10.82, 2.14 10.6 C1.88 10.37, 1.63 10.12, 1.4 9.86 C1.18 9.59, 0.98 9.3, 0.8 9 C0.63 8.7, 0.48 8.38, 0.36 8.05 C0.24 7.73, 0.15 7.38, 0.09 7.04 C0.03 6.7, 0 6.35, 0 6 C0 5.65, 0.03 5.3, 0.09 4.96 C0.15 4.62, 0.24 4.27, 0.36 3.95 C0.48 3.62, 0.63 3.3, 0.8 3 C0.98 2.7, 1.18 2.41, 1.4 2.14 C1.63 1.88, 1.88 1.63, 2.14 1.4 C2.41 1.18, 2.7 0.98, 3 0.8 C3.3 0.63, 3.62 0.48, 3.95 0.36 C4.27 0.24, 4.62 0.15, 4.96 0.09 C5.3 0.03, 5.65 0, 6 0 C6.35 0, 6.7 0.03, 7.04 0.09 C7.38 0.15, 7.73 0.24, 8.05 0.36 C8.38 0.48, 8.7 0.63, 9 0.8 C9.3 0.98, 9.59 1.18, 9.86 1.4 C10.12 1.63, 10.37 1.88, 10.6 2.14 C10.82 2.41, 11.02 2.7, 11.2 3 C11.37 3.3, 11.52 3.62, 11.64 3.95 C11.76 4.27, 11.85 4.62, 11.91 4.96 C11.97 5.3, 11.98 5.83, 12 6 C12.02 6.17, 12.02 5.83, 12 6" stroke="#656056" stroke-width="1" fill="none"></path></g><g stroke-linecap="round" transform="translate(10 54) rotate(0 104 45)"><path d="M0 0 L208 0 L208 90 L0 90" stroke="none" stroke-width="0" fill="#f2efe9"></path><path d="M0 0 C51.18 0, 102.36 0, 208 0 M0 0 C43.75 0, 87.5 0, 208 0 M208 0 C208 34.23, 208 68.47, 208 90 M208 0 C208 20.78, 208 41.55, 208 90 M208 90 C143.9 90, 79.8 90, 0 90 M208 90 C158.01 90, 108.01 90, 0 90 M0 90 C0 68.25, 0 46.5, 0 0 M0 90 C0 64.08, 0 38.16, 0 0" stroke="#b9b0a0" stroke-width="1" fill="none"></path></g><g transform="translate(18 60) rotate(0 53 21.25)"><text x="0" y="15.21533203125" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="17px" fill="#14130f" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Tożsamości</text><text x="0" y="36.46533203125" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="17px" fill="#14130f" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">i governance</text></g><g transform="translate(18 104) rotate(0 101.5 18.75)"><text x="0" y="13.42529296875" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="15px" fill="#4a4635" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Entra ID, persony, grupy</text><text x="0" y="32.17529296875" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="15px" fill="#4a4635" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">RBAC, tagi, policy, budżet</text></g><g transform="translate(233 10) rotate(0 49.5 9.375)"><text x="0" y="14.5751953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#4a4635" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">SPOTKANIE 3</text></g><g stroke-linecap="round" transform="translate(331 35) rotate(0 6 6)"><path d="M12 6 C12 6.35, 11.97 6.7, 11.91 7.04 C11.85 7.38, 11.76 7.73, 11.64 8.05 C11.52 8.38, 11.37 8.7, 11.2 9 C11.02 9.3, 10.82 9.59, 10.6 9.86 C10.37 10.12, 10.12 10.37, 9.86 10.6 C9.59 10.82, 9.3 11.02, 9 11.2 C8.7 11.37, 8.38 11.52, 8.05 11.64 C7.73 11.76, 7.38 11.85, 7.04 11.91 C6.7 11.97, 6.35 12, 6 12 C5.65 12, 5.3 11.97, 4.96 11.91 C4.62 11.85, 4.27 11.76, 3.95 11.64 C3.62 11.52, 3.3 11.37, 3 11.2 C2.7 11.02, 2.41 10.82, 2.14 10.6 C1.88 10.37, 1.63 10.12, 1.4 9.86 C1.18 9.59, 0.98 9.3, 0.8 9 C0.63 8.7, 0.48 8.38, 0.36 8.05 C0.24 7.73, 0.15 7.38, 0.09 7.04 C0.03 6.7, 0 6.35, 0 6 C0 5.65, 0.03 5.3, 0.09 4.96 C0.15 4.62, 0.24 4.27, 0.36 3.95 C0.48 3.62, 0.63 3.3, 0.8 3 C0.98 2.7, 1.18 2.41, 1.4 2.14 C1.63 1.88, 1.88 1.63, 2.14 1.4 C2.41 1.18, 2.7 0.98, 3 0.8 C3.3 0.63, 3.62 0.48, 3.95 0.36 C4.27 0.24, 4.62 0.15, 4.96 0.09 C5.3 0.03, 5.65 0, 6 0 C6.35 0, 6.7 0.03, 7.04 0.09 C7.38 0.15, 7.73 0.24, 8.05 0.36 C8.38 0.48, 8.7 0.63, 9 0.8 C9.3 0.98, 9.59 1.18, 9.86 1.4 C10.12 1.63, 10.37 1.88, 10.6 2.14 C10.82 2.41, 11.02 2.7, 11.2 3 C11.37 3.3, 11.52 3.62, 11.64 3.95 C11.76 4.27, 11.85 4.62, 11.91 4.96 C11.97 5.3, 11.98 5.83, 12 6 C12.02 6.17, 12.02 5.83, 12 6" stroke="none" stroke-width="0" fill="#f2efe9"></path><path d="M12 6 C12 6.35, 11.97 6.7, 11.91 7.04 C11.85 7.38, 11.76 7.73, 11.64 8.05 C11.52 8.38, 11.37 8.7, 11.2 9 C11.02 9.3, 10.82 9.59, 10.6 9.86 C10.37 10.12, 10.12 10.37, 9.86 10.6 C9.59 10.82, 9.3 11.02, 9 11.2 C8.7 11.37, 8.38 11.52, 8.05 11.64 C7.73 11.76, 7.38 11.85, 7.04 11.91 C6.7 11.97, 6.35 12, 6 12 C5.65 12, 5.3 11.97, 4.96 11.91 C4.62 11.85, 4.27 11.76, 3.95 11.64 C3.62 11.52, 3.3 11.37, 3 11.2 C2.7 11.02, 2.41 10.82, 2.14 10.6 C1.88 10.37, 1.63 10.12, 1.4 9.86 C1.18 9.59, 0.98 9.3, 0.8 9 C0.63 8.7, 0.48 8.38, 0.36 8.05 C0.24 7.73, 0.15 7.38, 0.09 7.04 C0.03 6.7, 0 6.35, 0 6 C0 5.65, 0.03 5.3, 0.09 4.96 C0.15 4.62, 0.24 4.27, 0.36 3.95 C0.48 3.62, 0.63 3.3, 0.8 3 C0.98 2.7, 1.18 2.41, 1.4 2.14 C1.63 1.88, 1.88 1.63, 2.14 1.4 C2.41 1.18, 2.7 0.98, 3 0.8 C3.3 0.63, 3.62 0.48, 3.95 0.36 C4.27 0.24, 4.62 0.15, 4.96 0.09 C5.3 0.03, 5.65 0, 6 0 C6.35 0, 6.7 0.03, 7.04 0.09 C7.38 0.15, 7.73 0.24, 8.05 0.36 C8.38 0.48, 8.7 0.63, 9 0.8 C9.3 0.98, 9.59 1.18, 9.86 1.4 C10.12 1.63, 10.37 1.88, 10.6 2.14 C10.82 2.41, 11.02 2.7, 11.2 3 C11.37 3.3, 11.52 3.62, 11.64 3.95 C11.76 4.27, 11.85 4.62, 11.91 4.96 C11.97 5.3, 11.98 5.83, 12 6 C12.02 6.17, 12.02 5.83, 12 6" stroke="#656056" stroke-width="1" fill="none"></path></g><g stroke-linecap="round" transform="translate(233 54) rotate(0 104 45)"><path d="M0 0 L208 0 L208 90 L0 90" stroke="none" stroke-width="0" fill="#f2efe9"></path><path d="M0 0 C51.19 0, 102.38 0, 208 0 M0 0 C68.7 0, 137.4 0, 208 0 M208 0 C208 29.85, 208 59.71, 208 90 M208 0 C208 34.53, 208 69.06, 208 90 M208 90 C140.75 90, 73.5 90, 0 90 M208 90 C156.11 90, 104.23 90, 0 90 M0 90 C0 67.63, 0 45.26, 0 0 M0 90 C0 71.71, 0 53.42, 0 0" stroke="#b9b0a0" stroke-width="1" fill="none"></path></g><g transform="translate(241 60) rotate(0 22 10.625)"><text x="0" y="15.21533203125" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="17px" fill="#14130f" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Sieci</text></g><g transform="translate(241 104) rotate(0 70 18.75)"><text x="0" y="13.42529296875" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="15px" fill="#4a4635" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Hub i spoke, NSG</text><text x="0" y="32.17529296875" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="15px" fill="#4a4635" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">DNS, load balancer</text></g><g transform="translate(456 10) rotate(0 58.5 9.375)"><text x="0" y="14.5751953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#4a4635" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">SPOTKANIA 4–5</text></g><g stroke-linecap="round" transform="translate(554 35) rotate(0 6 6)"><path d="M12 6 C12 6.35, 11.97 6.7, 11.91 7.04 C11.85 7.38, 11.76 7.73, 11.64 8.05 C11.52 8.38, 11.37 8.7, 11.2 9 C11.02 9.3, 10.82 9.59, 10.6 9.86 C10.37 10.12, 10.12 10.37, 9.86 10.6 C9.59 10.82, 9.3 11.02, 9 11.2 C8.7 11.37, 8.38 11.52, 8.05 11.64 C7.73 11.76, 7.38 11.85, 7.04 11.91 C6.7 11.97, 6.35 12, 6 12 C5.65 12, 5.3 11.97, 4.96 11.91 C4.62 11.85, 4.27 11.76, 3.95 11.64 C3.62 11.52, 3.3 11.37, 3 11.2 C2.7 11.02, 2.41 10.82, 2.14 10.6 C1.88 10.37, 1.63 10.12, 1.4 9.86 C1.18 9.59, 0.98 9.3, 0.8 9 C0.63 8.7, 0.48 8.38, 0.36 8.05 C0.24 7.73, 0.15 7.38, 0.09 7.04 C0.03 6.7, 0 6.35, 0 6 C0 5.65, 0.03 5.3, 0.09 4.96 C0.15 4.62, 0.24 4.27, 0.36 3.95 C0.48 3.62, 0.63 3.3, 0.8 3 C0.98 2.7, 1.18 2.41, 1.4 2.14 C1.63 1.88, 1.88 1.63, 2.14 1.4 C2.41 1.18, 2.7 0.98, 3 0.8 C3.3 0.63, 3.62 0.48, 3.95 0.36 C4.27 0.24, 4.62 0.15, 4.96 0.09 C5.3 0.03, 5.65 0, 6 0 C6.35 0, 6.7 0.03, 7.04 0.09 C7.38 0.15, 7.73 0.24, 8.05 0.36 C8.38 0.48, 8.7 0.63, 9 0.8 C9.3 0.98, 9.59 1.18, 9.86 1.4 C10.12 1.63, 10.37 1.88, 10.6 2.14 C10.82 2.41, 11.02 2.7, 11.2 3 C11.37 3.3, 11.52 3.62, 11.64 3.95 C11.76 4.27, 11.85 4.62, 11.91 4.96 C11.97 5.3, 11.98 5.83, 12 6 C12.02 6.17, 12.02 5.83, 12 6" stroke="none" stroke-width="0" fill="#f2efe9"></path><path d="M12 6 C12 6.35, 11.97 6.7, 11.91 7.04 C11.85 7.38, 11.76 7.73, 11.64 8.05 C11.52 8.38, 11.37 8.7, 11.2 9 C11.02 9.3, 10.82 9.59, 10.6 9.86 C10.37 10.12, 10.12 10.37, 9.86 10.6 C9.59 10.82, 9.3 11.02, 9 11.2 C8.7 11.37, 8.38 11.52, 8.05 11.64 C7.73 11.76, 7.38 11.85, 7.04 11.91 C6.7 11.97, 6.35 12, 6 12 C5.65 12, 5.3 11.97, 4.96 11.91 C4.62 11.85, 4.27 11.76, 3.95 11.64 C3.62 11.52, 3.3 11.37, 3 11.2 C2.7 11.02, 2.41 10.82, 2.14 10.6 C1.88 10.37, 1.63 10.12, 1.4 9.86 C1.18 9.59, 0.98 9.3, 0.8 9 C0.63 8.7, 0.48 8.38, 0.36 8.05 C0.24 7.73, 0.15 7.38, 0.09 7.04 C0.03 6.7, 0 6.35, 0 6 C0 5.65, 0.03 5.3, 0.09 4.96 C0.15 4.62, 0.24 4.27, 0.36 3.95 C0.48 3.62, 0.63 3.3, 0.8 3 C0.98 2.7, 1.18 2.41, 1.4 2.14 C1.63 1.88, 1.88 1.63, 2.14 1.4 C2.41 1.18, 2.7 0.98, 3 0.8 C3.3 0.63, 3.62 0.48, 3.95 0.36 C4.27 0.24, 4.62 0.15, 4.96 0.09 C5.3 0.03, 5.65 0, 6 0 C6.35 0, 6.7 0.03, 7.04 0.09 C7.38 0.15, 7.73 0.24, 8.05 0.36 C8.38 0.48, 8.7 0.63, 9 0.8 C9.3 0.98, 9.59 1.18, 9.86 1.4 C10.12 1.63, 10.37 1.88, 10.6 2.14 C10.82 2.41, 11.02 2.7, 11.2 3 C11.37 3.3, 11.52 3.62, 11.64 3.95 C11.76 4.27, 11.85 4.62, 11.91 4.96 C11.97 5.3, 11.98 5.83, 12 6 C12.02 6.17, 12.02 5.83, 12 6" stroke="#656056" stroke-width="1" fill="none"></path></g><g stroke-linecap="round" transform="translate(456 54) rotate(0 104 45)"><path d="M0 0 L208 0 L208 90 L0 90" stroke="none" stroke-width="0" fill="#f2efe9"></path><path d="M0 0 C51.2 0, 102.4 0, 208 0 M0 0 C52.05 0, 104.09 0, 208 0 M208 0 C208 25.47, 208 50.95, 208 90 M208 0 C208 30.28, 208 60.57, 208 90 M208 90 C137.6 90, 67.21 90, 0 90 M208 90 C154.22 90, 100.45 90, 0 90 M0 90 C0 67.01, 0 44.03, 0 0 M0 90 C0 61.34, 0 32.68, 0 0" stroke="#b9b0a0" stroke-width="1" fill="none"></path></g><g transform="translate(464 60) rotate(0 97 10.625)"><text x="0" y="15.21533203125" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="17px" fill="#14130f" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Infrastructure as Code</text></g><g transform="translate(464 104) rotate(0 78 18.75)"><text x="0" y="13.42529296875" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="15px" fill="#4a4635" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Moduły i parametry</text><text x="0" y="32.17529296875" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="15px" fill="#4a4635" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">save game, load game</text></g><g transform="translate(679 10) rotate(0 58.5 9.375)"><text x="0" y="14.5751953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#4a4635" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">SPOTKANIA 6–7</text></g><g stroke-linecap="round" transform="translate(777 35) rotate(0 6 6)"><path d="M12 6 C12 6.35, 11.97 6.7, 11.91 7.04 C11.85 7.38, 11.76 7.73, 11.64 8.05 C11.52 8.38, 11.37 8.7, 11.2 9 C11.02 9.3, 10.82 9.59, 10.6 9.86 C10.37 10.12, 10.12 10.37, 9.86 10.6 C9.59 10.82, 9.3 11.02, 9 11.2 C8.7 11.37, 8.38 11.52, 8.05 11.64 C7.73 11.76, 7.38 11.85, 7.04 11.91 C6.7 11.97, 6.35 12, 6 12 C5.65 12, 5.3 11.97, 4.96 11.91 C4.62 11.85, 4.27 11.76, 3.95 11.64 C3.62 11.52, 3.3 11.37, 3 11.2 C2.7 11.02, 2.41 10.82, 2.14 10.6 C1.88 10.37, 1.63 10.12, 1.4 9.86 C1.18 9.59, 0.98 9.3, 0.8 9 C0.63 8.7, 0.48 8.38, 0.36 8.05 C0.24 7.73, 0.15 7.38, 0.09 7.04 C0.03 6.7, 0 6.35, 0 6 C0 5.65, 0.03 5.3, 0.09 4.96 C0.15 4.62, 0.24 4.27, 0.36 3.95 C0.48 3.62, 0.63 3.3, 0.8 3 C0.98 2.7, 1.18 2.41, 1.4 2.14 C1.63 1.88, 1.88 1.63, 2.14 1.4 C2.41 1.18, 2.7 0.98, 3 0.8 C3.3 0.63, 3.62 0.48, 3.95 0.36 C4.27 0.24, 4.62 0.15, 4.96 0.09 C5.3 0.03, 5.65 0, 6 0 C6.35 0, 6.7 0.03, 7.04 0.09 C7.38 0.15, 7.73 0.24, 8.05 0.36 C8.38 0.48, 8.7 0.63, 9 0.8 C9.3 0.98, 9.59 1.18, 9.86 1.4 C10.12 1.63, 10.37 1.88, 10.6 2.14 C10.82 2.41, 11.02 2.7, 11.2 3 C11.37 3.3, 11.52 3.62, 11.64 3.95 C11.76 4.27, 11.85 4.62, 11.91 4.96 C11.97 5.3, 11.98 5.83, 12 6 C12.02 6.17, 12.02 5.83, 12 6" stroke="none" stroke-width="0" fill="#f2efe9"></path><path d="M12 6 C12 6.35, 11.97 6.7, 11.91 7.04 C11.85 7.38, 11.76 7.73, 11.64 8.05 C11.52 8.38, 11.37 8.7, 11.2 9 C11.02 9.3, 10.82 9.59, 10.6 9.86 C10.37 10.12, 10.12 10.37, 9.86 10.6 C9.59 10.82, 9.3 11.02, 9 11.2 C8.7 11.37, 8.38 11.52, 8.05 11.64 C7.73 11.76, 7.38 11.85, 7.04 11.91 C6.7 11.97, 6.35 12, 6 12 C5.65 12, 5.3 11.97, 4.96 11.91 C4.62 11.85, 4.27 11.76, 3.95 11.64 C3.62 11.52, 3.3 11.37, 3 11.2 C2.7 11.02, 2.41 10.82, 2.14 10.6 C1.88 10.37, 1.63 10.12, 1.4 9.86 C1.18 9.59, 0.98 9.3, 0.8 9 C0.63 8.7, 0.48 8.38, 0.36 8.05 C0.24 7.73, 0.15 7.38, 0.09 7.04 C0.03 6.7, 0 6.35, 0 6 C0 5.65, 0.03 5.3, 0.09 4.96 C0.15 4.62, 0.24 4.27, 0.36 3.95 C0.48 3.62, 0.63 3.3, 0.8 3 C0.98 2.7, 1.18 2.41, 1.4 2.14 C1.63 1.88, 1.88 1.63, 2.14 1.4 C2.41 1.18, 2.7 0.98, 3 0.8 C3.3 0.63, 3.62 0.48, 3.95 0.36 C4.27 0.24, 4.62 0.15, 4.96 0.09 C5.3 0.03, 5.65 0, 6 0 C6.35 0, 6.7 0.03, 7.04 0.09 C7.38 0.15, 7.73 0.24, 8.05 0.36 C8.38 0.48, 8.7 0.63, 9 0.8 C9.3 0.98, 9.59 1.18, 9.86 1.4 C10.12 1.63, 10.37 1.88, 10.6 2.14 C10.82 2.41, 11.02 2.7, 11.2 3 C11.37 3.3, 11.52 3.62, 11.64 3.95 C11.76 4.27, 11.85 4.62, 11.91 4.96 C11.97 5.3, 11.98 5.83, 12 6 C12.02 6.17, 12.02 5.83, 12 6" stroke="#656056" stroke-width="1" fill="none"></path></g><g stroke-linecap="round" transform="translate(679 54) rotate(0 104 45)"><path d="M0 0 L208 0 L208 90 L0 90" stroke="none" stroke-width="0" fill="#f2efe9"></path><path d="M0 0 C51.21 0, 102.42 0, 208 0 M0 0 C76.99 0, 153.99 0, 208 0 M208 0 C208 21.09, 208 42.19, 208 90 M208 0 C208 26.04, 208 52.07, 208 90 M208 90 C134.46 90, 60.91 90, 0 90 M208 90 C152.33 90, 96.66 90, 0 90 M0 90 C0 66.39, 0 42.79, 0 0 M0 90 C0 68.97, 0 47.94, 0 0" stroke="#b9b0a0" stroke-width="1" fill="none"></path></g><g transform="translate(687 60) rotate(0 31 10.625)"><text x="0" y="15.21533203125" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="17px" fill="#14130f" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Compute</text></g><g transform="translate(687 104) rotate(0 82 18.75)"><text x="0" y="13.42529296875" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="15px" fill="#4a4635" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Maszyna świata, panel</text><text x="0" y="32.17529296875" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="15px" fill="#4a4635" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">rejestr, tożsamość</text></g><g transform="translate(902 10) rotate(0 49.5 9.375)"><text x="0" y="14.5751953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#4a4635" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">SPOTKANIE 8</text></g><g stroke-linecap="round" transform="translate(1000 35) rotate(0 6 6)"><path d="M12 6 C12 6.35, 11.97 6.7, 11.91 7.04 C11.85 7.38, 11.76 7.73, 11.64 8.05 C11.52 8.38, 11.37 8.7, 11.2 9 C11.02 9.3, 10.82 9.59, 10.6 9.86 C10.37 10.12, 10.12 10.37, 9.86 10.6 C9.59 10.82, 9.3 11.02, 9 11.2 C8.7 11.37, 8.38 11.52, 8.05 11.64 C7.73 11.76, 7.38 11.85, 7.04 11.91 C6.7 11.97, 6.35 12, 6 12 C5.65 12, 5.3 11.97, 4.96 11.91 C4.62 11.85, 4.27 11.76, 3.95 11.64 C3.62 11.52, 3.3 11.37, 3 11.2 C2.7 11.02, 2.41 10.82, 2.14 10.6 C1.88 10.37, 1.63 10.12, 1.4 9.86 C1.18 9.59, 0.98 9.3, 0.8 9 C0.63 8.7, 0.48 8.38, 0.36 8.05 C0.24 7.73, 0.15 7.38, 0.09 7.04 C0.03 6.7, 0 6.35, 0 6 C0 5.65, 0.03 5.3, 0.09 4.96 C0.15 4.62, 0.24 4.27, 0.36 3.95 C0.48 3.62, 0.63 3.3, 0.8 3 C0.98 2.7, 1.18 2.41, 1.4 2.14 C1.63 1.88, 1.88 1.63, 2.14 1.4 C2.41 1.18, 2.7 0.98, 3 0.8 C3.3 0.63, 3.62 0.48, 3.95 0.36 C4.27 0.24, 4.62 0.15, 4.96 0.09 C5.3 0.03, 5.65 0, 6 0 C6.35 0, 6.7 0.03, 7.04 0.09 C7.38 0.15, 7.73 0.24, 8.05 0.36 C8.38 0.48, 8.7 0.63, 9 0.8 C9.3 0.98, 9.59 1.18, 9.86 1.4 C10.12 1.63, 10.37 1.88, 10.6 2.14 C10.82 2.41, 11.02 2.7, 11.2 3 C11.37 3.3, 11.52 3.62, 11.64 3.95 C11.76 4.27, 11.85 4.62, 11.91 4.96 C11.97 5.3, 11.98 5.83, 12 6 C12.02 6.17, 12.02 5.83, 12 6" stroke="none" stroke-width="0" fill="#f2efe9"></path><path d="M12 6 C12 6.35, 11.97 6.7, 11.91 7.04 C11.85 7.38, 11.76 7.73, 11.64 8.05 C11.52 8.38, 11.37 8.7, 11.2 9 C11.02 9.3, 10.82 9.59, 10.6 9.86 C10.37 10.12, 10.12 10.37, 9.86 10.6 C9.59 10.82, 9.3 11.02, 9 11.2 C8.7 11.37, 8.38 11.52, 8.05 11.64 C7.73 11.76, 7.38 11.85, 7.04 11.91 C6.7 11.97, 6.35 12, 6 12 C5.65 12, 5.3 11.97, 4.96 11.91 C4.62 11.85, 4.27 11.76, 3.95 11.64 C3.62 11.52, 3.3 11.37, 3 11.2 C2.7 11.02, 2.41 10.82, 2.14 10.6 C1.88 10.37, 1.63 10.12, 1.4 9.86 C1.18 9.59, 0.98 9.3, 0.8 9 C0.63 8.7, 0.48 8.38, 0.36 8.05 C0.24 7.73, 0.15 7.38, 0.09 7.04 C0.03 6.7, 0 6.35, 0 6 C0 5.65, 0.03 5.3, 0.09 4.96 C0.15 4.62, 0.24 4.27, 0.36 3.95 C0.48 3.62, 0.63 3.3, 0.8 3 C0.98 2.7, 1.18 2.41, 1.4 2.14 C1.63 1.88, 1.88 1.63, 2.14 1.4 C2.41 1.18, 2.7 0.98, 3 0.8 C3.3 0.63, 3.62 0.48, 3.95 0.36 C4.27 0.24, 4.62 0.15, 4.96 0.09 C5.3 0.03, 5.65 0, 6 0 C6.35 0, 6.7 0.03, 7.04 0.09 C7.38 0.15, 7.73 0.24, 8.05 0.36 C8.38 0.48, 8.7 0.63, 9 0.8 C9.3 0.98, 9.59 1.18, 9.86 1.4 C10.12 1.63, 10.37 1.88, 10.6 2.14 C10.82 2.41, 11.02 2.7, 11.2 3 C11.37 3.3, 11.52 3.62, 11.64 3.95 C11.76 4.27, 11.85 4.62, 11.91 4.96 C11.97 5.3, 11.98 5.83, 12 6 C12.02 6.17, 12.02 5.83, 12 6" stroke="#656056" stroke-width="1" fill="none"></path></g><g stroke-linecap="round" transform="translate(902 54) rotate(0 104 45)"><path d="M0 0 L208 0 L208 90 L0 90" stroke="none" stroke-width="0" fill="#f2efe9"></path><path d="M0 0 C51.22 0, 102.44 0, 208 0 M0 0 C60.34 0, 120.68 0, 208 0 M208 0 C208 34.71, 208 69.43, 208 90 M208 0 C208 21.79, 208 43.58, 208 90 M208 90 C131.31 90, 54.62 90, 0 90 M208 90 C150.44 90, 92.88 90, 0 90 M0 90 C0 65.77, 0 41.55, 0 0 M0 90 C0 58.6, 0 27.21, 0 0" stroke="#b9b0a0" stroke-width="1" fill="none"></path></g><g transform="translate(910 60) rotate(0 31 10.625)"><text x="0" y="15.21533203125" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="17px" fill="#14130f" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Storage</text></g><g transform="translate(910 104) rotate(0 89.5 18.75)"><text x="0" y="13.42529296875" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="15px" fill="#4a4635" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Konto, kontener, udział</text><text x="0" y="32.17529296875" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="15px" fill="#4a4635" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">zapora konta</text></g><g transform="translate(10 152) rotate(0 135 9.375)"><text x="0" y="14.5751953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#1d4ed8" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">SPOTKANIE 9: UTRZYMANIE ŚWIATA</text></g><g stroke-linecap="round" transform="translate(554 177) rotate(0 6 6)"><path d="M12 6 C12 6.35, 11.97 6.7, 11.91 7.04 C11.85 7.38, 11.76 7.73, 11.64 8.05 C11.52 8.38, 11.37 8.7, 11.2 9 C11.02 9.3, 10.82 9.59, 10.6 9.86 C10.37 10.12, 10.12 10.37, 9.86 10.6 C9.59 10.82, 9.3 11.02, 9 11.2 C8.7 11.37, 8.38 11.52, 8.05 11.64 C7.73 11.76, 7.38 11.85, 7.04 11.91 C6.7 11.97, 6.35 12, 6 12 C5.65 12, 5.3 11.97, 4.96 11.91 C4.62 11.85, 4.27 11.76, 3.95 11.64 C3.62 11.52, 3.3 11.37, 3 11.2 C2.7 11.02, 2.41 10.82, 2.14 10.6 C1.88 10.37, 1.63 10.12, 1.4 9.86 C1.18 9.59, 0.98 9.3, 0.8 9 C0.63 8.7, 0.48 8.38, 0.36 8.05 C0.24 7.73, 0.15 7.38, 0.09 7.04 C0.03 6.7, 0 6.35, 0 6 C0 5.65, 0.03 5.3, 0.09 4.96 C0.15 4.62, 0.24 4.27, 0.36 3.95 C0.48 3.62, 0.63 3.3, 0.8 3 C0.98 2.7, 1.18 2.41, 1.4 2.14 C1.63 1.88, 1.88 1.63, 2.14 1.4 C2.41 1.18, 2.7 0.98, 3 0.8 C3.3 0.63, 3.62 0.48, 3.95 0.36 C4.27 0.24, 4.62 0.15, 4.96 0.09 C5.3 0.03, 5.65 0, 6 0 C6.35 0, 6.7 0.03, 7.04 0.09 C7.38 0.15, 7.73 0.24, 8.05 0.36 C8.38 0.48, 8.7 0.63, 9 0.8 C9.3 0.98, 9.59 1.18, 9.86 1.4 C10.12 1.63, 10.37 1.88, 10.6 2.14 C10.82 2.41, 11.02 2.7, 11.2 3 C11.37 3.3, 11.52 3.62, 11.64 3.95 C11.76 4.27, 11.85 4.62, 11.91 4.96 C11.97 5.3, 11.98 5.83, 12 6 C12.02 6.17, 12.02 5.83, 12 6" stroke="none" stroke-width="0" fill="#1d4ed8"></path><path d="M12 6 C12 6.35, 11.97 6.7, 11.91 7.04 C11.85 7.38, 11.76 7.73, 11.64 8.05 C11.52 8.38, 11.37 8.7, 11.2 9 C11.02 9.3, 10.82 9.59, 10.6 9.86 C10.37 10.12, 10.12 10.37, 9.86 10.6 C9.59 10.82, 9.3 11.02, 9 11.2 C8.7 11.37, 8.38 11.52, 8.05 11.64 C7.73 11.76, 7.38 11.85, 7.04 11.91 C6.7 11.97, 6.35 12, 6 12 C5.65 12, 5.3 11.97, 4.96 11.91 C4.62 11.85, 4.27 11.76, 3.95 11.64 C3.62 11.52, 3.3 11.37, 3 11.2 C2.7 11.02, 2.41 10.82, 2.14 10.6 C1.88 10.37, 1.63 10.12, 1.4 9.86 C1.18 9.59, 0.98 9.3, 0.8 9 C0.63 8.7, 0.48 8.38, 0.36 8.05 C0.24 7.73, 0.15 7.38, 0.09 7.04 C0.03 6.7, 0 6.35, 0 6 C0 5.65, 0.03 5.3, 0.09 4.96 C0.15 4.62, 0.24 4.27, 0.36 3.95 C0.48 3.62, 0.63 3.3, 0.8 3 C0.98 2.7, 1.18 2.41, 1.4 2.14 C1.63 1.88, 1.88 1.63, 2.14 1.4 C2.41 1.18, 2.7 0.98, 3 0.8 C3.3 0.63, 3.62 0.48, 3.95 0.36 C4.27 0.24, 4.62 0.15, 4.96 0.09 C5.3 0.03, 5.65 0, 6 0 C6.35 0, 6.7 0.03, 7.04 0.09 C7.38 0.15, 7.73 0.24, 8.05 0.36 C8.38 0.48, 8.7 0.63, 9 0.8 C9.3 0.98, 9.59 1.18, 9.86 1.4 C10.12 1.63, 10.37 1.88, 10.6 2.14 C10.82 2.41, 11.02 2.7, 11.2 3 C11.37 3.3, 11.52 3.62, 11.64 3.95 C11.76 4.27, 11.85 4.62, 11.91 4.96 C11.97 5.3, 11.98 5.83, 12 6 C12.02 6.17, 12.02 5.83, 12 6" stroke="#1d4ed8" stroke-width="1" fill="none"></path></g><g stroke-linecap="round" transform="translate(10 192) rotate(0 550 135)"><path d="M0 0 L1100 0 L1100 270 L0 270" stroke="none" stroke-width="0" fill="#dde6f2"></path><path d="M0 0 C270.92 0, 541.84 0, 1100 0 M0 0 C231.04 0, 462.08 0, 1100 0 M1100 0 C1100 91, 1100 182.01, 1100 270 M1100 0 C1100 106.63, 1100 213.26, 1100 270 M1100 270 C677.79 270, 255.58 270, 0 270 M1100 270 C785.6 270, 471.19 270, 0 270 M0 270 C0 195.47, 0 120.94, 0 0 M0 270 C0 198.7, 0 127.4, 0 0" stroke="#1d4ed8" stroke-width="1" fill="none"></path></g><g transform="translate(22 200) rotate(0 133.5 11.875)"><text x="0" y="17.00537109375" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="19px" fill="#14130f" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Monitoring i kopie zapasowe</text></g><g transform="translate(22 226) rotate(0 157.5 9.375)"><text x="0" y="14.5751953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#1d4ed8" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">grupa prod (New Game+ ze starterem)</text></g><g stroke-linecap="round" transform="translate(22 246) rotate(0 135 20.5)"><path d="M0 0 L270 0 L270 41 L0 41" stroke="none" stroke-width="0" fill="#f2efe9"></path><path d="M0 0 C66.51 0, 133.01 0, 270 0 M0 0 C65.34 0, 130.68 0, 270 0 M270 0 C270 14.26, 270 28.52, 270 41 M270 0 C270 10.11, 270 20.22, 270 41 M270 41 C174.72 41, 79.43 41, 0 41 M270 41 C180.56 41, 91.11 41, 0 41 M0 41 C0 27.87, 0 14.75, 0 0 M0 41 C0 25.7, 0 10.4, 0 0" stroke="#b9b0a0" stroke-width="1" fill="none"></path></g><g transform="translate(30 249) rotate(0 117 9.375)"><text x="0" y="14.5751953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#14130f" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">prod-skycraft-swc-world-vm</text></g><g transform="translate(30 268) rotate(0 121.5 9.375)"><text x="0" y="14.5751953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#656056" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">tożsamość systemowa + agent</text></g><g stroke-linecap="round" transform="translate(22 302) rotate(0 135 20.5)"><path d="M0 0 L270 0 L270 41 L0 41" stroke="none" stroke-width="0" fill="#f2efe9"></path><path d="M0 0 C66.51 0, 133.03 0, 270 0 M0 0 C73.97 0, 147.94 0, 270 0 M270 0 C270 14.7, 270 29.41, 270 41 M270 0 C270 12.23, 270 24.46, 270 41 M270 41 C183.06 41, 96.13 41, 0 41 M270 41 C168.28 41, 66.56 41, 0 41 M0 41 C0 26.06, 0 11.13, 0 0 M0 41 C0 29.42, 0 17.85, 0 0" stroke="#1d4ed8" stroke-width="2" fill="none"></path></g><g transform="translate(30 305) rotate(0 103.5 9.375)"><text x="0" y="14.5751953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#14130f" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">reguła zbierania danych</text></g><g transform="translate(30 324) rotate(0 112.5 9.375)"><text x="0" y="14.5751953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#656056" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">liczniki Perf → workspace</text></g><g stroke-linecap="round" transform="translate(22 358) rotate(0 135 20.5)"><path d="M0 0 L270 0 L270 41 L0 41" stroke="none" stroke-width="0" fill="#f2efe9"></path><path d="M0 0 C66.52 0, 133.04 0, 270 0 M0 0 C82.6 0, 165.2 0, 270 0 M270 0 C270 15.15, 270 30.3, 270 41 M270 0 C270 14.35, 270 28.7, 270 41 M270 41 C191.41 41, 112.83 41, 0 41 M270 41 C210.01 41, 150.02 41, 0 41 M0 41 C0 32.45, 0 23.91, 0 0 M0 41 C0 24.95, 0 8.9, 0 0" stroke="#1d4ed8" stroke-width="2" fill="none"></path></g><g transform="translate(30 361) rotate(0 94.5 9.375)"><text x="0" y="14.5751953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#14130f" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">prod-skycraft-swc-law</text></g><g transform="translate(30 380) rotate(0 108 9.375)"><text x="0" y="14.5751953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#656056" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Heartbeat, Perf · 30 dni</text></g><g stroke-linecap="round" transform="translate(22 414) rotate(0 135 20.5)"><path d="M0 0 L270 0 L270 41 L0 41" stroke="none" stroke-width="0" fill="#f2efe9"></path><path d="M0 0 C66.53 0, 133.05 0, 270 0 M0 0 C91.23 0, 182.46 0, 270 0 M270 0 C270 15.59, 270 31.18, 270 41 M270 0 C270 8.27, 270 16.54, 270 41 M270 41 C199.76 41, 129.52 41, 0 41 M270 41 C197.74 41, 125.47 41, 0 41 M0 41 C0 30.65, 0 20.29, 0 0 M0 41 C0 28.68, 0 16.35, 0 0" stroke="#b9b0a0" stroke-width="1" fill="none"></path></g><g transform="translate(30 417) rotate(0 126 9.375)"><text x="0" y="14.5751953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#14130f" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">alert CPU &gt; 80 + grupa akcji</text></g><g transform="translate(30 436) rotate(0 94.5 9.375)"><text x="0" y="14.5751953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#656056" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">z Portalu, nie z kodu</text></g><g stroke-linecap="round"><g transform="translate(157 287) rotate(0 0 7)"><path d="M0 0 C0 3.45, 0 6.9, 0 14 M0 0 C0 5.18, 0 10.36, 0 14" stroke="#1d4ed8" stroke-width="2" fill="none"></path></g><g transform="translate(157 287) rotate(0 0 7)"><path d="M-2.39 7.42 C-1.8 9.04, -1.21 10.66, 0 14 M-2.39 7.42 C-1.51 9.85, -0.62 12.29, 0 14" stroke="#1d4ed8" stroke-width="2" fill="none"></path></g><g transform="translate(157 287) rotate(0 0 7)"><path d="M2.39 7.42 C1.8 9.04, 1.21 10.66, 0 14 M2.39 7.42 C1.51 9.85, 0.62 12.29, 0 14" stroke="#1d4ed8" stroke-width="2" fill="none"></path></g></g><mask></mask><g stroke-linecap="round"><g transform="translate(157 343) rotate(0 0 7)"><path d="M0 0 C0 3.45, 0 6.9, 0 14 M0 0 C0 4.39, 0 8.79, 0 14" stroke="#1d4ed8" stroke-width="2" fill="none"></path></g><g transform="translate(157 343) rotate(0 0 7)"><path d="M-2.39 7.42 C-1.8 9.04, -1.21 10.66, 0 14 M-2.39 7.42 C-1.64 9.49, -0.89 11.55, 0 14" stroke="#1d4ed8" stroke-width="2" fill="none"></path></g><g transform="translate(157 343) rotate(0 0 7)"><path d="M2.39 7.42 C1.8 9.04, 1.21 10.66, 0 14 M2.39 7.42 C1.64 9.49, 0.89 11.55, 0 14" stroke="#1d4ed8" stroke-width="2" fill="none"></path></g></g><mask></mask><g stroke-linecap="round"><g transform="translate(157 399) rotate(0 0 7)"><path d="M0 0 C0 3.45, 0 6.9, 0 14 M0 0 C0 3.61, 0 7.22, 0 14" stroke="#656056" stroke-width="1" fill="none"></path></g><g transform="translate(157 399) rotate(0 0 7)"><path d="M-2.39 7.42 C-1.8 9.04, -1.21 10.66, 0 14 M-2.39 7.42 C-1.78 9.12, -1.16 10.81, 0 14" stroke="#656056" stroke-width="1" fill="none"></path></g><g transform="translate(157 399) rotate(0 0 7)"><path d="M2.39 7.42 C1.8 9.04, 1.21 10.66, 0 14 M2.39 7.42 C1.78 9.12, 1.16 10.81, 0 14" stroke="#656056" stroke-width="1" fill="none"></path></g></g><mask></mask><g transform="translate(370 226) rotate(0 112.5 9.375)"><text x="0" y="14.5751953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#4a4635" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Backup (Portal, bez kodu)</text></g><g stroke-linecap="round" transform="translate(370 248) rotate(0 177.5 20.5)"><path d="M0 0 L355 0 L355 41 L0 41" stroke="none" stroke-width="0" fill="#f2efe9"></path><path d="M0 0 C87.49 0, 174.99 0, 355 0 M0 0 C122.76 0, 245.52 0, 355 0 M355 0 C355 11.16, 355 22.31, 355 41 M355 0 C355 10.48, 355 20.96, 355 41 M355 41 C240.93 41, 126.86 41, 0 41 M355 41 C269.67 41, 184.34 41, 0 41 M0 41 C0 31.89, 0 22.78, 0 0 M0 41 C0 31.9, 0 22.81, 0 0" stroke="#1d4ed8" stroke-width="2" fill="none"></path></g><g transform="translate(378 251) rotate(0 130.5 9.375)"><text x="0" y="14.5751953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#14130f" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">sejf Recovery Services (prod)</text></g><g transform="translate(378 270) rotate(0 148.5 9.375)"><text x="0" y="14.5751953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#656056" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">polityka Enhanced · kopia maszyny</text></g><g stroke-linecap="round" transform="translate(370 323) rotate(0 177.5 20.5)"><path d="M0 0 L355 0 L355 41 L0 41" stroke="none" stroke-width="0" fill="#f2efe9"></path><path d="M0 0 C87.5 0, 175.01 0, 355 0 M0 0 C134.11 0, 268.21 0, 355 0 M355 0 C355 11.6, 355 23.2, 355 41 M355 0 C355 12.6, 355 25.2, 355 41 M355 41 C251.91 41, 148.82 41, 0 41 M355 41 C253.53 41, 152.06 41, 0 41 M0 41 C0 30.08, 0 19.16, 0 0 M0 41 C0 27.43, 0 13.86, 0 0" stroke="#b9b0a0" stroke-width="1" fill="none"></path></g><g transform="translate(378 326) rotate(0 130.5 9.375)"><text x="0" y="14.5751953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#14130f" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">platform-skycraft-swc-rpc1-rg</text></g><g transform="translate(378 345) rotate(0 166.5 9.375)"><text x="0" y="14.5751953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#656056" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">migawki, poza prod, z czterema tagami</text></g><g stroke-linecap="round" transform="translate(370 398) rotate(0 177.5 20.5)"><path d="M0 0 L355 0 L355 41 L0 41" stroke="none" stroke-width="0" fill="#f2efe9"></path><path d="M0 0 C87.51 0, 175.02 0, 355 0 M0 0 C74.45 0, 148.9 0, 355 0 M355 0 C355 12.04, 355 24.09, 355 41 M355 0 C355 14.72, 355 29.44, 355 41 M355 41 C262.89 41, 170.77 41, 0 41 M355 41 C237.39 41, 119.79 41, 0 41 M0 41 C0 28.27, 0 15.54, 0 0 M0 41 C0 31.15, 0 21.31, 0 0" stroke="#b9b0a0" stroke-width="1" fill="none"></path></g><g transform="translate(378 401) rotate(0 90 9.375)"><text x="0" y="14.5751953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#14130f" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">dysk z Restore disks</text></g><g transform="translate(378 420) rotate(0 108 9.375)"><text x="0" y="14.5751953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#656056" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">odczyt, potem skasowanie</text></g><g stroke-linecap="round"><g transform="translate(510 292) rotate(0 0 14.5)"><path d="M0 0 C0 7.15, 0 14.3, 0 29 M0 0 C0 7.01, 0 14.02, 0 29" stroke="#656056" stroke-width="1" fill="none"></path></g><g transform="translate(510 292) rotate(0 0 14.5)"><path d="M-4.96 15.37 C-3.74 18.73, -2.51 22.09, 0 29 M-4.96 15.37 C-3.76 18.67, -2.56 21.96, 0 29" stroke="#656056" stroke-width="1" fill="none"></path></g><g transform="translate(510 292) rotate(0 0 14.5)"><path d="M4.96 15.37 C3.74 18.73, 2.51 22.09, 0 29 M4.96 15.37 C3.76 18.67, 2.56 21.96, 0 29" stroke="#656056" stroke-width="1" fill="none"></path></g></g><mask></mask><g transform="translate(522 296) rotate(0 31.5 9.375)"><text x="0" y="14.5751953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#656056" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">migawka</text></g><g stroke-linecap="round"><g transform="translate(510 367) rotate(0 0 14.5)"><path d="M0 0 C0 7.15, 0 14.3, 0 29 M0 0 C0 9.56, 0 19.12, 0 29" stroke="#656056" stroke-width="1" fill="none"></path></g><g transform="translate(510 367) rotate(0 0 14.5)"><path d="M-4.96 15.37 C-3.74 18.73, -2.51 22.09, 0 29 M-4.96 15.37 C-3.32 19.87, -1.69 24.36, 0 29" stroke="#656056" stroke-width="1" fill="none"></path></g><g transform="translate(510 367) rotate(0 0 14.5)"><path d="M4.96 15.37 C3.74 18.73, 2.51 22.09, 0 29 M4.96 15.37 C3.32 19.87, 1.69 24.36, 0 29" stroke="#656056" stroke-width="1" fill="none"></path></g></g><mask></mask><g transform="translate(522 371) rotate(0 54 9.375)"><text x="0" y="14.5751953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#656056" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">przywrócenie</text></g><g stroke-linecap="round"><g transform="translate(294 269) rotate(0 37 0)"><path d="M0 0 C18.25 0, 36.49 0, 74 0 M0 0 C16.11 0, 32.21 0, 74 0" stroke="#656056" stroke-width="1" fill="none"></path></g><g transform="translate(294 269) rotate(0 37 0)"><path d="M50.51 8.55 C56.3 6.44, 62.09 4.33, 74 0 M50.51 8.55 C55.62 6.69, 60.73 4.83, 74 0" stroke="#656056" stroke-width="1" fill="none"></path></g><g transform="translate(294 269) rotate(0 37 0)"><path d="M50.51 -8.55 C56.3 -6.44, 62.09 -4.33, 74 0 M50.51 -8.55 C55.62 -6.69, 60.73 -4.83, 74 0" stroke="#656056" stroke-width="1" fill="none"></path></g></g><mask></mask><g transform="translate(745 226) rotate(0 130.5 46.875)"><text x="0" y="14.5751953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#4a4635" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">koniec kursu: najpierw sejf,</text><text x="0" y="33.3251953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#4a4635" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">kopia i grupa migawek</text><text x="0" y="52.0751953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#4a4635" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">(poza kodem), potem save game</text><text x="0" y="70.8251953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#4a4635" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">kasuje prod, platform</text><text x="0" y="89.5751953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#4a4635" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">kasujesz ręcznie</text></g><g stroke-linecap="round" transform="translate(737 328) rotate(0 181.5 55)"><path d="M0 0 C89.51 0, 179.03 0, 363 0 M0 0 C110.94 0, 221.88 0, 363 0 M363 0 C363 35.87, 363 71.75, 363 110 M363 0 C363 34.55, 363 69.1, 363 110 M363 110 C229.89 110, 96.77 110, 0 110 M363 110 C265.84 110, 168.69 110, 0 110 M0 110 C0 83.29, 0 56.58, 0 0 M0 110 C0 69.57, 0 29.14, 0 0" stroke="#1d4ed8" stroke-width="1" fill="none"></path></g><g transform="translate(745 336) rotate(0 148.5 46.875)"><text x="0" y="14.5751953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#1d4ed8" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">main.bicep +</text><text x="0" y="33.3251953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#1d4ed8" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">starter/modules/monitoring.bicep:</text><text x="0" y="52.0751953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#1d4ed8" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">New Game+ buduje platformę,</text><text x="0" y="70.8251953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#1d4ed8" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">serwer, panel, storage i</text><text x="0" y="89.5751953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#1d4ed8" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">monitoring jednym wdrożeniem</text></g><g transform="translate(340 202) rotate(0 369 9.375)"><text x="0" y="14.5751953125" font-family="JetBrains Mono, Cascadia, monospace" font-size="15px" fill="#656056" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">sejf, kopia, alert i dysk z przywrócenia powstają w Portalu i znikają w sprzątaniu</text></g><g stroke-linecap="round"><g transform="translate(10 183) rotate(0 550 0)"><path d="M0 0 C270.64 0, 541.28 0, 1100 0 M0 0 C416.22 0, 832.44 0, 1100 0" stroke="#b9b0a0" stroke-width="1" fill="none"></path></g><g transform="translate(10 183) rotate(0 550 0)"><path d="M1076.51 8.55 C1082.29 6.45, 1088.07 4.34, 1100 0 M1076.51 8.55 C1085.4 5.32, 1094.29 2.08, 1100 0" stroke="#b9b0a0" stroke-width="1" fill="none"></path></g><g transform="translate(10 183) rotate(0 550 0)"><path d="M1076.51 -8.55 C1082.29 -6.45, 1088.07 -4.34, 1100 0 M1076.51 -8.55 C1085.4 -5.32, 1094.29 -2.08, 1100 0" stroke="#b9b0a0" stroke-width="1" fill="none"></path></g></g><mask></mask></svg></figure></p>
 <p>Po dzisiejszych zajęciach potrafisz:</p>
@@ -609,129 +750,169 @@ pre {
 <!-- quest-log:start -->
 <p>Laby: <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-5-monitoring-maintenance/5.1-azure-monitor/lab-guide-5.1.md">Lab 5.1: Azure Monitor</a> · <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-5-monitoring-maintenance/5.2-business-continuity/lab-guide-5.2.md">Lab 5.2: ciągłość działania (kopie zapasowe)</a> · <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-5-monitoring-maintenance/5.3-network-monitoring/lab-guide-5.3.md">Lab 5.3: monitorowanie sieci</a></p>
 <h2 id="blok-1-new-game-i-monitoring-w-kodzie-25-min">Blok 1: New Game+ i monitoring w kodzie (25 min)</h2>
-<ul>
-<li><input type="checkbox"> <strong>1.</strong> Zanim zaczniesz na komputerze sali: <code>git pull</code> w <code>skycraft-platform</code>, sprawdź <code>git config user.name</code> i <code>user.email</code>, potem <code>az login</code> i <code>az account show</code> (Twoja subskrypcja). Plik <code>monitoring.bicep</code> od prowadzącego (folder <code>starter/modules</code>) kopiujesz do folderu <code>modules/</code> swojego repozytorium <code>skycraft-platform</code>, obok <code>vm.bicep</code> i <code>network.bicep</code><ul>
-<li>ma wyjść: plik <code>modules/monitoring.bicep</code> w repozytorium; <code>git status</code> pokazuje go jako nowy</li>
+<ol class="steps">
+<li class="step" value="1"><label class="num"><input type="checkbox" aria-label="Krok 1: Zanim zaczniesz na komputerze sali: git pull w skycraft-plat"> Krok 1</label>
+<div class="txt">Zanim zaczniesz na komputerze sali: <code>git pull</code> w <code>skycraft-platform</code>, sprawdź <code>git config user.name</code> i <code>user.email</code>, potem <code>az login</code> i <code>az account show</code> (Twoja subskrypcja). Plik <code>monitoring.bicep</code> od prowadzącego (folder <code>starter/modules</code>) kopiujesz do folderu <code>modules/</code> swojego repozytorium <code>skycraft-platform</code>, obok <code>vm.bicep</code> i <code>network.bicep</code><ul>
+<li class="done"><span class="kind">Ma wyjść</span> plik <code>modules/monitoring.bicep</code> w repozytorium; <code>git status</code> pokazuje go jako nowy</li>
 </ul>
-</li>
-<li><input type="checkbox"> <strong>2.</strong> W <code>modules/vm.bicep</code>, w zasobie <code>vm</code>, obok <code>tags: tags</code>, dopisz jedną linię: <code>identity: { type: &#39;SystemAssigned&#39; }</code>. Agent wysyła dane w imieniu maszyny, więc maszyna potrzebuje własnej tożsamości → <a href="https://learn.microsoft.com/en-us/azure/azure-monitor/agents/azure-monitor-agent-requirements">MS Learn: wymagania agenta Azure Monitor</a><ul>
-<li>ma wyjść: linia stoi w zasobie <code>vm</code>; agent wymaga tożsamości maszyny, własnej albo przypisanej</li>
+</div></li>
+<li class="step" value="2"><label class="num"><input type="checkbox" aria-label="Krok 2: W modules/vm.bicep, w zasobie vm, obok tags: tags, dopisz je"> Krok 2</label>
+<div class="txt">W <code>modules/vm.bicep</code>, w zasobie <code>vm</code>, obok <code>tags: tags</code>, dopisz jedną linię: <code>identity: { type: &#39;SystemAssigned&#39; }</code>. Agent wysyła dane w imieniu maszyny, więc maszyna potrzebuje własnej tożsamości<ul>
+<li class="done"><span class="kind">Ma wyjść</span> linia stoi w zasobie <code>vm</code>; agent wymaga tożsamości maszyny, własnej albo przypisanej</li>
+<li class="ref"><span class="kind">Instrukcja</span> <a href="https://learn.microsoft.com/en-us/azure/azure-monitor/agents/azure-monitor-agent-requirements">MS Learn: wymagania agenta Azure Monitor</a></li>
 </ul>
-</li>
-<li><input type="checkbox"> <strong>3.</strong> W <code>main.bicep</code>, po module <code>worldVm</code>, dopisz moduł <code>monitoring</code> i wyjście <code>workspaceName</code> (kod w sekcji „Starter monitoringu” niżej), potem <code>az bicep build --file main.bicep</code><ul>
-<li>ma wyjść: <code>az bicep build</code> bez błędów; ostrzeżenia <code>use-safe-access</code> z <code>nsg.bicep</code> możesz zostawić</li>
+</div></li>
+<li class="step" value="3"><label class="num"><input type="checkbox" aria-label="Krok 3: W main.bicep, po module worldVm, dopisz moduł monitoring i w"> Krok 3</label>
+<div class="txt">W <code>main.bicep</code>, po module <code>worldVm</code>, dopisz moduł <code>monitoring</code> i wyjście <code>workspaceName</code> (kod w sekcji „Starter monitoringu” niżej), potem <code>az bicep build --file main.bicep</code><ul>
+<li class="done"><span class="kind">Ma wyjść</span> <code>az bicep build</code> bez błędów; ostrzeżenia <code>use-safe-access</code> z <code>nsg.bicep</code> możesz zostawić</li>
 </ul>
-</li>
-<li><input type="checkbox"> <strong>4.</strong> <code>.\load-game.ps1</code>: to jest New Game+. Czytasz what-if (co zostanie dołożone) i czekasz na koniec wdrożenia; to ten sam skrypt co load game, bez zmian → <a href="https://learn.microsoft.com/en-us/cli/azure/deployment/sub">MS Learn: az deployment sub</a><ul>
-<li>ma wyjść: wdrożenie kończy się w ok. trzy minuty; w wyjściach <code>workspaceName</code></li>
+</div></li>
+<li class="step" value="4"><label class="num"><input type="checkbox" aria-label="Krok 4: .\load-game.ps1: to jest New Game+. Czytasz what-if (co zost"> Krok 4</label>
+<div class="txt"><code>.\load-game.ps1</code>: to jest New Game+. Czytasz what-if (co zostanie dołożone) i czekasz na koniec wdrożenia; to ten sam skrypt co load game, bez zmian<ul>
+<li class="done"><span class="kind">Ma wyjść</span> wdrożenie kończy się w ok. trzy minuty; w wyjściach <code>workspaceName</code></li>
+<li class="ref"><span class="kind">Instrukcja</span> <a href="https://learn.microsoft.com/en-us/cli/azure/deployment/sub">MS Learn: az deployment sub</a></li>
 </ul>
-</li>
-<li><input type="checkbox"> <strong>5.</strong> Przeglądarka pod adresem z <code>panelUrl</code>: logujesz się kontem Entra; pierwsze wejście po load game trwa ok. półtorej minuty. Potem druga karta z adresem <code>serverUrl</code><ul>
-<li>ma wyjść: panel pokazuje Twój login i serwer świata online, a <code>serverUrl</code> stronę serwera; jeśli któreś nie działa, nie idziesz dalej, tylko pytasz prowadzącego</li>
+</div></li>
+<li class="step" value="5"><label class="num"><input type="checkbox" aria-label="Krok 5: Przeglądarka pod adresem z panelUrl: logujesz się kontem Ent"> Krok 5</label>
+<div class="txt">Przeglądarka pod adresem z <code>panelUrl</code>: logujesz się kontem Entra; pierwsze wejście po load game trwa ok. półtorej minuty. Potem druga karta z adresem <code>serverUrl</code><ul>
+<li class="done"><span class="kind">Ma wyjść</span> panel pokazuje Twój login i serwer świata online, a <code>serverUrl</code> stronę serwera; jeśli któreś nie działa, nie idziesz dalej, tylko pytasz prowadzącego</li>
 </ul>
-</li>
-</ul>
+</div></li>
+</ol>
 <h2 id="blok-2-reguła-zbierania-danych-i-metryki-10-min">Blok 2: reguła zbierania danych i metryki (10 min)</h2>
-<ul>
-<li><input type="checkbox"> <strong>6.</strong> Portal: <code>prod-skycraft-swc-rg</code> → reguła zbierania danych <code>prod-skycraft-swc-dcr-world</code>: <em>Overview</em>, potem <em>Configuration → Data sources</em>. Szukasz odpowiedzi na dwa pytania: co zbiera reguła i dokąd to wysyła, wg <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-5-monitoring-maintenance/5.1-azure-monitor/lab-guide-5.1.md#step-511-create-the-workspace">5.1.1</a> · <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-5-monitoring-maintenance/5.1-azure-monitor/lab-guide-5.1.md#step-512-connect-virtual-machines">5.1.2</a><ul>
-<li>ma wyjść: w <em>Overview</em> <em>Platform Type</em> to Linux, <em>Data Sources</em> i <em>Connected resources</em> po jednym; w <em>Data sources</em> jeden wiersz <em>Performance Counters</em> z miejscem docelowym <em>Log Analytics Workspaces</em> i nazwą Twojego workspace</li>
+<ol class="steps">
+<li class="step" value="6"><label class="num"><input type="checkbox" aria-label="Krok 6: Portal: prod-skycraft-swc-rg → reguła zbierania danych prod-"> Krok 6</label>
+<div class="txt">Portal: <code>prod-skycraft-swc-rg</code> → reguła zbierania danych <code>prod-skycraft-swc-dcr-world</code>: <em>Overview</em>, potem <em>Configuration → Data sources</em>. Szukasz odpowiedzi na dwa pytania: co zbiera reguła i dokąd to wysyła<ul>
+<li class="done"><span class="kind">Ma wyjść</span> w <em>Overview</em> <em>Platform Type</em> to Linux, <em>Data Sources</em> i <em>Connected resources</em> po jednym; w <em>Data sources</em> jeden wiersz <em>Performance Counters</em> z miejscem docelowym <em>Log Analytics Workspaces</em> i nazwą Twojego workspace</li>
+<li class="ref"><span class="kind">Instrukcja</span> opis pól: <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-5-monitoring-maintenance/5.1-azure-monitor/lab-guide-5.1.md#step-511-create-the-workspace">5.1.1</a> · <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-5-monitoring-maintenance/5.1-azure-monitor/lab-guide-5.1.md#step-512-connect-virtual-machines">5.1.2</a></li>
 </ul>
-</li>
-<li><input type="checkbox"> <strong>7.</strong> Maszyna świata → <em>Monitoring → Metrics</em>: metryka <code>Percentage CPU</code>, agregacja <em>Avg</em>; zakres czasu zmień na <em>Last 30 minutes</em>, bo wykres pokazuje też dane wcześniejszych maszyn o tej samej nazwie → <a href="https://learn.microsoft.com/en-us/azure/azure-monitor/essentials/analyze-metrics">MS Learn: Metrics Explorer</a><ul>
-<li>ma wyjść: wykres średniego użycia procesora w przestrzeni <em>Virtual Machine Host</em>, z tytułem <code>Avg Percentage CPU for</code> i nazwą maszyny</li>
+</div></li>
+<li class="step" value="7"><label class="num"><input type="checkbox" aria-label="Krok 7: Maszyna świata → Monitoring → Metrics: metryka Percentage CP"> Krok 7</label>
+<div class="txt">Maszyna świata → <em>Monitoring → Metrics</em>: metryka <code>Percentage CPU</code>, agregacja <em>Avg</em>; zakres czasu zmień na <em>Last 30 minutes</em>, bo wykres pokazuje też dane wcześniejszych maszyn o tej samej nazwie<ul>
+<li class="done"><span class="kind">Ma wyjść</span> wykres średniego użycia procesora w przestrzeni <em>Virtual Machine Host</em>, z tytułem <code>Avg Percentage CPU for</code> i nazwą maszyny</li>
+<li class="ref"><span class="kind">Instrukcja</span> <a href="https://learn.microsoft.com/en-us/azure/azure-monitor/essentials/analyze-metrics">MS Learn: Metrics Explorer</a></li>
 </ul>
-</li>
-</ul>
+</div></li>
+</ol>
 <h2 id="blok-3-network-watcher-na-jednej-maszynie-30-min">Blok 3: Network Watcher na jednej maszynie (30 min)</h2>
-<ul>
-<li><input type="checkbox"> <strong>8.</strong> Maszyna świata → <em>Networking</em>: zapisz prywatny adres karty sieciowej, nazwę grupy zabezpieczeń sieci (NSG) podsieci i port z reguły load balancera. Te wartości porównasz z wynikami kroków 9-12 (adres lokalny kreator wpisuje sam)<ul>
-<li>ma wyjść: zapisane: prywatny adres maszyny, nazwa NSG i port 8085</li>
+<ol class="steps">
+<li class="step" value="8"><label class="num"><input type="checkbox" aria-label="Krok 8: Maszyna świata → Networking: zapisz prywatny adres karty sie"> Krok 8</label>
+<div class="txt">Maszyna świata → <em>Networking</em>: zapisz prywatny adres karty sieciowej, nazwę grupy zabezpieczeń sieci (NSG) podsieci i port z reguły load balancera. Te wartości porównasz z wynikami kroków 9-12 (adres lokalny kreator wpisuje sam)<ul>
+<li class="done"><span class="kind">Ma wyjść</span> zapisane: prywatny adres maszyny, nazwa NSG i port 8085</li>
 </ul>
-</li>
-<li><input type="checkbox"> <strong>9.</strong> <em>Network Watcher → Network diagnostic tools → IP flow verify</em>: <em>Virtual machine</em> wybierasz przyciskiem <em>Select virtual machine</em>, potem <em>Network interface</em> z listy (adres lokalny wpisuje się sam), <em>Direction</em> <code>Inbound</code>, <em>Protocol</em> <code>TCP</code>, <em>Local port</em> <code>8085</code>, <em>Remote IP address</em> Twój publiczny adres, <em>Remote port</em> <code>50000</code>; uruchom sprawdzenie → <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-5-monitoring-maintenance/5.3-network-monitoring/lab-guide-5.3.md#step-531-check-for-nsg-blocks">5.3.1</a> · <a href="https://learn.microsoft.com/en-us/azure/network-watcher/ip-flow-verify-overview">MS Learn: IP flow verify</a><ul>
-<li>ma wyjść: w <em>Results</em> zielony komunikat <em>Access allowed</em>, reguła <code>Allow-World-GamePort</code> i grupa <code>prod-skycraft-swc-world-nsg</code>; to decyzja NSG, a nie dowód, że aplikacja odpowiada</li>
+</div></li>
+<li class="step" value="9"><label class="num"><input type="checkbox" aria-label="Krok 9: Network Watcher → Network diagnostic tools → IP flow verify:"> Krok 9</label>
+<div class="txt"><em>Network Watcher → Network diagnostic tools → IP flow verify</em>: <em>Virtual machine</em> wybierasz przyciskiem <em>Select virtual machine</em>, potem <em>Network interface</em> z listy (adres lokalny wpisuje się sam), <em>Direction</em> <code>Inbound</code>, <em>Protocol</em> <code>TCP</code>, <em>Local port</em> <code>8085</code>, <em>Remote IP address</em> Twój publiczny adres, <em>Remote port</em> <code>50000</code>; uruchom sprawdzenie<ul>
+<li class="done"><span class="kind">Ma wyjść</span> w <em>Results</em> zielony komunikat <em>Access allowed</em>, reguła <code>Allow-World-GamePort</code> i grupa <code>prod-skycraft-swc-world-nsg</code>; to decyzja NSG, a nie dowód, że aplikacja odpowiada</li>
+<li class="ref"><span class="kind">Instrukcja</span> <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-5-monitoring-maintenance/5.3-network-monitoring/lab-guide-5.3.md#step-531-check-for-nsg-blocks">5.3.1</a> · <a href="https://learn.microsoft.com/en-us/azure/network-watcher/ip-flow-verify-overview">MS Learn: IP flow verify</a></li>
 </ul>
-</li>
-<li><input type="checkbox"> <strong>10.</strong> To samo z <em>Local port</em> <code>8086</code>, czyli portem, którego żadna reguła nie wpuszcza → <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-5-monitoring-maintenance/5.3-network-monitoring/lab-guide-5.3.md#step-531-check-for-nsg-blocks">5.3.1</a><ul>
-<li>ma wyjść: czerwony komunikat <em>Access denied</em> i reguła <code>DenyAllInBound</code></li>
+</div></li>
+<li class="step" value="10"><label class="num"><input type="checkbox" aria-label="Krok 10: To samo z Local port 8086, czyli portem, którego żadna reguł"> Krok 10</label>
+<div class="txt">To samo z <em>Local port</em> <code>8086</code>, czyli portem, którego żadna reguła nie wpuszcza<ul>
+<li class="done"><span class="kind">Ma wyjść</span> czerwony komunikat <em>Access denied</em> i reguła <code>DenyAllInBound</code></li>
+<li class="ref"><span class="kind">Instrukcja</span> <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-5-monitoring-maintenance/5.3-network-monitoring/lab-guide-5.3.md#step-531-check-for-nsg-blocks">5.3.1</a></li>
 </ul>
-</li>
-<li><input type="checkbox"> <strong>11.</strong> <em>Network Watcher → Connection troubleshoot</em>: <em>Source type</em> <code>Virtual machine</code> i maszyna świata, <em>Destination type</em> <code>Specify manually</code>, adres <code>learn.microsoft.com</code>, protokół TCP, <em>Destination port</em> <code>443</code>; <em>Diagnostic tests</em> zostaw domyślne i kliknij <em>Run diagnostic tests</em>. Portal nie prosi o rozszerzenie na maszynie → <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-5-monitoring-maintenance/5.3-network-monitoring/lab-guide-5.3.md#step-534-end-to-end-check">5.3.4</a> · <a href="https://learn.microsoft.com/en-us/azure/network-watcher/connection-troubleshoot-overview">MS Learn: connection troubleshoot</a><ul>
-<li>ma wyjść: w <em>Results</em> test łączności <em>Connectivity test</em> ze statusem <em>Reachable</em> i liczbą wysłanych prób bez nieudanych; to połączenie wychodzące z maszyny, a nie połączenie gracza do niej</li>
+</div></li>
+<li class="step" value="11"><label class="num"><input type="checkbox" aria-label="Krok 11: Network Watcher → Connection troubleshoot: Source type Virtu"> Krok 11</label>
+<div class="txt"><em>Network Watcher → Connection troubleshoot</em>: <em>Source type</em> <code>Virtual machine</code> i maszyna świata, <em>Destination type</em> <code>Specify manually</code>, adres <code>learn.microsoft.com</code>, protokół TCP, <em>Destination port</em> <code>443</code>; <em>Diagnostic tests</em> zostaw domyślne i kliknij <em>Run diagnostic tests</em>. Portal nie prosi o rozszerzenie na maszynie<ul>
+<li class="done"><span class="kind">Ma wyjść</span> w <em>Results</em> test łączności <em>Connectivity test</em> ze statusem <em>Reachable</em> i liczbą wysłanych prób bez nieudanych; to połączenie wychodzące z maszyny, a nie połączenie gracza do niej</li>
+<li class="ref"><span class="kind">Instrukcja</span> <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-5-monitoring-maintenance/5.3-network-monitoring/lab-guide-5.3.md#step-534-end-to-end-check">5.3.4</a> · <a href="https://learn.microsoft.com/en-us/azure/network-watcher/connection-troubleshoot-overview">MS Learn: connection troubleshoot</a></li>
 </ul>
-</li>
-<li><input type="checkbox"> <strong>12.</strong> Z przeglądarki, jak gracz: adres z wyjścia <code>serverUrl</code> (adres frontendu i port 8085); porównaj stronę z nazwą maszyny, na której działa serwer<ul>
-<li>ma wyjść: strona z nazwą maszyny świata; to osobne sprawdzenie od strony gracza, którego nie zastąpi żaden z kroków 9-11</li>
+</div></li>
+<li class="step" value="12"><label class="num"><input type="checkbox" aria-label="Krok 12: Z przeglądarki, jak gracz: adres z wyjścia serverUrl (adres "> Krok 12</label>
+<div class="txt">Z przeglądarki, jak gracz: adres z wyjścia <code>serverUrl</code> (adres frontendu i port 8085); porównaj stronę z nazwą maszyny, na której działa serwer<ul>
+<li class="done"><span class="kind">Ma wyjść</span> strona z nazwą maszyny świata; to osobne sprawdzenie od strony gracza, którego nie zastąpi żaden z kroków 9-11</li>
 </ul>
-</li>
-</ul>
+</div></li>
+</ol>
 <h2 id="blok-4-sejf-polityka-i-kopia-maszyny-świata-35-min">Blok 4: sejf, polityka i kopia maszyny świata (35 min)</h2>
-<ul>
-<li><input type="checkbox"> <strong>13.</strong> Najpierw grupa na migawki: <em>Resource groups → + Create</em>, nazwa <code>platform-skycraft-swc-rpc1-rg</code>, region <em>Sweden Central</em>, na karcie <em>Tags</em> cztery tagi ze spotkania 2 (<code>Project</code>, <code>Environment</code>, <code>CostCenter</code>, <code>Owner</code>), bez blokady. Bez niej kopia założyłaby własną grupę migawek bez tagów, a polityka <em>Require-Environment-Tag-RG</em> ją odrzuci. Potem maszyna świata → <em>Backup + disaster recovery → Backup</em>: zostaw <em>Create new</em>, region <em>Sweden Central</em> i grupę <code>prod-skycraft-swc-rg</code>; przeczytaj <em>Policy sub type</em> i szczegóły polityki (częstotliwość, migawki, retencja); <em>Enable backup</em>. Sejf powstaje razem z włączeniem kopii. Zapisz jego wygenerowaną nazwę: potrzebujesz jej w krokach 15-16 i w sprzątaniu (gdy zapomnisz: <code>az backup vault list --resource-group prod-skycraft-swc-rg --output table</code>). Na końcu wskaż grupę migawek w polityce: sejf → <em>Manage → Backup policies</em> → <code>EnhancedPolicy-</code> z przyrostkiem → <em>Modify</em>; na dole pole <em>Azure Backup Resource Group (Optional)</em>: nazwa <code>platform-skycraft-swc-rpc</code>, sufiks <code>-rg</code> (Azure wstawia numer 1 między nimi) → <em>Update</em> → <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-5-monitoring-maintenance/5.2-business-continuity/lab-guide-5.2.md#step-521-create-the-vault">5.2.1</a> · <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-5-monitoring-maintenance/5.2-business-continuity/lab-guide-5.2.md#step-522-create-a-production-policy">5.2.2</a> · <a href="https://learn.microsoft.com/en-us/azure/backup/backup-azure-vms-enhanced-policy">MS Learn: polityka Enhanced</a><ul>
-<li>ma wyjść: kreator proponuje sejf z wygenerowaną nazwą i politykę <em>Enhanced</em> (<em>Standard</em> jest wyszarzony): kopia co 4 godziny od 8:00 UTC przez 12 godzin, migawki 7 dni, punkty dzienne 30 dni; sejf ma magazyn GRS (dane w drugim regionie) i miękkie usuwanie na 14 dni; instancja chroniona kosztuje ok. 10 USD miesięcznie; grupa <code>platform-skycraft-swc-rpc1-rg</code> ma cztery tagi, a po <em>Update</em> polityka ma zapisaną nazwę grupy migawek; bez tego kroku <em>Backup now</em> kończy się po kilku sekundach błędem 400211</li>
+<ol class="steps">
+<li class="step" value="13"><label class="num"><input type="checkbox" aria-label="Krok 13: Najpierw grupa na migawki: Resource groups → + Create, nazwa"> Krok 13</label>
+<div class="txt">Najpierw grupa na migawki: <em>Resource groups → + Create</em>, nazwa <code>platform-skycraft-swc-rpc1-rg</code>, region <em>Sweden Central</em>, na karcie <em>Tags</em> cztery tagi ze spotkania 2 (<code>Project</code>, <code>Environment</code>, <code>CostCenter</code>, <code>Owner</code>), bez blokady. Bez niej kopia założyłaby własną grupę migawek bez tagów, a polityka <em>Require-Environment-Tag-RG</em> ją odrzuci. Potem maszyna świata → <em>Backup + disaster recovery → Backup</em>: zostaw <em>Create new</em>, region <em>Sweden Central</em> i grupę <code>prod-skycraft-swc-rg</code>; przeczytaj <em>Policy sub type</em> i szczegóły polityki (częstotliwość, migawki, retencja); <em>Enable backup</em>. Sejf powstaje razem z włączeniem kopii. Zapisz jego wygenerowaną nazwę: potrzebujesz jej w krokach 15-16 i w sprzątaniu (gdy zapomnisz: <code>az backup vault list --resource-group prod-skycraft-swc-rg --output table</code>). Na końcu wskaż grupę migawek w polityce: sejf → <em>Manage → Backup policies</em> → <code>EnhancedPolicy-</code> z przyrostkiem → <em>Modify</em>; na dole pole <em>Azure Backup Resource Group (Optional)</em>: nazwa <code>platform-skycraft-swc-rpc</code>, sufiks <code>-rg</code> (Azure wstawia numer 1 między nimi) → <em>Update</em><ul>
+<li class="done"><span class="kind">Ma wyjść</span> kreator proponuje sejf z wygenerowaną nazwą i politykę <em>Enhanced</em> (<em>Standard</em> jest wyszarzony): kopia co 4 godziny od 8:00 UTC przez 12 godzin, migawki 7 dni, punkty dzienne 30 dni; sejf ma magazyn GRS (dane w drugim regionie) i miękkie usuwanie na 14 dni; instancja chroniona kosztuje ok. 10 USD miesięcznie; grupa <code>platform-skycraft-swc-rpc1-rg</code> ma cztery tagi, a po <em>Update</em> polityka ma zapisaną nazwę grupy migawek; bez tego kroku <em>Backup now</em> kończy się po kilku sekundach błędem 400211</li>
+<li class="ref"><span class="kind">Instrukcja</span> <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-5-monitoring-maintenance/5.2-business-continuity/lab-guide-5.2.md#step-521-create-the-vault">5.2.1</a> · <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-5-monitoring-maintenance/5.2-business-continuity/lab-guide-5.2.md#step-522-create-a-production-policy">5.2.2</a> · <a href="https://learn.microsoft.com/en-us/azure/backup/backup-azure-vms-enhanced-policy">MS Learn: polityka Enhanced</a></li>
 </ul>
-</li>
-<li><input type="checkbox"> <strong>14.</strong> Gdy zadanie <em>Configure backup</em> się skończy (<em>View jobs</em> przy maszynie), kliknij <em>Backup now</em> (to druga połowa bloku 4) i zostaw domyślny termin przechowania. Kto robi side quest 1, wcześniej robi jego krok 1 (plik testowy, jedna minuta) → <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-5-monitoring-maintenance/5.2-business-continuity/lab-guide-5.2.md#step-523-protect-the-development-vms">5.2.3</a><ul>
-<li>ma wyjść: zadanie <em>Backup</em> ze statusem <em>In progress</em>; trwa ok. 27 minut: migawka 8 minut, przesył do sejfu 18 minut; po krokach 15-16 robisz bloki 5 i 6, a do bloku 7 wracasz po zakończeniu zadania; jeśli zadanie kończy się po ok. 3 sekundach błędem 400211, polityka nie wskazuje otagowanej grupy migawek: wróć do kroku 13</li>
+</div></li>
+<li class="step" value="14"><label class="num"><input type="checkbox" aria-label="Krok 14: Gdy zadanie Configure backup się skończy (View jobs przy mas"> Krok 14</label>
+<div class="txt">Gdy zadanie <em>Configure backup</em> się skończy (<em>View jobs</em> przy maszynie), kliknij <em>Backup now</em> (to druga połowa bloku 4) i zostaw domyślny termin przechowania. Kto robi side quest 1, wcześniej robi jego krok 1 (plik testowy, jedna minuta)<ul>
+<li class="done"><span class="kind">Ma wyjść</span> zadanie <em>Backup</em> ze statusem <em>In progress</em>; trwa ok. 27 minut: migawka 8 minut, przesył do sejfu 18 minut; po krokach 15-16 robisz bloki 5 i 6, a do bloku 7 wracasz po zakończeniu zadania; jeśli zadanie kończy się po ok. 3 sekundach błędem 400211, polityka nie wskazuje otagowanej grupy migawek: wróć do kroku 13</li>
+<li class="ref"><span class="kind">Instrukcja</span> <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-5-monitoring-maintenance/5.2-business-continuity/lab-guide-5.2.md#step-523-protect-the-development-vms">5.2.3</a></li>
 </ul>
-</li>
-<li><input type="checkbox"> <strong>15.</strong> Terminal: <code>az backup job list --resource-group prod-skycraft-swc-rg --vault-name &lt;sejf&gt; --output table</code>, potem <code>az backup item list --resource-group prod-skycraft-swc-rg --vault-name &lt;sejf&gt; --query &quot;[].{Element:name,Polityka:properties.policyName,Stan:properties.protectionState}&quot; --output table</code><ul>
-<li>ma wyjść: zadanie <em>ConfigureBackup</em> jest <em>Completed</em>, a <em>Backup</em> <em>InProgress</em>; element maszyny świata ma politykę o nazwie <code>EnhancedPolicy-</code> z przyrostkiem (tabela bez <code>--query</code> nie pokazuje nazwy polityki)</li>
+</div></li>
+<li class="step" value="15"><label class="num"><input type="checkbox" aria-label="Krok 15: Terminal: az backup job list --resource-group prod-skycraft-"> Krok 15</label>
+<div class="txt">Terminal: <code>az backup job list --resource-group prod-skycraft-swc-rg --vault-name &lt;sejf&gt; --output table</code>, potem <code>az backup item list --resource-group prod-skycraft-swc-rg --vault-name &lt;sejf&gt; --query &quot;[].{Element:name,Polityka:properties.policyName,Stan:properties.protectionState}&quot; --output table</code><ul>
+<li class="done"><span class="kind">Ma wyjść</span> zadanie <em>ConfigureBackup</em> jest <em>Completed</em>, a <em>Backup</em> <em>InProgress</em>; element maszyny świata ma politykę o nazwie <code>EnhancedPolicy-</code> z przyrostkiem (tabela bez <code>--query</code> nie pokazuje nazwy polityki)</li>
 </ul>
-</li>
-<li><input type="checkbox"> <strong>16.</strong> <code>az group list --output table</code>, potem <code>az resource list --resource-group platform-skycraft-swc-rpc1-rg --output table</code><ul>
-<li>ma wyjść: w grupie <code>platform-skycraft-swc-rpc1-rg</code> kolekcja punktów przywracania <code>AzureBackup_prod-skycraft-swc-world-vm_</code> z numerem, a grupy <code>AzureBackupRG_*</code> nie ma; grupa leży poza prod, więc save game jej nie skasuje i dopisujesz ją do sprzątania</li>
+</div></li>
+<li class="step" value="16"><label class="num"><input type="checkbox" aria-label="Krok 16: az group list --output table, potem az resource list --resou"> Krok 16</label>
+<div class="txt"><code>az group list --output table</code>, potem <code>az resource list --resource-group platform-skycraft-swc-rpc1-rg --output table</code><ul>
+<li class="done"><span class="kind">Ma wyjść</span> w grupie <code>platform-skycraft-swc-rpc1-rg</code> kolekcja punktów przywracania <code>AzureBackup_prod-skycraft-swc-world-vm_</code> z numerem, a grupy <code>AzureBackupRG_*</code> nie ma; grupa leży poza prod, więc save game jej nie skasuje i dopisujesz ją do sprzątania</li>
 </ul>
-</li>
-</ul>
+</div></li>
+</ol>
 <h2 id="blok-5-alert-metryczny-z-grupą-akcji-12-min">Blok 5: alert metryczny z grupą akcji (12 min)</h2>
-<ul>
-<li><input type="checkbox"> <strong>17.</strong> Maszyna świata → <em>Monitoring → Metrics</em>, metryka <code>Percentage CPU</code>, na pasku wykresu <em>New alert rule</em>. W <em>Condition</em>: <em>Static</em>, <em>Average</em>, <em>Greater than</em>, <em>Threshold</em> <code>80</code>; resztę zostaw (sprawdzanie co 5 minut, okres 5 minut) → <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-5-monitoring-maintenance/5.1-azure-monitor/lab-guide-5.1.md#step-515-create-a-metric-alert-cpu--80">5.1.5</a> · <a href="https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-create-metric-alert-rule">MS Learn: alert metryczny</a><ul>
-<li>ma wyjść: kreator pokazuje cenę reguły ok. 0,10 USD miesięcznie</li>
+<ol class="steps">
+<li class="step" value="17"><label class="num"><input type="checkbox" aria-label="Krok 17: Maszyna świata → Monitoring → Metrics, metryka Percentage CP"> Krok 17</label>
+<div class="txt">Maszyna świata → <em>Monitoring → Metrics</em>, metryka <code>Percentage CPU</code>, na pasku wykresu <em>New alert rule</em>. W <em>Condition</em>: <em>Static</em>, <em>Average</em>, <em>Greater than</em>, <em>Threshold</em> <code>80</code>; resztę zostaw (sprawdzanie co 5 minut, okres 5 minut)<ul>
+<li class="done"><span class="kind">Ma wyjść</span> kreator pokazuje cenę reguły ok. 0,10 USD miesięcznie</li>
+<li class="ref"><span class="kind">Instrukcja</span> <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-5-monitoring-maintenance/5.1-azure-monitor/lab-guide-5.1.md#step-515-create-a-metric-alert-cpu--80">5.1.5</a> · <a href="https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-create-metric-alert-rule">MS Learn: alert metryczny</a></li>
 </ul>
-</li>
-<li><input type="checkbox"> <strong>18.</strong> <em>Actions → Use quick actions</em>: grupa akcji <code>prod-skycraft-swc-ag</code>, nazwa wyświetlana <code>skyworld</code>, e-mail wpisany z konta. <em>Details</em>: reguła <code>prod-skycraft-swc-alert-cpu</code>, ważność domyślna. <em>Tags</em>: pola <em>Name</em> i <em>Value</em> są puste, więc wpisujesz ręcznie cztery pary tagów ze spotkania 2. <em>Create</em>. Potem <code>az monitor metrics alert list --resource-group prod-skycraft-swc-rg --output table</code> → <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-5-monitoring-maintenance/5.1-azure-monitor/lab-guide-5.1.md#step-515-create-a-metric-alert-cpu--80">5.1.5</a><ul>
-<li>ma wyjść: reguła <code>prod-skycraft-swc-alert-cpu</code> na liście, włączona; grupa akcji ma region <em>global</em></li>
+</div></li>
+<li class="step" value="18"><label class="num"><input type="checkbox" aria-label="Krok 18: Actions → Use quick actions: grupa akcji prod-skycraft-swc-a"> Krok 18</label>
+<div class="txt"><em>Actions → Use quick actions</em>: grupa akcji <code>prod-skycraft-swc-ag</code>, nazwa wyświetlana <code>skyworld</code>, e-mail wpisany z konta. <em>Details</em>: reguła <code>prod-skycraft-swc-alert-cpu</code>, ważność domyślna. <em>Tags</em>: pola <em>Name</em> i <em>Value</em> są puste, więc wpisujesz ręcznie cztery pary tagów ze spotkania 2. <em>Create</em>. Potem <code>az monitor metrics alert list --resource-group prod-skycraft-swc-rg --output table</code><ul>
+<li class="done"><span class="kind">Ma wyjść</span> reguła <code>prod-skycraft-swc-alert-cpu</code> na liście, włączona; grupa akcji ma region <em>global</em></li>
+<li class="ref"><span class="kind">Instrukcja</span> <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-5-monitoring-maintenance/5.1-azure-monitor/lab-guide-5.1.md#step-515-create-a-metric-alert-cpu--80">5.1.5</a></li>
 </ul>
-</li>
-</ul>
+</div></li>
+</ol>
 <h2 id="blok-6-zapytania-kql-15-min">Blok 6: zapytania KQL (15 min)</h2>
-<ul>
-<li><input type="checkbox"> <strong>19.</strong> <em>Log Analytics workspaces → <code>prod-skycraft-swc-law</code> → Logs</em>: zamknij okno <em>Queries hub</em>, w prawym górnym rogu zmień <em>Simple mode</em> na <em>KQL mode</em> (w prostym trybie nie ma pola na zapytanie) i uruchom <code>Heartbeat | where TimeGenerated &gt; ago(30m) | summarize rows = count(), newest = max(TimeGenerated) by Computer, Category</code> → <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-5-monitoring-maintenance/5.1-azure-monitor/lab-guide-5.1.md#step-513-run-your-first-query">5.1.3</a> · <a href="https://learn.microsoft.com/en-us/azure/azure-monitor/logs/get-started-queries">MS Learn: pierwsze zapytania KQL</a><ul>
-<li>ma wyjść: wiersz z nazwą maszyny świata, kategorią <em>Azure Monitor Agent</em> i <code>newest</code> sprzed najwyżej kilku minut; pierwsze wiersze pojawiają się od kilku do kilkunastu minut po końcu wdrożenia</li>
+<ol class="steps">
+<li class="step" value="19"><label class="num"><input type="checkbox" aria-label="Krok 19: Log Analytics workspaces → prod-skycraft-swc-law → Logs: zam"> Krok 19</label>
+<div class="txt"><em>Log Analytics workspaces → <code>prod-skycraft-swc-law</code> → Logs</em>: zamknij okno <em>Queries hub</em>, w prawym górnym rogu zmień <em>Simple mode</em> na <em>KQL mode</em> (w prostym trybie nie ma pola na zapytanie) i uruchom <code>Heartbeat | where TimeGenerated &gt; ago(30m) | summarize rows = count(), newest = max(TimeGenerated) by Computer, Category</code><ul>
+<li class="done"><span class="kind">Ma wyjść</span> wiersz z nazwą maszyny świata, kategorią <em>Azure Monitor Agent</em> i <code>newest</code> sprzed najwyżej kilku minut; pierwsze wiersze pojawiają się od kilku do kilkunastu minut po końcu wdrożenia</li>
+<li class="ref"><span class="kind">Instrukcja</span> <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-5-monitoring-maintenance/5.1-azure-monitor/lab-guide-5.1.md#step-513-run-your-first-query">5.1.3</a> · <a href="https://learn.microsoft.com/en-us/azure/azure-monitor/logs/get-started-queries">MS Learn: pierwsze zapytania KQL</a></li>
 </ul>
-</li>
-<li><input type="checkbox"> <strong>20.</strong> To samo okno: <code>Perf | where TimeGenerated &gt; ago(30m) | where ObjectName == &quot;Processor&quot; and CounterName == &quot;% Processor Time&quot; and InstanceName == &quot;total&quot; | summarize avgCpu = avg(CounterValue) by bin(TimeGenerated, 5m) | order by TimeGenerated asc</code>. Potem to samo z <code>&quot;_Total&quot;</code> → <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-5-monitoring-maintenance/5.1-azure-monitor/lab-guide-5.1.md#step-514-query-performance-data">5.1.4</a><ul>
-<li>ma wyjść: średnie użycie procesora co 5 minut; z <code>_Total</code> nie ma wierszy, bo na Linuksie instancja nazywa się <code>total</code>; pierwsze wiersze Perf pojawiają się od kilku do kilkunastu minut po końcu wdrożenia</li>
+</div></li>
+<li class="step" value="20"><label class="num"><input type="checkbox" aria-label="Krok 20: To samo okno: Perf | where TimeGenerated &gt; ago(30m) | whe"> Krok 20</label>
+<div class="txt">To samo okno: <code>Perf | where TimeGenerated &gt; ago(30m) | where ObjectName == &quot;Processor&quot; and CounterName == &quot;% Processor Time&quot; and InstanceName == &quot;total&quot; | summarize avgCpu = avg(CounterValue) by bin(TimeGenerated, 5m) | order by TimeGenerated asc</code>. Potem to samo z <code>&quot;_Total&quot;</code><ul>
+<li class="done"><span class="kind">Ma wyjść</span> średnie użycie procesora co 5 minut; z <code>_Total</code> nie ma wierszy, bo na Linuksie instancja nazywa się <code>total</code>; pierwsze wiersze Perf pojawiają się od kilku do kilkunastu minut po końcu wdrożenia</li>
+<li class="ref"><span class="kind">Instrukcja</span> <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-5-monitoring-maintenance/5.1-azure-monitor/lab-guide-5.1.md#step-514-query-performance-data">5.1.4</a></li>
 </ul>
-</li>
-</ul>
+</div></li>
+</ol>
 <h2 id="blok-7-przywrócenie-dysku-z-kopii-15-min">Blok 7: przywrócenie dysku z kopii (15 min)</h2>
-<ul>
-<li><input type="checkbox"> <strong>21.</strong> Sprawdź, czy zadanie <em>Backup</em> z kroku 14 jest <em>Completed</em> (<em>View jobs</em> albo <code>az backup job list</code>). Jeśli jeszcze trwa, nie zaczynaj kroku 22: wróć do side questu i zajrzyj tu za kilka minut<ul>
-<li>ma wyjść: zadanie <em>Backup</em> jest <em>Completed</em>; w <em>Backup</em> punkt odzyskiwania <em>File-system Consistent</em> z typem <em>Snapshot and Vault-Standard</em></li>
+<ol class="steps">
+<li class="step" value="21"><label class="num"><input type="checkbox" aria-label="Krok 21: Sprawdź, czy zadanie Backup z kroku 14 jest Completed (View "> Krok 21</label>
+<div class="txt">Sprawdź, czy zadanie <em>Backup</em> z kroku 14 jest <em>Completed</em> (<em>View jobs</em> albo <code>az backup job list</code>). Jeśli jeszcze trwa, nie zaczynaj kroku 22: wróć do side questu i zajrzyj tu za kilka minut<ul>
+<li class="done"><span class="kind">Ma wyjść</span> zadanie <em>Backup</em> jest <em>Completed</em>; w <em>Backup</em> punkt odzyskiwania <em>File-system Consistent</em> z typem <em>Snapshot and Vault-Standard</em></li>
 </ul>
-</li>
-<li><input type="checkbox"> <strong>22.</strong> <em>Backup → Restore VM</em>: <em>Select</em> punkt odzyskiwania; <em>Restore Type</em> <code>Restore disks</code> (nie <em>Create new virtual machine</em>); strefa jak maszyny, grupa <code>prod-skycraft-swc-rg</code>; <em>Staging Location</em> to konto <code>platformskycraftswcsaNN</code> ze spotkania 8; <em>Restore</em>. Potem zadanie <em>Restore</em> w <em>View jobs</em> → <a href="https://learn.microsoft.com/en-us/azure/backup/backup-azure-arm-restore-vms">MS Learn: przywracanie maszyny z kopii</a><ul>
-<li>ma wyjść: zadanie <em>Restore</em> kończy się w ok. minutę z warstwy migawek</li>
+</div></li>
+<li class="step" value="22"><label class="num"><input type="checkbox" aria-label="Krok 22: Backup → Restore VM: Select punkt odzyskiwania; Restore Type"> Krok 22</label>
+<div class="txt"><em>Backup → Restore VM</em>: <em>Select</em> punkt odzyskiwania; <em>Restore Type</em> <code>Restore disks</code> (nie <em>Create new virtual machine</em>); strefa jak maszyny, grupa <code>prod-skycraft-swc-rg</code>; <em>Staging Location</em> to konto <code>platformskycraftswcsaNN</code> ze spotkania 8; <em>Restore</em>. Potem zadanie <em>Restore</em> w <em>View jobs</em><ul>
+<li class="done"><span class="kind">Ma wyjść</span> zadanie <em>Restore</em> kończy się w ok. minutę z warstwy migawek</li>
+<li class="ref"><span class="kind">Instrukcja</span> <a href="https://learn.microsoft.com/en-us/azure/backup/backup-azure-arm-restore-vms">MS Learn: przywracanie maszyny z kopii</a></li>
 </ul>
-</li>
-<li><input type="checkbox"> <strong>23.</strong> <code>az disk list --resource-group prod-skycraft-swc-rg --query &quot;[].{Nazwa:name,Stan:diskState,Sku:sku.name}&quot; --output table</code>, potem konto <code>platformskycraftswcsaNN</code> → <em>Containers</em><ul>
-<li>ma wyjść: nowy dysk z nazwą maszyny i znacznikiem czasu, <em>Unattached</em>, obok dysku systemowego <em>Attached</em>; w koncie storage nowy kontener z plikiem konfiguracji i szablonem w JSON</li>
+</div></li>
+<li class="step" value="23"><label class="num"><input type="checkbox" aria-label="Krok 23: az disk list --resource-group prod-skycraft-swc-rg --query "> Krok 23</label>
+<div class="txt"><code>az disk list --resource-group prod-skycraft-swc-rg --query &quot;[].{Nazwa:name,Stan:diskState,Sku:sku.name}&quot; --output table</code>, potem konto <code>platformskycraftswcsaNN</code> → <em>Containers</em><ul>
+<li class="done"><span class="kind">Ma wyjść</span> nowy dysk z nazwą maszyny i znacznikiem czasu, <em>Unattached</em>, obok dysku systemowego <em>Attached</em>; w koncie storage nowy kontener z plikiem konfiguracji i szablonem w JSON</li>
 </ul>
-</li>
-<li><input type="checkbox"> <strong>24.</strong> Skasuj przywrócony dysk: <code>az disk delete --resource-group prod-skycraft-swc-rg --name &lt;nazwa dysku z kroku 23&gt; --yes</code>; potem sprawdź listę dysków i stronę z kroku 12<ul>
-<li>ma wyjść: na liście został dysk systemowy; serwer świata odpowiada; pliki w koncie storage znikną ze sprzątaniem na końcu</li>
+</div></li>
+<li class="step" value="24"><label class="num"><input type="checkbox" aria-label="Krok 24: Skasuj przywrócony dysk: az disk delete --resource-group pro"> Krok 24</label>
+<div class="txt">Skasuj przywrócony dysk: <code>az disk delete --resource-group prod-skycraft-swc-rg --name &lt;nazwa dysku z kroku 23&gt; --yes</code>; potem sprawdź listę dysków i stronę z kroku 12<ul>
+<li class="done"><span class="kind">Ma wyjść</span> na liście został dysk systemowy; serwer świata odpowiada; pliki w koncie storage znikną ze sprzątaniem na końcu</li>
 </ul>
-</li>
-</ul>
+</div></li>
+</ol>
 <h2 id="blok-8-koszt-semestru-w-cost-analysis-5-min">Blok 8: koszt semestru w Cost analysis (5 min)</h2>
-<ul>
-<li><input type="checkbox"> <strong>25.</strong> Portal: <em>Cost Management → Cost analysis → All views → Resource groups</em>. Czytasz sumę, średnią dzienną i budżet ze spotkania 2; porównujesz grupy <code>platform</code>, <code>prod</code> i <code>dev</code>. Chcesz zobaczyć usługi: widok <em>Cost by service</em>. Tylko przegląd, niczego nie zapisujesz → <a href="https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/quick-acm-cost-analysis">MS Learn: Cost analysis</a><ul>
-<li>ma wyjść: widok pokazuje też grupy, które już skasowałeś, a kwoty są w walucie subskrypcji (u nas w euro)</li>
+<ol class="steps">
+<li class="step" value="25"><label class="num"><input type="checkbox" aria-label="Krok 25: Portal: Cost Management → Cost analysis → All views → Resour"> Krok 25</label>
+<div class="txt">Portal: <em>Cost Management → Cost analysis → All views → Resource groups</em>. Czytasz sumę, średnią dzienną i budżet ze spotkania 2; porównujesz grupy <code>platform</code>, <code>prod</code> i <code>dev</code>. Chcesz zobaczyć usługi: widok <em>Cost by service</em>. Tylko przegląd, niczego nie zapisujesz<ul>
+<li class="done"><span class="kind">Ma wyjść</span> widok pokazuje też grupy, które już skasowałeś, a kwoty są w walucie subskrypcji (u nas w euro)</li>
+<li class="ref"><span class="kind">Instrukcja</span> <a href="https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/quick-acm-cost-analysis">MS Learn: Cost analysis</a></li>
 </ul>
-</li>
-</ul>
+</div></li>
+</ol>
 <h2 id="czego-z-labów-nie-robisz">Czego z labów nie robisz</h2>
 <p>Kroki poniżej mijasz świadomie. Jeśli lab guide każe Ci coś zrobić, a nie ma tego na liście wyżej, to jest to jeden z nich.</p>
 <ul>
@@ -1091,7 +1272,7 @@ pre {
 <li>Odbudowana platforma znowu kosztuje: gdy skończysz, wykonaj ponownie całą sekcję „Sprzątanie”.</li>
 </ol>
 
-<nav class="pagenav bottom"><a href="../08/prolog.html">← Spotkanie 8: Skarbiec</a><a href="../index.html">Strona główna</a><span></span></nav>
+<nav class="pagenav bottom" aria-label="Sąsiednie spotkania"><a href="../08/prolog.html">← Spotkanie 8: Skarbiec</a><a href="../index.html">Strona główna</a><span></span></nav>
 <div class="sig"><div><div class="sig-name">Marcin Biszczanik</div><div class="sig-motto">Złożone systemy. Ludzki język.</div></div><a class="sig-url" href="https://www.linkedin.com/in/marcin-biszczanik">in/marcin-biszczanik</a></div>
 </main><script>(() => {
   const button = document.querySelector('.theme-toggle');
@@ -1125,4 +1306,58 @@ pre {
     }
     setTimeout(() => (button.textContent = 'Kopiuj'), 2000);
   });
-}</script></body></html>
+}</script><script>(function page() {
+  // Tabela, która się przewija, musi dać się przewinąć z klawiatury.
+  for (const table of document.querySelectorAll('table')) {
+    if (table.scrollWidth > table.clientWidth) table.tabIndex = 0;
+  }
+  const toc = document.querySelector('details.toc');
+  if (toc && matchMedia('(max-width: 600px)').matches) toc.open = false;
+
+  const boxes = [...document.querySelectorAll('main input[type="checkbox"]')];
+  if (!boxes.length) return;
+
+  // Kluczem jest treść pozycji bez numeru: nowy krok w środku trasy nie przenosi odhaczeń na inne.
+  const keys = boxes.map((box) => {
+    const li = box.closest('li');
+    const own = (li.querySelector(':scope > .txt') ?? li).cloneNode(true);
+    own.querySelectorAll('ul, ol').forEach((list) => list.remove());
+    const text = own.textContent.trim().replace(/\s+/g, ' ');
+    if (!box.closest('.num')) box.setAttribute('aria-label', text.slice(0, 80));
+    return text;
+  });
+  const store = `skycraft-done:${location.pathname}`;
+  let done = [];
+  try { done = JSON.parse(localStorage.getItem(store)) ?? []; } catch {}
+  boxes.forEach((box, i) => (box.checked = done.includes(keys[i])));
+
+  const steps = boxes.filter((box) => box.closest('.num'));
+  const headings = [...document.querySelectorAll('h2[id^="blok-"]')];
+  const bar = document.createElement('div');
+  bar.className = 'progress';
+  bar.innerHTML = '<span></span><button type="button">Spis treści</button><button type="button">Wyczyść</button>';
+  const [status, contents, clear] = bar.children;
+  const render = () => {
+    const current = headings.filter((h) => h.getBoundingClientRect().top < innerHeight / 3).pop();
+    const count = steps.length ? `Kroki: ${steps.filter((b) => b.checked).length}/${steps.length}` : 'Postęp';
+    status.textContent = current ? `${current.textContent.split(':')[0]} · ${count}` : count;
+  };
+  const save = () => {
+    try { localStorage.setItem(store, JSON.stringify(keys.filter((_, i) => boxes[i].checked))); } catch {}
+    render();
+  };
+  document.addEventListener('change', (e) => boxes.includes(e.target) && save());
+  contents.addEventListener('click', () => {
+    if (!toc) return scrollTo(0, 0);
+    toc.open = true;
+    toc.scrollIntoView();
+  });
+  clear.addEventListener('click', () => {
+    if (!confirm('Usunąć wszystkie odhaczenia na tej stronie?')) return;
+    boxes.forEach((box) => (box.checked = false));
+    save();
+  });
+  (headings[0] ?? boxes[0].closest('ul, ol')).before(bar);
+  addEventListener('scroll', render, { passive: true });
+  render();
+})();</script></body></html>
