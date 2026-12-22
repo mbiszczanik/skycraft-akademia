@@ -272,6 +272,11 @@ td {
   border-bottom: 1px solid var(--sc-rule);
 }
 
+/* Długie polecenie w komórce łamie się, zamiast rozpychać tabelę poza kolumnę tekstu. */
+td code {
+  overflow-wrap: anywhere;
+}
+
 th {
   font-weight: 500;
   color: var(--sc-ink);
