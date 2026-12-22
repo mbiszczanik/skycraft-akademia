@@ -294,6 +294,8 @@ code {
   font-family: var(--sc-mono);
   font-size: 0.9em;
   color: var(--sc-ink);
+  /* Długie polecenie w tekście albo w komórce łamie się, zamiast rozpychać stronę. */
+  overflow-wrap: anywhere;
 }
 
 /* Bloki kodu: ramka, pasek z językiem i przyciskiem, kolory z builda (scripts/lib/code.mjs).
@@ -339,6 +341,7 @@ code {
 }
 
 .code pre code {
+  overflow-wrap: normal;
   font-size: inherit;
   font-variant-ligatures: none;
 }
@@ -573,12 +576,6 @@ pre {
 }
 
 @media screen and (max-width: 600px) {
-  code {
-    overflow-wrap: anywhere;
-  }
-  pre code {
-    overflow-wrap: normal;
-  }
   table {
     display: block;
     overflow-x: auto;

@@ -292,6 +292,8 @@ code {
   font-family: var(--sc-mono);
   font-size: 0.9em;
   color: var(--sc-ink);
+  /* Długie polecenie w tekście albo w komórce łamie się, zamiast rozpychać stronę. */
+  overflow-wrap: anywhere;
 }
 
 /* Bloki kodu: ramka, pasek z językiem i przyciskiem, kolory z builda (scripts/lib/code.mjs).
@@ -337,6 +339,7 @@ code {
 }
 
 .code pre code {
+  overflow-wrap: normal;
   font-size: inherit;
   font-variant-ligatures: none;
 }
@@ -571,12 +574,6 @@ pre {
 }
 
 @media screen and (max-width: 600px) {
-  code {
-    overflow-wrap: anywhere;
-  }
-  pre code {
-    overflow-wrap: normal;
-  }
   table {
     display: block;
     overflow-x: auto;
@@ -630,7 +627,9 @@ pre {
 <div class="code"><div class="code-bar"><span>KQL</span><button type="button" class="copy" aria-live="polite" hidden>Kopiuj</button></div><pre class="shiki shiki-themes github-light-default github-dark-default" style="background-color:light-dark(#ffffff, #0d1117);--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117;color:light-dark(#1f2328, #e6edf3);--shiki-light:#1f2328;--shiki-dark:#e6edf3" tabindex="0"><code><span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">Perf</span></span>
 <span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">| </span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">where</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> TimeGenerated > </span><span style="color:light-dark(#0550AE, #79C0FF);--shiki-light:#0550AE;--shiki-dark:#79C0FF">ago</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(</span><span style="color:light-dark(#0550AE, #79C0FF);--shiki-light:#0550AE;--shiki-dark:#79C0FF">30m</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">)</span></span>
 <span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">| </span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">where</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> Computer == </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">"prod-skycraft-swc-world-vm"</span></span>
-<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">| </span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">where</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> ObjectName == </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">"Processor"</span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72"> and</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> CounterName == </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">"% Processor Time"</span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72"> and</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> InstanceName == </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">"total"</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">| </span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">where</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> ObjectName == </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">"Processor"</span></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">    and</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> CounterName == </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">"% Processor Time"</span></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">    and</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> InstanceName == </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">"total"</span></span>
 <span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">| </span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">summarize</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> avgCpu = </span><span style="color:light-dark(#0550AE, #79C0FF);--shiki-light:#0550AE;--shiki-dark:#79C0FF">avg</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(CounterValue) </span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">by</span><span style="color:light-dark(#0550AE, #79C0FF);--shiki-light:#0550AE;--shiki-dark:#79C0FF"> bin</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(TimeGenerated, </span><span style="color:light-dark(#0550AE, #79C0FF);--shiki-light:#0550AE;--shiki-dark:#79C0FF">5m</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">)</span></span>
 <span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">| </span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">order</span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72"> by</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> TimeGenerated </span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">asc</span></span></code></pre></div>
 <p><code>ago(30m)</code> liczy czas wstecz od teraz, a <code>bin(TimeGenerated, 5m)</code> wrzuca próbki do pięciominutowych koszyków, żeby wykres nie miał punktu co minutę. Wiersz Heartbeat zawiera nazwę maszyny, identyfikator zasobu i kategorię agenta, więc po nim poznasz, że dane pochodzą z tej maszyny, którą wdrożyłeś teraz, a nie z jej poprzedniej wersji.</p>
