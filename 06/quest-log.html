@@ -864,35 +864,43 @@ pre {
 <h2 id="blok-5-serwer-w-kodzie-45-min">Blok 5: serwer w kodzie (45 min)</h2>
 <ol class="steps">
 <li class="step" value="19"><label class="num"><input type="checkbox" aria-label="Krok 19: Plik scripts/install-world.sh w repozytorium z tym samym tek"> Krok 19</label>
-<div class="txt">Plik <code>scripts/install-world.sh</code> w repozytorium z tym samym tekstem, który wkleiłeś w kroku 11 (sekcja „Skrypt instalacji serwera”)<ul>
+<div class="txt">Plik <code>scripts/install-world.sh</code> w repozytorium z tym samym tekstem, który wkleiłeś w kroku 11 (sekcja „Skrypt instalacji serwera”)</p>
+<ul>
 <li class="done"><span class="kind">Ma wyjść</span> plik w <code>scripts/</code>; <code>main.bicep</code> wczyta go funkcją <code>loadTextContent</code></li>
 <li class="ref"><span class="kind">Instrukcja</span> <a href="https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/bicep-functions-files#loadtextcontent">MS Learn: loadTextContent</a></li>
 </ul>
 </div></li>
 <li class="step" value="20"><label class="num"><input type="checkbox" aria-label="Krok 20: modules/vm.bicep z komentarza-promptu w Copilocie (treść pro"> Krok 20</label>
-<div class="txt"><code>modules/vm.bicep</code> z komentarza-promptu w Copilocie (treść promptu w sekcji „Moduł maszyny” poniżej): NIC w pulach <code>be-world</code> i <code>be-outbound</code>, maszyna z kluczem z parametru, Run Command jako zasób, harmonogram auto-shutdown; przegląd wg listy kontrolnej ze spotkania 4 i listy w sekcji „Moduł maszyny”; <code>az bicep build --file modules/vm.bicep</code><ul>
+<div class="txt"><code>modules/vm.bicep</code> z komentarza-promptu w Copilocie (treść promptu w sekcji „Moduł maszyny” poniżej): NIC w pulach <code>be-world</code> i <code>be-outbound</code>, maszyna z kluczem z parametru, Run Command jako zasób, harmonogram auto-shutdown; przegląd wg listy kontrolnej ze spotkania 4 i listy w sekcji „Moduł maszyny”; <code>az bicep build --file modules/vm.bicep</code></p>
+<ul>
 <li class="done"><span class="kind">Ma wyjść</span> build przechodzi; cztery zasoby, <code>deleteOption: &#39;Delete&#39;</code> na dysku i NIC, bez publicznego adresu, bez hasła</li>
 <li class="ref"><span class="kind">Instrukcja</span> <a href="https://learn.microsoft.com/en-us/azure/templates/microsoft.compute/virtualmachines">MS Learn: Microsoft.Compute/virtualMachines w Bicepie</a></li>
 </ul>
 </div></li>
 <li class="step" value="21"><label class="num"><input type="checkbox" aria-label="Krok 21: main.bicep: zasób existing klucza platform-skycraft-swc-ssh "> Krok 21</label>
-<div class="txt"><code>main.bicep</code>: zasób <code>existing</code> klucza <code>platform-skycraft-swc-ssh</code> w <code>platformRg</code>, moduł <code>worldVm</code> w <code>prodRg</code> (<code>sshPublicKey: sshKey.properties.publicKey</code>, <code>subnetId</code> z <code>prodVnet.outputs.vnetId</code>, <code>backendPoolId</code> i <code>outboundPoolId</code> z wyjścia modułu load balancera, <code>installScript</code> z <code>loadTextContent</code>), parametr <code>shutdownEmail</code>, wyjście <code>serverUrl</code>; <code>shutdownEmail</code> w <code>prod.bicepparam</code>; <code>az bicep build --file main.bicep</code><ul>
+<div class="txt"><code>main.bicep</code>: zasób <code>existing</code> klucza <code>platform-skycraft-swc-ssh</code> w <code>platformRg</code>, moduł <code>worldVm</code> w <code>prodRg</code> (<code>sshPublicKey: sshKey.properties.publicKey</code>, <code>subnetId</code> z <code>prodVnet.outputs.vnetId</code>, <code>backendPoolId</code> i <code>outboundPoolId</code> z wyjścia modułu load balancera, <code>installScript</code> z <code>loadTextContent</code>), parametr <code>shutdownEmail</code>, wyjście <code>serverUrl</code>; <code>shutdownEmail</code> w <code>prod.bicepparam</code>; <code>az bicep build --file main.bicep</code></p>
+<ul>
 <li class="done"><span class="kind">Ma wyjść</span> build przechodzi; jedenaście wywołań modułów; sprawdziłeś, że Twój <code>loadbalancer.bicep</code> ma wyjście z identyfikatorem load balancera (w labie <code>loadBalancerId</code>)</li>
 <li class="ref"><span class="kind">Instrukcja</span> <a href="https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/existing-resource">MS Learn: existing w Bicepie</a></li>
 </ul>
 </div></li>
-<li class="step" value="22"><label class="num"><input type="checkbox" aria-label="Krok 22: az deployment sub what-if --location swedencentral --templat"> Krok 22</label>
-<div class="txt"><code>az deployment sub what-if --location swedencentral --template-file main.bicep --parameters prod.bicepparam</code>; czytasz wynik dla maszyny z portalu<ul>
+<li class="step" value="22"><label class="num"><input type="checkbox" aria-label="Krok 22: Uruchom what-if i przeczytaj wynik dla maszyny z portalu"> Krok 22</label>
+<div class="txt">Uruchom what-if i przeczytaj wynik dla maszyny z portalu</p>
+<div class="code"><div class="code-bar"><span>Azure CLI (PowerShell)</span><button type="button" class="copy" aria-live="polite" hidden>Kopiuj</button></div><pre class="shiki shiki-themes github-light-default github-dark-default" style="background-color:light-dark(#ffffff, #0d1117);--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117;color:light-dark(#1f2328, #e6edf3);--shiki-light:#1f2328;--shiki-dark:#e6edf3" tabindex="0"><code><span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">az deployment sub what</span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">-</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">if </span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">--</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">location swedencentral </span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">`</span></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">  --</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">template</span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">-</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">file main.bicep </span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">--</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">parameters prod.bicepparam</span></span></code></pre></div>
+<ul>
 <li class="done"><span class="kind">Ma wyjść</span> <em>Create</em> dla <code>prod-skycraft-swc-world-vm-nic</code> i <code>install-world</code>, <em>Modify</em> na maszynie (inny NIC, inna nazwa dysku, inny zapis obrazu: kreator bierze Ubuntu 22.04 z oferty <code>ubuntu-22_04-lts</code>, moduł z <code>0001-com-ubuntu-server-jammy</code>) i na harmonogramie: to szum z kreatora, nie przejmujesz; save game i load game postawią maszynę z kodu</li>
 </ul>
 </div></li>
 <li class="step" value="23"><label class="num"><input type="checkbox" aria-label="Krok 23: .\save-game.ps1 (ok. 5 min: grupa z maszyną, dyskiem i kartą"> Krok 23</label>
-<div class="txt"><code>.\save-game.ps1</code> (ok. 5 min: grupa z maszyną, dyskiem i kartą kasuje się dłużej niż pusty prod), potem <code>.\load-game.ps1</code> (ok. 3 min: maszyna i Run Command powstają równolegle z siecią); w przeglądarce adres z wyjścia <code>serverUrl</code><ul>
+<div class="txt"><code>.\save-game.ps1</code> (ok. 5 min: grupa z maszyną, dyskiem i kartą kasuje się dłużej niż pusty prod), potem <code>.\load-game.ps1</code> (ok. 3 min: maszyna i Run Command powstają równolegle z siecią); w przeglądarce adres z wyjścia <code>serverUrl</code></p>
+<ul>
 <li class="done"><span class="kind">Ma wyjść</span> maszyna wróciła z kodu z zainstalowanym serwerem; strona z nazwą serwera pod nowym adresem; w <em>Auto-shutdown</em> 22:00</li>
 </ul>
 </div></li>
 <li class="step" value="24"><label class="num"><input type="checkbox" aria-label="Krok 24: README.md: sekcja „Serwer gry” (co stoi w prod po load game "> Krok 24</label>
-<div class="txt"><code>README.md</code>: sekcja „Serwer gry” (co stoi w prod po load game i pod jakim adresem); <code>git add -A</code>, commit, <code>git push</code><ul>
+<div class="txt"><code>README.md</code>: sekcja „Serwer gry” (co stoi w prod po load game i pod jakim adresem); <code>git add -A</code>, commit, <code>git push</code></p>
+<ul>
 <li class="done"><span class="kind">Ma wyjść</span> repozytorium na GitHubie ma <code>modules/vm.bicep</code>, <code>scripts/install-world.sh</code> i zmieniony <code>main.bicep</code></li>
 </ul>
 </div></li>

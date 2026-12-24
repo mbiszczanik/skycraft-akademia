@@ -764,25 +764,33 @@ pre {
 <h2 id="blok-2-konto-storage-i-klucze-20-min">Blok 2: konto storage i klucze (20 min)</h2>
 <ol class="steps">
 <li class="step" value="3"><label class="num"><input type="checkbox" aria-label="Krok 3: Kreator Storage accounts → Create: wpisz najpierw nazwę z wi"> Krok 3</label>
-<div class="txt">Kreator <em>Storage accounts → Create</em>: wpisz najpierw nazwę z wielkimi literami albo myślnikiem i przeczytaj komunikat; potem nazwa <code>platformskycraftswcsaNN</code> (NN to Twój numer z listy prowadzącego)<ul>
+<div class="txt">Kreator <em>Storage accounts → Create</em>: wpisz najpierw nazwę z wielkimi literami albo myślnikiem i przeczytaj komunikat; potem nazwa <code>platformskycraftswcsaNN</code> (NN to Twój numer z listy prowadzącego)</p>
+<ul>
 <li class="done"><span class="kind">Ma wyjść</span> nazwa <code>platformskycraftswcsaNN</code> przyjęta; reguły nazwy: od 3 do 24 znaków, małe litery i cyfry</li>
 <li class="ref"><span class="kind">Instrukcja</span> <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-4-storage/4.1-storage-accounts/lab-guide-4.1.md#step-411-understand-storage-account-naming-rules">4.1.1</a> · <a href="https://learn.microsoft.com/en-us/azure/storage/common/storage-account-overview">MS Learn: nazwy kont storage</a></li>
 </ul>
 </div></li>
 <li class="step" value="4"><label class="num"><input type="checkbox" aria-label="Krok 4: Dalej w kreatorze: grupa platform-skycraft-swc-rg, region Sw"> Krok 4</label>
-<div class="txt">Dalej w kreatorze: grupa <code>platform-skycraft-swc-rg</code>, region <em>Sweden Central</em>, <em>Primary service: Azure Blob Storage or Azure Data Lake Storage</em> (bez tego kreator nie idzie dalej), <em>Performance: Standard</em>, <em>Redundancy: Locally-redundant storage (LRS)</em> (kreator podsuwa <em>Geo-redundant storage (GRS)</em>, a Ty wybierasz LRS; o kosztach i ryzyku mówi prolog); <em>Tags</em>: <code>Project: SkyCraft</code>, <code>Environment: Platform</code>, <code>CostCenter: MSDN</code>, <code>Owner: &lt;Twój login&gt;</code>; <em>Review + create</em> → <em>Create</em><ul>
+<div class="txt">Dalej w kreatorze: grupa <code>platform-skycraft-swc-rg</code>, region <em>Sweden Central</em>, <em>Primary service: Azure Blob Storage or Azure Data Lake Storage</em> (bez tego kreator nie idzie dalej), <em>Performance: Standard</em>, <em>Redundancy: Locally-redundant storage (LRS)</em> (kreator podsuwa <em>Geo-redundant storage (GRS)</em>, a Ty wybierasz LRS; o kosztach i ryzyku mówi prolog); <em>Tags</em>: <code>Project: SkyCraft</code>, <code>Environment: Platform</code>, <code>CostCenter: MSDN</code>, <code>Owner: &lt;Twój login&gt;</code>; <em>Review + create</em> → <em>Create</em></p>
+<ul>
 <li class="done"><span class="kind">Ma wyjść</span> konto <code>platformskycraftswcsaNN</code> w grupie platform</li>
 <li class="ref"><span class="kind">Instrukcja</span> <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-4-storage/4.1-storage-accounts/lab-guide-4.1.md#step-412-create-platform-storage-account">4.1.2</a> · <a href="https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy">MS Learn: redundancja storage</a></li>
 </ul>
 </div></li>
-<li class="step" value="5"><label class="num"><input type="checkbox" aria-label="Krok 5: Terminal VS Code: az storage account show --resource-group p"> Krok 5</label>
-<div class="txt">Terminal VS Code: <code>az storage account show --resource-group platform-skycraft-swc-rg --name platformskycraftswcsaNN --query &quot;{sku:sku.name,kind:kind}&quot; --output json</code><ul>
+<li class="step" value="5"><label class="num"><input type="checkbox" aria-label="Krok 5: Terminal VS Code: sprawdź rodzaj i replikację konta"> Krok 5</label>
+<div class="txt">Terminal VS Code: sprawdź rodzaj i replikację konta</p>
+<div class="code"><div class="code-bar"><span>Azure CLI (PowerShell)</span><button type="button" class="copy" aria-live="polite" hidden>Kopiuj</button></div><pre class="shiki shiki-themes github-light-default github-dark-default" style="background-color:light-dark(#ffffff, #0d1117);--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117;color:light-dark(#1f2328, #e6edf3);--shiki-light:#1f2328;--shiki-dark:#e6edf3" tabindex="0"><code><span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">az storage account show </span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">`</span></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">  --</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">resource</span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">-</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">group platform</span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">-</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">skycraft</span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">-</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">swc</span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">-</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">rg </span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">`</span></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">  --</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">name platformskycraftswcsaNN </span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">`</span></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">  --</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">query </span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF">"{sku:sku.name,kind:kind}"</span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72"> --</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">output json</span></span></code></pre></div>
+<ul>
 <li class="done"><span class="kind">Ma wyjść</span> <code>Standard_LRS</code> i <code>StorageV2</code></li>
 <li class="ref"><span class="kind">Instrukcja</span> <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-4-storage/4.1-storage-accounts/lab-guide-4.1.md#step-417-verify-storage-accounts-with-cli">4.1.7</a></li>
 </ul>
 </div></li>
 <li class="step" value="6"><label class="num"><input type="checkbox" aria-label="Krok 6: Konto → Security + networking → Access keys: widzisz dwa klu"> Krok 6</label>
-<div class="txt">Konto → <em>Security + networking → Access keys</em>: widzisz dwa klucze (<em>Show</em>); klucz daje pełny dostęp do całego konta, więc nie wklejasz go do czatu ani do repozytorium. Do dostępu z zewnątrz użyj SAS-a z ograniczonym zakresem i czasem<ul>
+<div class="txt">Konto → <em>Security + networking → Access keys</em>: widzisz dwa klucze (<em>Show</em>); klucz daje pełny dostęp do całego konta, więc nie wklejasz go do czatu ani do repozytorium. Do dostępu z zewnątrz użyj SAS-a z ograniczonym zakresem i czasem</p>
+<ul>
 <li class="done"><span class="kind">Ma wyjść</span> dwa klucze, <code>key1</code> i <code>key2</code>; nic nie kopiujesz</li>
 <li class="ref"><span class="kind">Instrukcja</span> <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-4-storage/4.1-storage-accounts/lab-guide-4.1.md#step-4112-understanding-access-keys">4.1.12</a></li>
 </ul>
@@ -905,24 +913,30 @@ pre {
 <h2 id="blok-7-firewall-i-service-endpoint-21-min">Blok 7: firewall i service endpoint (21 min)</h2>
 <ol class="steps">
 <li class="step" value="24"><label class="num"><input type="checkbox" aria-label="Krok 24: Sieć prod-skycraft-swc-vnet → Subnets → AppServiceSubnet → S"> Krok 24</label>
-<div class="txt">Sieć <code>prod-skycraft-swc-vnet</code> → <em>Subnets</em> → <code>AppServiceSubnet</code> → <em>Service endpoints</em>: dodajesz <code>Microsoft.Storage</code> → <em>Save</em><ul>
+<div class="txt">Sieć <code>prod-skycraft-swc-vnet</code> → <em>Subnets</em> → <code>AppServiceSubnet</code> → <em>Service endpoints</em>: dodajesz <code>Microsoft.Storage</code> → <em>Save</em></p>
+<ul>
 <li class="done"><span class="kind">Ma wyjść</span> na liście podsieci kolumna <em>Service endpoints</em> pokazuje <code>Microsoft.Storage</code></li>
 <li class="ref"><span class="kind">Instrukcja</span> <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-4-storage/4.4-storage-security/lab-guide-4.4.md#step-441-enable-service-endpoint-on-vnet">4.4.1</a></li>
 </ul>
 </div></li>
 <li class="step" value="25"><label class="num"><input type="checkbox" aria-label="Krok 25: Konto → Security + networking → Networking: przy Public netw"> Krok 25</label>
-<div class="txt">Konto → <em>Security + networking → Networking</em>: przy <em>Public network access</em> kliknij <em>Manage</em>, wybierz <em>Enabled from selected networks</em>; w tym samym zapisie dodajesz podsieć <code>AppServiceSubnet</code> (<em>Add a virtual network</em>) i swój adres (<em>Add your client IPv4 address</em>); <em>Save</em><ul>
+<div class="txt">Konto → <em>Security + networking → Networking</em>: przy <em>Public network access</em> kliknij <em>Manage</em>, wybierz <em>Enabled from selected networks</em>; w tym samym zapisie dodajesz podsieć <code>AppServiceSubnet</code> (<em>Add a virtual network</em>) i swój adres (<em>Add your client IPv4 address</em>); <em>Save</em></p>
+<ul>
 <li class="done"><span class="kind">Ma wyjść</span> w <em>Networking</em> widać <em>Enabled from selected networks</em>, a żądanie z adresu spoza listy kończy się odmową</li>
 <li class="ref"><span class="kind">Instrukcja</span> <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-4-storage/4.4-storage-security/lab-guide-4.4.md#step-442-configure-storage-firewall">4.4.2</a></li>
 </ul>
 </div></li>
-<li class="step" value="26"><label class="num"><input type="checkbox" aria-label="Krok 26: Terminal, w folderze repozytorium platformy: az deployment s"> Krok 26</label>
-<div class="txt">Terminal, w folderze repozytorium platformy: <code>az deployment sub what-if --location swedencentral --template-file main.bicep --parameters prod.bicepparam</code> (to samo polecenie co w <code>load-game.ps1</code>, bez zmian w kodzie), tylko żeby zobaczyć, jak endpoint dodany w portalu wygląda w what-if<ul>
+<li class="step" value="26"><label class="num"><input type="checkbox" aria-label="Krok 26: Terminal, w folderze repozytorium platformy: uruchom what-if"> Krok 26</label>
+<div class="txt">Terminal, w folderze repozytorium platformy: uruchom what-if (to samo polecenie co w <code>load-game.ps1</code>, bez zmian w kodzie), tylko żeby zobaczyć, jak wygląda w nim endpoint dodany w portalu</p>
+<div class="code"><div class="code-bar"><span>Azure CLI (PowerShell)</span><button type="button" class="copy" aria-live="polite" hidden>Kopiuj</button></div><pre class="shiki shiki-themes github-light-default github-dark-default" style="background-color:light-dark(#ffffff, #0d1117);--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117;color:light-dark(#1f2328, #e6edf3);--shiki-light:#1f2328;--shiki-dark:#e6edf3" tabindex="0"><code><span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">az deployment sub what</span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">-</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">if </span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">--</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">location swedencentral </span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">`</span></span>
+<span class="line"><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">  --</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">template</span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">-</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">file main.bicep </span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">--</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">parameters prod.bicepparam</span></span></code></pre></div>
+<ul>
 <li class="done"><span class="kind">Ma wyjść</span> przy <code>AppServiceSubnet</code> linia <code>- properties.serviceEndpoints</code> z <code>Microsoft.Storage</code>: kod nie zna endpointu, więc wdrożenie by go usunęło; poprawiasz to w bloku 8</li>
 </ul>
 </div></li>
 <li class="step" value="27"><label class="num"><input type="checkbox" aria-label="Krok 27: Konto → Security + networking → Networking: przy Public netw"> Krok 27</label>
-<div class="txt">Konto → <em>Security + networking → Networking</em>: przy <em>Public network access</em> <em>Manage</em> → z powrotem <em>Enabled from all networks</em> → <em>Save</em>. Kod z bloku 8 opisuje konto z otwartym firewallem, więc ten krok robisz teraz, a nie po zajęciach<ul>
+<div class="txt">Konto → <em>Security + networking → Networking</em>: przy <em>Public network access</em> <em>Manage</em> → z powrotem <em>Enabled from all networks</em> → <em>Save</em>. Kod z bloku 8 opisuje konto z otwartym firewallem, więc ten krok robisz teraz, a nie po zajęciach</p>
+<ul>
 <li class="done"><span class="kind">Ma wyjść</span> konto znów odpowiada na żądania z każdego adresu; w <em>Networking</em> widać <em>Enabled from all networks</em></li>
 </ul>
 </div></li>
