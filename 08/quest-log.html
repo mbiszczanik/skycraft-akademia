@@ -944,17 +944,22 @@ pre {
 <h2 id="blok-8-skarbiec-w-kodzie-20-min">Blok 8: skarbiec w kodzie (20 min)</h2>
 <ol class="steps">
 <li class="step" value="28"><label class="num"><input type="checkbox" aria-label="Krok 28: Pusty plik modules/storage.bicep w repozytorium platformy; m"> Krok 28</label>
-<div class="txt">Pusty plik <code>modules/storage.bicep</code> w repozytorium platformy; moduł (konto, kontener <code>game-assets</code>, udział <code>skycraft-config</code>, reguły sieciowe) generujesz promptem dla Copilota z sekcji „Moduły skarbca”, potem porównujesz z rozwiązaniem wzorcowym. Moduł opisuje konto, które klikałeś: samo konto, kontener, udział i reguły sieciowe. Ochrony danych z bloków 4 i 6 nie opisuje. W klasie go tylko budujesz<ul>
+<div class="txt">Pusty plik <code>modules/storage.bicep</code> w repozytorium platformy; moduł (konto, kontener <code>game-assets</code>, udział <code>skycraft-config</code>, reguły sieciowe) generujesz promptem dla Copilota z sekcji „Moduły skarbca”, potem porównujesz z rozwiązaniem wzorcowym. Moduł opisuje konto, które klikałeś: samo konto, kontener, udział i reguły sieciowe. Ochrony danych z bloków 4 i 6 nie opisuje. W klasie go tylko budujesz</p>
+<ul>
 <li class="done"><span class="kind">Ma wyjść</span> plik <code>modules/storage.bicep</code>; <code>az bicep build</code> bez błędów</li>
 </ul>
 </div></li>
 <li class="step" value="29"><label class="num"><input type="checkbox" aria-label="Krok 29: modules/network.bicep: podsieć dostaje opcjonalną listę serv"> Krok 29</label>
-<div class="txt"><code>modules/network.bicep</code>: podsieć dostaje opcjonalną listę <code>serviceEndpoints</code>, tak jak ma <code>delegation</code>; w <code>main.bicep</code>, w module <code>prodVnet</code>, <code>AppServiceSubnet</code> dostaje <code>Microsoft.Storage</code><ul>
+<div class="txt"><code>modules/network.bicep</code>: podsieć dostaje opcjonalną listę <code>serviceEndpoints</code>, tak jak ma <code>delegation</code>; w <code>main.bicep</code>, w module <code>prodVnet</code>, <code>AppServiceSubnet</code> dostaje <code>Microsoft.Storage</code></p>
+<ul>
 <li class="done"><span class="kind">Ma wyjść</span> po ponownym uruchomieniu polecenia z kroku 26 what-if nie pokazuje już <code>- properties.serviceEndpoints</code></li>
 </ul>
 </div></li>
 <li class="step" value="30"><label class="num"><input type="checkbox" aria-label="Krok 30: main.bicep: parametr storageName, moduł storage w platformRg"> Krok 30</label>
-<div class="txt"><code>main.bicep</code>: parametr <code>storageName</code>, moduł <code>storage</code> w <code>platformRg</code>, wyjście <code>storageAccountName</code>; w <code>prod.bicepparam</code> linia <code>param storageName = &#39;platformskycraftswcsaNN&#39;</code>. Przed pierwszym wdrożeniem tego kodu (w domu) uruchom what-if z tymi samymi parametrami i przeczytaj zmiany na koncie. Na koniec <code>git add modules/storage.bicep modules/network.bicep main.bicep prod.bicepparam</code>, commit i <code>git push</code><ul>
+<div class="txt"><code>main.bicep</code>: parametr <code>storageName</code>, moduł <code>storage</code> w <code>platformRg</code>, wyjście <code>storageAccountName</code>; w <code>prod.bicepparam</code> linia <code>param storageName = &#39;platformskycraftswcsaNN&#39;</code>. Przed pierwszym wdrożeniem tego kodu (w domu) uruchom what-if z tymi samymi parametrami i przeczytaj zmiany na koncie. Na koniec dodaj pliki poleceniem poniżej, zrób commit i <code>git push</code></p>
+<div class="code"><div class="code-bar"><span>PowerShell</span><button type="button" class="copy" aria-live="polite" hidden>Kopiuj</button></div><pre class="shiki shiki-themes github-light-default github-dark-default" style="background-color:light-dark(#ffffff, #0d1117);--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117;color:light-dark(#1f2328, #e6edf3);--shiki-light:#1f2328;--shiki-dark:#e6edf3" tabindex="0"><code><span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">git add modules</span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">/</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">storage.bicep modules</span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">/</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">network.bicep </span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">`</span></span>
+<span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  main.bicep prod.bicepparam</span></span></code></pre></div>
+<ul>
 <li class="done"><span class="kind">Ma wyjść</span> <code>az bicep build</code> bez błędów; moduł <code>storage</code> stoi w grupie platform, więc save game go nie kasuje</li>
 </ul>
 </div></li>

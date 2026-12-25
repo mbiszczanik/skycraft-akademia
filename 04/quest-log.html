@@ -763,19 +763,23 @@ pre {
 <h2 id="blok-2-pierwszy-bicep-35-min">Blok 2: pierwszy Bicep (35 min)</h2>
 <ol class="steps">
 <li class="step" value="3"><label class="num"><input type="checkbox" aria-label="Krok 3: Sprawdzenie narzędzi w sali: az bicep version, rozszerzenie "> Krok 3</label>
-<div class="txt">Sprawdzenie narzędzi w sali: <code>az bicep version</code>, rozszerzenie Bicep w VS Code, folder roboczy <code>skycraft-platform</code> na dysku<ul>
+<div class="txt">Sprawdzenie narzędzi w sali: <code>az bicep version</code>, rozszerzenie Bicep w VS Code, folder roboczy <code>skycraft-platform</code> na dysku</p>
+<ul>
 <li class="done"><span class="kind">Ma wyjść</span> <code>az bicep version</code> odpowiada numerem wersji, VS Code podświetla składnię <code>.bicep</code></li>
 <li class="ref"><span class="kind">Instrukcja</span> <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-3-compute/3.1-infrastructure-as-code/lab-guide-3.1.md#step-315-install-bicep-tools-if-you-dont-have-one-yet">3.1.5</a></li>
 </ul>
 </div></li>
 <li class="step" value="4"><label class="num"><input type="checkbox" aria-label="Krok 4: first-resource.bicep wg labu z własnym loginem w tagu Owner,"> Krok 4</label>
-<div class="txt"><code>first-resource.bicep</code> wg labu z własnym loginem w tagu <code>Owner</code>, potem <code>az bicep build --file first-resource.bicep</code><ul>
+<div class="txt"><code>first-resource.bicep</code> wg labu z własnym loginem w tagu <code>Owner</code>, potem kompilacja poleceniem poniżej</p>
+<div class="code"><div class="code-bar"><span>Azure CLI (PowerShell)</span><button type="button" class="copy" aria-live="polite" hidden>Kopiuj</button></div><pre class="shiki shiki-themes github-light-default github-dark-default" style="background-color:light-dark(#ffffff, #0d1117);--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117;color:light-dark(#1f2328, #e6edf3);--shiki-light:#1f2328;--shiki-dark:#e6edf3" tabindex="0"><code><span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">az bicep build </span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">--</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">file first</span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">-</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">resource.bicep</span></span></code></pre></div>
+<ul>
 <li class="done"><span class="kind">Ma wyjść</span> obok pliku <code>.bicep</code> pojawia się <code>first-resource.json</code>; niczego nie wdrażasz </li>
 <li class="ref"><span class="kind">Instrukcja</span> <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-3-compute/3.1-infrastructure-as-code/lab-guide-3.1.md#step-316-create-your-first-bicep-file">3.1.6</a></li>
 </ul>
 </div></li>
 <li class="step" value="5"><label class="num"><input type="checkbox" aria-label="Krok 5: Porównanie obu plików obok siebie: linie, cudzysłowy, odwoła"> Krok 5</label>
-<div class="txt">Porównanie obu plików obok siebie: linie, cudzysłowy, odwołania w wyjściach<ul>
+<div class="txt">Porównanie obu plików obok siebie: linie, cudzysłowy, odwołania w wyjściach</p>
+<ul>
 <li class="done"><span class="kind">Ma wyjść</span> potrafisz wskazać w JSON-ie każdą linię, którą napisałeś w Bicepie</li>
 <li class="ref"><span class="kind">Instrukcja</span> <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-3-compute/3.1-infrastructure-as-code/lab-guide-3.1.md#step-317-bicep-vs-arm-side-by-side-comparison">3.1.7</a></li>
 </ul>
@@ -814,9 +818,10 @@ pre {
 <h2 id="blok-4-moduł-sieci-ręcznie-z-copilota-i-what-if-40-min">Blok 4: moduł sieci ręcznie, z Copilota i what-if (40 min)</h2>
 <ol class="steps">
 <li class="step" value="9"><label class="num"><input type="checkbox" aria-label="Krok 9: modules/network.bicep ręcznie wg labu, z parametrami dla hub"> Krok 9</label>
-<div class="txt"><code>modules/network.bicep</code> ręcznie wg labu, z parametrami dla huba: <code>namePrefix</code> <code>platform-skycraft-swc</code>, <code>10.0.0.0/16</code>, podsieci <code>AzureBastionSubnet</code> <code>10.0.0.0/26</code> i <code>GatewaySubnet</code> <code>10.0.1.0/27</code> bez <code>nsgId</code>, <code>environment</code> <code>platform</code>, tagi z własnym loginem</p>
+<div class="txt"><code>modules/network.bicep</code> ręcznie wg labu, z parametrami dla huba: <code>namePrefix</code> <code>platform-skycraft-swc</code>, <code>10.0.0.0/16</code>, podsieci <code>AzureBastionSubnet</code> <code>10.0.0.0/26</code> i <code>GatewaySubnet</code> <code>10.0.1.0/27</code> bez <code>nsgId</code>, <code>environment</code> <code>platform</code>, tagi z własnym loginem. Potem skompiluj moduł poleceniem poniżej</p>
+<div class="code"><div class="code-bar"><span>Azure CLI (PowerShell)</span><button type="button" class="copy" aria-live="polite" hidden>Kopiuj</button></div><pre class="shiki shiki-themes github-light-default github-dark-default" style="background-color:light-dark(#ffffff, #0d1117);--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117;color:light-dark(#1f2328, #e6edf3);--shiki-light:#1f2328;--shiki-dark:#e6edf3" tabindex="0"><code><span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">az bicep build </span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">--</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">file modules</span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">/</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">network.bicep</span></span></code></pre></div>
 <ul>
-<li class="done"><span class="kind">Ma wyjść</span> <code>az bicep build --file modules/network.bicep</code> przechodzi; plik ma parametry, pętlę po podsieciach i wyjścia</li>
+<li class="done"><span class="kind">Ma wyjść</span> <code>az bicep build</code> przechodzi; plik ma parametry, pętlę po podsieciach i wyjścia</li>
 <li class="ref"><span class="kind">Instrukcja</span> <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-3-compute/3.1-infrastructure-as-code/lab-guide-3.1.md#step-3111-create-network-module">3.1.11</a></li>
 </ul>
 </div></li>

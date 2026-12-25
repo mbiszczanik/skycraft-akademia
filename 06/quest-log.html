@@ -813,30 +813,38 @@ pre {
 <h2 id="blok-3-run-command-i-gracz-35-min">Blok 3: Run Command i gracz (35 min)</h2>
 <ol class="steps">
 <li class="step" value="11"><label class="num"><input type="checkbox" aria-label="Krok 11: Maszyna → Operations → Run command → RunShellScript; wklejas"> Krok 11</label>
-<div class="txt">Maszyna → <em>Operations → Run command → RunShellScript</em>; wklejasz skrypt z sekcji „Skrypt instalacji serwera” poniżej, <em>Run</em>; czekasz na wynik (ok. pół minuty)<ul>
+<div class="txt">Maszyna → <em>Operations → Run command → RunShellScript</em>; wklejasz skrypt z sekcji „Skrypt instalacji serwera” poniżej, <em>Run</em>; czekasz na wynik (ok. pół minuty)</p>
+<ul>
 <li class="done"><span class="kind">Ma wyjść</span> w wyniku <code>active</code> i linia z <code>:8085</code>; serwer słucha</li>
 <li class="ref"><span class="kind">Instrukcja</span> <a href="https://learn.microsoft.com/en-us/azure/virtual-machines/linux/run-command">MS Learn: Run Command na Linuksie</a></li>
 </ul>
 </div></li>
 <li class="step" value="12"><label class="num"><input type="checkbox" aria-label="Krok 12: Sonda: prod-skycraft-swc-lb → Monitoring → Metrics, metryka "> Krok 12</label>
-<div class="txt">Sonda: <code>prod-skycraft-swc-lb</code> → <em>Monitoring → Metrics</em>, metryka <em>Health Probe Status</em>, agregacja <em>Avg</em>: po kilku minutach 100 (na próbach generalnych od minuty do niecałych czterech); z laptopa (PowerShell): <code>Test-NetConnection &lt;adres publiczny&gt; -Port 8085</code><ul>
+<div class="txt">Sonda: <code>prod-skycraft-swc-lb</code> → <em>Monitoring → Metrics</em>, metryka <em>Health Probe Status</em>, agregacja <em>Avg</em>: po kilku minutach 100 (na próbach generalnych od minuty do niecałych czterech); potem sprawdź port z laptopa (PowerShell)</p>
+<div class="code"><div class="code-bar"><span>PowerShell</span><button type="button" class="copy" aria-live="polite" hidden>Kopiuj</button></div><pre class="shiki shiki-themes github-light-default github-dark-default" style="background-color:light-dark(#ffffff, #0d1117);--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117;color:light-dark(#1f2328, #e6edf3);--shiki-light:#1f2328;--shiki-dark:#e6edf3" tabindex="0"><code><span class="line"><span style="color:light-dark(#0550AE, #79C0FF);--shiki-light:#0550AE;--shiki-dark:#79C0FF">Test-NetConnection</span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72"> &#x3C;</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">adres publiczny</span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72">></span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72"> -</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">Port </span><span style="color:light-dark(#0550AE, #79C0FF);--shiki-light:#0550AE;--shiki-dark:#79C0FF">8085</span></span></code></pre></div>
+<ul>
 <li class="done"><span class="kind">Ma wyjść</span> <em>Health Probe Status</em> 100; <code>TcpTestSucceeded : True</code></li>
 <li class="ref"><span class="kind">Instrukcja</span> <a href="https://github.com/mbiszczanik/skycraft/blob/0b77d5d60b3b8b4acd6c9cfe0ead24ac9a84d5fe/module-2-networking/2.3-name-resolution/lab-guide-2.3.md#step-2321-test-load-balancer-health-probes-post-vm-deployment">2.3.21</a></li>
 </ul>
 </div></li>
 <li class="step" value="13"><label class="num"><input type="checkbox" aria-label="Krok 13: Gracz: w przeglądarce http://&lt;adres publiczny&gt;:8085 (a"> Krok 13</label>
-<div class="txt">Gracz: w przeglądarce <code>http://&lt;adres publiczny&gt;:8085</code> (adres z wyjścia <code>publicIp</code> load game)<ul>
+<div class="txt">Gracz: w przeglądarce <code>http://&lt;adres publiczny&gt;:8085</code> (adres z wyjścia <code>publicIp</code> load game)</p>
+<ul>
 <li class="done"><span class="kind">Ma wyjść</span> strona „SkyCraft world server: prod-skycraft-swc-world-vm”; pierwszy pakiet gracza przeszedł przez bramę ze spotkania 3</li>
 </ul>
 </div></li>
 <li class="step" value="14"><label class="num"><input type="checkbox" aria-label="Krok 14: Nazwa: skycraft.example.com → Overview → jeden z serwerów na"> Krok 14</label>
-<div class="txt">Nazwa: <code>skycraft.example.com</code> → <em>Overview</em> → jeden z serwerów nazw (<code>ns1-XX.azure-dns.com</code>); z laptopa <code>nslookup play.skycraft.example.com ns1-XX.azure-dns.com</code>; potem to samo bez serwera nazw<ul>
+<div class="txt">Nazwa: <code>skycraft.example.com</code> → <em>Overview</em> → jeden z serwerów nazw (<code>ns1-XX.azure-dns.com</code>); zapytaj go z laptopa poleceniem poniżej; potem to samo bez serwera nazw</p>
+<div class="code"><div class="code-bar"><span>PowerShell</span><button type="button" class="copy" aria-live="polite" hidden>Kopiuj</button></div><pre class="shiki shiki-themes github-light-default github-dark-default" style="background-color:light-dark(#ffffff, #0d1117);--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117;color:light-dark(#1f2328, #e6edf3);--shiki-light:#1f2328;--shiki-dark:#e6edf3" tabindex="0"><code><span class="line"><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">nslookup </span><span style="color:light-dark(#0550AE, #79C0FF);--shiki-light:#0550AE;--shiki-dark:#79C0FF">play.skycraft.example.com</span><span style="color:light-dark(#0550AE, #79C0FF);--shiki-light:#0550AE;--shiki-dark:#79C0FF"> ns1-XX.azure-dns.com</span></span></code></pre></div>
+<ul>
 <li class="done"><span class="kind">Ma wyjść</span> z serwerem nazw strefy: linia <code>Name</code> i linia <code>Address</code> z adresem load balancera; bez niego: sama linia <code>Name</code> bez adresu, bo domena nie jest zdelegowana (tak samo jak na spotkaniu 3)</li>
 <li class="ref"><span class="kind">Instrukcja</span> <a href="https://learn.microsoft.com/en-us/azure/dns/dns-domain-delegation">MS Learn: delegacja domeny do Azure DNS</a></li>
 </ul>
 </div></li>
-<li class="step" value="15"><label class="num"><input type="checkbox" aria-label="Krok 15: Drugi Run Command: curl -s ifconfig.me; echo; ss -ltn | grep"> Krok 15</label>
-<div class="txt">Drugi Run Command: <code>curl -s ifconfig.me; echo; ss -ltn | grep 8085</code><ul>
+<li class="step" value="15"><label class="num"><input type="checkbox" aria-label="Krok 15: Drugi Run Command: sprawdź adres wyjściowy maszyny i port se"> Krok 15</label>
+<div class="txt">Drugi Run Command: sprawdź adres wyjściowy maszyny i port serwera</p>
+<div class="code"><div class="code-bar"><span>Bash</span><button type="button" class="copy" aria-live="polite" hidden>Kopiuj</button></div><pre class="shiki shiki-themes github-light-default github-dark-default" style="background-color:light-dark(#ffffff, #0d1117);--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117;color:light-dark(#1f2328, #e6edf3);--shiki-light:#1f2328;--shiki-dark:#e6edf3" tabindex="0"><code><span class="line"><span style="color:light-dark(#953800, #FFA657);--shiki-light:#953800;--shiki-dark:#FFA657">curl</span><span style="color:light-dark(#0550AE, #79C0FF);--shiki-light:#0550AE;--shiki-dark:#79C0FF"> -s</span><span style="color:light-dark(#0A3069, #A5D6FF);--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> ifconfig.me</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">; </span><span style="color:light-dark(#0550AE, #79C0FF);--shiki-light:#0550AE;--shiki-dark:#79C0FF">echo</span><span style="color:light-dark(#1F2328, #E6EDF3);--shiki-light:#1F2328;--shiki-dark:#E6EDF3">; </span><span style="color:light-dark(#953800, #FFA657);--shiki-light:#953800;--shiki-dark:#FFA657">ss</span><span style="color:light-dark(#0550AE, #79C0FF);--shiki-light:#0550AE;--shiki-dark:#79C0FF"> -ltn</span><span style="color:light-dark(#CF222E, #FF7B72);--shiki-light:#CF222E;--shiki-dark:#FF7B72"> |</span><span style="color:light-dark(#953800, #FFA657);--shiki-light:#953800;--shiki-dark:#FFA657"> grep</span><span style="color:light-dark(#0550AE, #79C0FF);--shiki-light:#0550AE;--shiki-dark:#79C0FF"> 8085</span></span></code></pre></div>
+<ul>
 <li class="done"><span class="kind">Ma wyjść</span> pierwsza linia to adres load balancera (maszyna bez publicznego adresu wychodzi na świat przez regułę wychodzącą, adresem bramy), druga to gniazdo nasłuchujące na 8085</li>
 </ul>
 </div></li>
