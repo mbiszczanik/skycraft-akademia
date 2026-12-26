@@ -730,7 +730,7 @@ pre {
 <h1 id="prolog-spotkania-4-warsztat-rzemieślnika-i">Prolog spotkania 4: Warsztat rzemieślnika I</h1>
 <nav class="pagenav" aria-label="Okruszki"><a href="../index.html">Strona główna</a><span class="sep">›</span><span>Spotkanie 4: Warsztat rzemieślnika I</span><span class="sep">›</span><span class="current">Prolog</span><span class="sep">·</span><a href="quest-log.html">Quest log</a></nav>
 <details class="toc" open><summary class="toc-title">Na tej stronie</summary><nav aria-label="Na tej stronie"><ul><li><a href="#1-infrastruktura-jako-kod-stan-pożądany-zamiast-klikania">1. Infrastruktura jako kod: stan pożądany zamiast klikania</a></li><li><a href="#2-arm-template-eksport-z-portalu-to-nie-kod-źródłowy">2. ARM template: eksport z portalu to nie kod źródłowy</a></li><li><a href="#3-bicep-ten-sam-arm-czytelny-dla-człowieka">3. Bicep: ten sam ARM, czytelny dla człowieka</a></li><li><a href="#4-moduły-zakres-wdrożenia-i-what-if">4. Moduły, zakres wdrożenia i what-if</a></li><li><a href="#5-copilot-prompt-przegląd-kodu-lista-kontrolna">5. Copilot: prompt, przegląd kodu, lista kontrolna</a></li><li><a href="#sprawdź-się">Sprawdź się</a></li><li><a href="#dalej-microsoft-learn">Dalej: Microsoft Learn</a></li></ul></nav></details>
-<p>Lektura przed spotkaniem, ok. 20 minut. Czytasz przed zajęciami: quiz na początku zajęć sprawdza to, co tu przeczytasz, a slajdy na zajęciach tylko to porządkują. Wracasz tu po zajęciach, gdy coś w labie Cię zaskoczyło. Każdy koncept ma ten sam układ: co to jest, jaki problem rozwiązuje, jak działa, typowe błędy, jak sprawdza to egzamin AZ-104. Na końcu „Sprawdź się” jako próba przed quizem i linki do źródeł.</p>
+<p>Lektura przed spotkaniem, ok. 20 minut. Czytasz przed zajęciami, bo slajdy na zajęciach tylko porządkują to, co tu przeczytasz. Wracasz tu po zajęciach, gdy coś w labie Cię zaskoczyło. Każdy koncept ma ten sam układ: co to jest, jaki problem rozwiązuje, jak działa, typowe błędy, jak sprawdza to egzamin AZ-104. Na końcu „Sprawdź się” jako próba przed zajęciami i linki do źródeł.</p>
 <p>Od tego spotkania zmienia się nośnik platformy: to, co przez trzy spotkania klikałeś w portalu, ma zacząć istnieć jako tekst w Twoim repozytorium. Pięć konceptów tego spotkania:</p>
 <ol>
 <li><a href="#1-infrastruktura-jako-kod-stan-po%C5%BC%C4%85dany-zamiast-klikania">Infrastruktura jako kod: stan pożądany zamiast klikania</a></li>
@@ -847,7 +847,7 @@ pre {
 <p><strong>Na egzaminie AZ-104.</strong> Egzamin nie pyta o Copilota. Pyta o to, co lista kontrolna sprawdza: „Szablon ma <code>location</code> wpisane na sztywno. Jak umożliwić wdrożenie w innym regionie?” (parametr z wartością domyślną <code>resourceGroup().location</code>). „Policy z efektem <em>Deny</em> wymaga tagu <code>CostCenter</code> na każdym zasobie. Co się stanie z wdrożeniem szablonu bez tego tagu?” (Azure Policy je odrzuci).</p>
 <hr>
 <h2 id="sprawdź-się">Sprawdź się</h2>
-<p>Próba przed quizem. Pytania bez odpowiedzi: jeśli któreś sprawia trudność, wróć do odpowiedniego konceptu.</p>
+<p>Próba przed zajęciami. Pytania bez odpowiedzi: jeśli któreś sprawia trudność, wróć do odpowiedniego konceptu.</p>
 <ol>
 <li>Kolega poprawił w portalu regułę NSG, żeby „szybko odblokować port”. Kod w repozytorium ma starą regułę. Co się stanie przy następnym wdrożeniu z kodu i jak należało to zrobić?</li>
 <li>Eksport ARM grupy <code>prod-skycraft-swc-rg</code> ma wiele parametrów, każdy z wartością domyślną równą nazwie zasobu. Ile parametrów miałby ten sam szablon napisany od zera pod konwencję SkyCraft i jak by się nazywały?</li>
