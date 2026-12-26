@@ -765,7 +765,7 @@ pre {
 <li>Owner na subskrypcji dla wszystkich, bo tak szybciej. Pierwsza pomyłka kasuje cudzą pracę.</li>
 <li>Oczekiwanie, że niższe przypisanie ograniczy wyższe. Nie ograniczy: uprawnienia się sumują.</li>
 <li>Przypisanie widoczne w portalu, ale bez efektu. Azure Resource Manager buforuje przypisania, więc zmiana ról potrafi zacząć działać dopiero po czasie: do 10 minut. Wylogowanie i ponowne logowanie wymusza odświeżenie. </li>
-<li>Przeniesienie zasobu między grupami zasobów. Przypisania nadane na starej grupie nie idą razem z nim.</li>
+<li>Przeniesienie zasobu między grupami zasobów. Przypisania nadane na starej grupie nie idą razem z nim, a rolę nadaną na samym zasobie trzeba po przeniesieniu nadać od nowa.</li>
 </ul>
 <p><strong>Na egzaminie AZ-104.</strong> „Reader na subskrypcji i Contributor na grupie zasobów. Co użytkownik zrobi w tej grupie?” (zmodyfikuje zasoby). „Jak dać dostęp do wszystkich subskrypcji firmy jednym przypisaniem?” (management group). „Użytkownik dostał rolę, ale nadal widzi odmowę. Pierwszy krok?” (wylogowanie i ponowne logowanie, potem Check access).</p>
 <hr>
